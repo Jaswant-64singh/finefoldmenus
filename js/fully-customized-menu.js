@@ -45,7 +45,6 @@ document.getElementById("feature-grid").innerHTML = featureCards
     (card, i) => `
     <div class="reveal" data-delay="${i * 90}">
       <article class="lux-card feature-card">
-        <img class="feature-card__bg" src="images/experience.jpg" alt="" aria-hidden="true" loading="lazy" />
         <div class="feature-card__body">
           <span class="icon-badge"><i data-lucide="${card.icon}"></i></span>
           <h3>${card.title}</h3>

@@ -1,0 +1,86 @@
+(() => {
+  const section = document.querySelector('.menu-showcase');
+  if (!section) return;
+  const video = section.querySelector('.menu-showcase__video');
+  video.defaultMuted = true;
+  video.muted = true;
+  video.play().catch(() => {});
+  const descriptions = ['Customized Amritsr menu cover, front view', 'Customized menu cover, side detail', 'Customized menu cover, detail view', 'Customized menu cover, additional detail', 'Customized menu cover, alternate design'];
+  const photo = section.querySelector('#menu-showcase-photo');
+  const thumbs = section.querySelector('.menu-showcase__thumbs');
+  const dialog = section.querySelector('.menu-viewer');
+  const stage = dialog.querySelector('.menu-viewer__stage');
+  const enlarged = stage.querySelector('img');
+  const reset = dialog.querySelector('[data-viewer="reset"]');
+  let index = 0, scale = 1, x = 0, y = 0, oldOverflow = '';
+  const pointers = new Map();
+  const source = (i, preview = false) => !preview && i === 3 ? 'images/customizemenu4.webp.webp' : `images/customizemenu${i + 1}${preview ? '-preview' : ''}.webp`;
+  function paint() {
+    const fit = Math.min(stage.clientWidth / (enlarged.naturalWidth || 1), stage.clientHeight / (enlarged.naturalHeight || 1));
+    const maxX = Math.max(0, ((enlarged.naturalWidth || 1) * fit * scale - stage.clientWidth) / 2);
+    const maxY = Math.max(0, ((enlarged.naturalHeight || 1) * fit * scale - stage.clientHeight) / 2);
+    x = Math.max(-maxX, Math.min(maxX, x));
+    y = Math.max(-maxY, Math.min(maxY, y));
+    enlarged.style.transform = `translate(${x}px, ${y}px) scale(${scale})`;
+    reset.textContent = `${Math.round(scale * 100)}%`;
+  }
+  function zoom(value) { scale = Math.max(1, Math.min(5, value)); paint(); }
+  function select(next) {
+    index = (next + descriptions.length) % descriptions.length;
+    photo.src = source(index, true);
+    photo.alt = descriptions[index];
+    section.querySelector('#menu-photo-count').textContent = `0${index + 1} / 05`;
+    [...thumbs.children].forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+    if (dialog.open) {
+      enlarged.src = source(index);
+      enlarged.alt = descriptions[index];
+      dialog.querySelector('.menu-viewer__count').textContent = `${index + 1} / 5`;
+      scale = 1; x = 0; y = 0; paint();
+    }
+  }
+  descriptions.forEach((description, i) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.setAttribute('aria-label', `View photo ${i + 1}: ${description}`);
+    button.setAttribute('aria-pressed', String(i === 0));
+    const image = document.createElement('img');
+    image.src = source(i, true); image.alt = ''; image.loading = 'lazy';
+    button.append(image); button.addEventListener('click', () => select(i)); thumbs.append(button);
+  });
+  section.querySelector('.menu-showcase__image-button').addEventListener('click', () => {
+    oldOverflow = document.body.style.overflow;
+    dialog.showModal(); document.body.style.overflow = 'hidden'; select(index);
+    dialog.querySelector('[data-viewer="close"]').focus();
+  });
+  dialog.addEventListener('close', () => { document.body.style.overflow = oldOverflow; pointers.clear(); });
+  dialog.addEventListener('click', (event) => {
+    const action = event.target.closest('[data-viewer]')?.dataset.viewer;
+    if (action === 'close') dialog.close();
+    if (action === 'next') select(index + 1);
+    if (action === 'prev') select(index - 1);
+    if (action === 'in') zoom(scale + 0.5);
+    if (action === 'out') zoom(scale - 0.5);
+    if (action === 'reset') { x = 0; y = 0; zoom(1); }
+  });
+  dialog.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowRight') { event.preventDefault(); select(index + 1); }
+    if (event.key === 'ArrowLeft') { event.preventDefault(); select(index - 1); }
+    if (event.key === '+' || event.key === '=') zoom(scale + 0.5);
+    if (event.key === '-') zoom(scale - 0.5);
+  });
+  const distance = () => { const p = [...pointers.values()]; return p.length < 2 ? 0 : Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y); };
+  stage.addEventListener('pointerdown', (event) => { stage.setPointerCapture(event.pointerId); pointers.set(event.pointerId, {x: event.clientX, y: event.clientY}); });
+  stage.addEventListener('pointermove', (event) => {
+    const previous = pointers.get(event.pointerId);
+    if (!previous) return;
+    const before = distance();
+    pointers.set(event.pointerId, {x: event.clientX, y: event.clientY});
+    if (pointers.size > 1 && before) zoom(scale * distance() / before);
+    else { x += event.clientX - previous.x; y += event.clientY - previous.y; paint(); }
+  });
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(type => stage.addEventListener(type, event => pointers.delete(event.pointerId)));
+  stage.addEventListener('wheel', event => { event.preventDefault(); zoom(scale + (event.deltaY < 0 ? 0.2 : -0.2)); }, {passive: false});
+  stage.addEventListener('dblclick', () => zoom(scale > 1 ? 1 : 2));
+  enlarged.addEventListener('load', paint);
+  window.addEventListener('resize', () => { if (dialog.open) paint(); });
+})();
