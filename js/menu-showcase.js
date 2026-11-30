@@ -4,9 +4,30 @@
   const video = section.querySelector('.menu-showcase__video');
   video.defaultMuted = true;
   video.muted = true;
-  video.play().catch(() => {});
+  const videoObserver = new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting && !document.hidden) video.play().catch(() => {});
+    else if (document.fullscreenElement !== video && !video.webkitDisplayingFullscreen) video.pause();
+  }, { rootMargin: '200px 0px', threshold: 0.1 });
+  videoObserver.observe(video);
+  video.addEventListener('click', () => {
+    if (document.fullscreenElement === video || video.webkitDisplayingFullscreen) return;
+    video.controls = true;
+    if (video.webkitEnterFullscreen) video.webkitEnterFullscreen();
+    else if (video.requestFullscreen) video.requestFullscreen().catch(() => { video.controls = false; });
+  });
+  video.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      video.click();
+    }
+  });
+  document.addEventListener('fullscreenchange', () => {
+    if (document.fullscreenElement !== video) video.controls = false;
+  });
+  video.addEventListener('webkitendfullscreen', () => { video.controls = false; });
   const descriptions = ['Customized Amritsr menu cover, front view', 'Customized menu cover, side detail', 'Customized menu cover, detail view', 'Customized menu cover, additional detail', 'Customized menu cover, alternate design'];
   const photo = section.querySelector('#menu-showcase-photo');
+  const imageButton = section.querySelector('.menu-showcase__image-button');
   const thumbs = section.querySelector('.menu-showcase__thumbs');
   const dialog = section.querySelector('.menu-viewer');
   const stage = dialog.querySelector('.menu-viewer__stage');
@@ -47,7 +68,33 @@
     image.src = source(i, true); image.alt = ''; image.loading = 'lazy';
     button.append(image); button.addEventListener('click', () => select(i)); thumbs.append(button);
   });
-  section.querySelector('.menu-showcase__image-button').addEventListener('click', () => {
+  section.querySelector('.menu-showcase__slide--prev').addEventListener('click', () => select(index - 1));
+  section.querySelector('.menu-showcase__slide--next').addEventListener('click', () => select(index + 1));
+  let swipeStart = null, suppressClick = false;
+  imageButton.addEventListener('pointerdown', (event) => {
+    swipeStart = { x: event.clientX, y: event.clientY };
+    imageButton.setPointerCapture(event.pointerId);
+  });
+  imageButton.addEventListener('pointerup', (event) => {
+    if (!swipeStart) return;
+    const dx = event.clientX - swipeStart.x;
+    const dy = event.clientY - swipeStart.y;
+    swipeStart = null;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+      suppressClick = true;
+      select(index + (dx < 0 ? 1 : -1));
+      setTimeout(() => { suppressClick = false; }, 400);
+    }
+  });
+  imageButton.addEventListener('pointercancel', () => { swipeStart = null; });
+  imageButton.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+      event.preventDefault();
+      select(index + (event.key === 'ArrowRight' ? 1 : -1));
+    }
+  });
+  imageButton.addEventListener('click', () => {
+    if (suppressClick) { suppressClick = false; return; }
     oldOverflow = document.body.style.overflow;
     dialog.showModal(); document.body.style.overflow = 'hidden'; select(index);
     dialog.querySelector('[data-viewer="close"]').focus();

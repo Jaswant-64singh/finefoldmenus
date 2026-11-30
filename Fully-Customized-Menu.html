@@ -645,7 +645,7 @@
                         <figure class="menu-showcase__video-card">
                             <div class="menu-showcase__label"><span>01 / In Motion</span><span>The complete view</span></div>
                             <div class="menu-showcase__display">
-                                <video class="menu-showcase__video" autoplay muted loop playsinline preload="auto" poster="images/customizemenu-video-poster.webp" aria-label="A closer look at the customized Amritsr menu cover">
+                                <video class="menu-showcase__video" autoplay muted loop playsinline preload="metadata" poster="images/customizemenu-video-poster.webp" aria-label="Tap to view the customized Amritsr menu video in fullscreen" tabindex="0">
                                     <source src="video/customizemenuvideo-portrait.mp4" type="video/mp4">
                                     <a href="video/customizemenuvideo-portrait.mp4">Watch the menu video</a>
                                 </video>
@@ -655,10 +655,12 @@
                         <div class="menu-showcase__gallery">
                             <div class="menu-showcase__label"><span>02 / The Details</span><span id="menu-photo-count">01 / 05</span></div>
                             <div class="menu-showcase__display menu-showcase__display--photo">
+                                <button class="menu-showcase__slide menu-showcase__slide--prev" type="button" aria-label="Previous menu photo">←</button>
                                 <button class="menu-showcase__image-button" type="button" aria-label="Enlarge menu photo" aria-haspopup="dialog">
                                     <img id="menu-showcase-photo" src="images/customizemenu1-preview.webp" alt="Customized Amritsr menu cover, front view" loading="lazy">
                                 </button>
-                                <span class="menu-showcase__zoom-hint">＋ Tap the menu to zoom</span>
+                                <button class="menu-showcase__slide menu-showcase__slide--next" type="button" aria-label="Next menu photo">→</button>
+                                <span class="menu-showcase__zoom-hint">Swipe to browse · Tap to zoom</span>
                             </div>
                             <div class="menu-showcase__thumbs" aria-label="Choose a menu photograph"></div>
                             <p class="menu-showcase__caption">Select a view. Open the image to zoom in.</p>
