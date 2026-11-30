@@ -920,28 +920,29 @@
   }
 
   .fully-customized-content .hero {
-    display: block;
-    min-height: 0;
-    padding: 0 20px 56px;
+    min-height: 100svh;
+    flex-direction: column;
+    justify-content: center;
+    padding: 190px 20px 64px;
   }
 
   .fully-customized-content .hero__media {
-    position: relative;
-    inset: auto;
-    width: calc(100% + 40px);
-    margin: 150px -20px 0;
+    position: absolute;
+    inset: 145px 0 0;
+    width: 100%;
+    margin: 0;
   }
 
   .fully-customized-content .hero__media img {
-    height: auto;
-    object-fit: contain;
+    height: 100%;
+    object-fit: cover;
+    object-position: 68% center;
   }
 
   .fully-customized-content .hero__media .scrim-1 {
-    background: rgba(14, 13, 13, 0.12);
+    background: rgba(14, 13, 13, 0.62);
   }
 
-  .fully-customized-content .hero__media .scrim-2,
   .fully-customized-content .hero__media .scrim-3 {
     display: none;
   }
@@ -949,7 +950,7 @@
   .fully-customized-content .hero__inner {
     width: min(100%, 42rem);
     margin: 0 auto;
-    padding-top: 28px;
+    padding-top: 0;
     text-align: center;
   }
 
@@ -964,6 +965,12 @@
 
   .fully-customized-content .hero__copy {
     margin: 16px auto 0;
+    background: rgba(14, 13, 13, 0.58);
+    color: var(--foreground);
+  }
+
+  .fully-customized-content .hero h1 {
+    text-shadow: 0 2px 18px rgba(0, 0, 0, 0.75);
   }
 
   .fully-customized-content .hero__scroll {
@@ -977,8 +984,12 @@
 }
 
 @media (max-width: 767px) {
+  .fully-customized-content .hero {
+    padding-top: 164px;
+  }
+
   .fully-customized-content .hero__media {
-    margin-top: 124px;
+    top: 124px;
   }
 
   .fully-customized-content .hero>.deco-diamond {
