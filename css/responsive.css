@@ -1313,3 +1313,32 @@
 		display: block;
 	}
 }
+
+/* Align the logo and menu toggle when the mobile header returns on scroll. */
+@media only screen and (max-width: 767px) {
+	.main-header.fixed-header .header-upper .main-box {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+	}
+
+	.main-header.fixed-header .main-box .logo-box {
+		float: none;
+		padding: 8px 0;
+	}
+
+	.main-header.fixed-header .nav-box {
+		display: flex;
+		align-items: center;
+		float: none;
+		margin-top: 0;
+	}
+
+	.main-header.fixed-header .header-upper .links-box {
+		padding: 0;
+	}
+
+	.main-header.fixed-header .nav-toggler {
+		margin-top: 0;
+	}
+}
