@@ -25,15 +25,16 @@
     if (document.fullscreenElement !== video) video.controls = false;
   });
   video.addEventListener('webkitendfullscreen', () => { video.controls = false; });
-  const descriptions = ['Customized Amritsr menu cover, front view', 'Customized menu cover, side detail', 'Customized menu cover, detail view', 'Customized menu cover, additional detail', 'Customized menu cover, alternate design'];
+  const descriptions = ['Customized Amritsr menu cover, front view', 'Customized menu cover, side detail', 'Customized menu cover, detail view', 'Customized menu cover, additional detail', 'Customized Amritsr menu cover, open interior view'];
   const photo = section.querySelector('#menu-showcase-photo');
   const imageButton = section.querySelector('.menu-showcase__image-button');
+  const photoStage = section.querySelector('.menu-showcase__photo-stage');
   const thumbs = section.querySelector('.menu-showcase__thumbs');
   const dialog = section.querySelector('.menu-viewer');
   const stage = dialog.querySelector('.menu-viewer__stage');
   const enlarged = stage.querySelector('img');
   const reset = dialog.querySelector('[data-viewer="reset"]');
-  let index = 0, scale = 1, x = 0, y = 0, oldOverflow = '';
+  let index = 4, scale = 1, x = 0, y = 0, oldOverflow = '';
   const pointers = new Map();
   const source = (i, preview = false) => !preview && i === 3 ? 'images/customizemenu4.webp.webp' : `images/customizemenu${i + 1}${preview ? '-preview' : ''}.webp`;
   function paint() {
@@ -50,7 +51,7 @@
     index = (next + descriptions.length) % descriptions.length;
     photo.src = source(index, true);
     photo.alt = descriptions[index];
-    section.querySelector('#menu-photo-count').textContent = `0${index + 1} / 05`;
+    photoStage.style.setProperty('--stage-image', `url("${source(index, true)}")`);
     [...thumbs.children].forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
     if (dialog.open) {
       enlarged.src = source(index);
@@ -63,7 +64,7 @@
     const button = document.createElement('button');
     button.type = 'button';
     button.setAttribute('aria-label', `View photo ${i + 1}: ${description}`);
-    button.setAttribute('aria-pressed', String(i === 0));
+    button.setAttribute('aria-pressed', String(i === index));
     const image = document.createElement('img');
     image.src = source(i, true); image.alt = ''; image.loading = 'lazy';
     button.append(image); button.addEventListener('click', () => select(i)); thumbs.append(button);
