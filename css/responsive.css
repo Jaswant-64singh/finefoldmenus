@@ -1256,8 +1256,20 @@
 		display: flex;
 		align-items: center;
 		justify-content: flex-end;
-		margin-left: auto;
+		flex: 1 1 auto;
+		gap: clamp(12px, 2vw, 34px);
+		/* Place the menu near the visual center while the actions stay at the right. */
+		margin-left: clamp(20px, calc(24vw - 300px), 160px);
+		margin-top: 0;
 		min-width: 0;
+	}
+
+	.main-header .nav-outer {
+		flex: 0 0 auto;
+	}
+
+	.main-header .main-box .logo-box .logo img {
+		height: clamp(66px, 5vw, 80px);
 	}
 
 	.main-menu .navigation {
@@ -1268,7 +1280,7 @@
 
 	.main-menu .navigation > li {
 		flex: 0 0 auto;
-		margin-left: 28px;
+		margin-left: clamp(16px, 1.6vw, 28px);
 		padding: 0;
 	}
 
@@ -1288,8 +1300,12 @@
 	.main-header .header-upper .links-box {
 		display: flex;
 		align-items: center;
-		gap: 34px;
-		margin: 0 0 0 48px;
+		gap: clamp(18px, 2vw, 34px);
+		margin: 0 0 0 auto;
+		padding: 0;
+	}
+
+	.main-header.fixed-header .header-upper .links-box {
 		padding: 0;
 	}
 
@@ -1304,13 +1320,65 @@
 
 /* Use the existing compact navigation before the desktop items can wrap. */
 @media only screen and (min-width: 1200px) and (max-width: 1339px) {
+	.main-header .header-upper .main-box {
+		display: flex;
+		align-items: center;
+		min-height: 96px;
+	}
+
+	.main-header .main-box .logo-box {
+		float: none;
+		padding: 0;
+	}
+
+	.main-header .nav-box {
+		display: flex;
+		align-items: center;
+		float: none;
+		margin: 0 0 0 auto;
+	}
+
 	.main-header .nav-outer,
 	.main-header .info-toggler {
 		display: none;
 	}
 
+	.main-header .header-upper .links-box,
+	.main-header.fixed-header .header-upper .links-box {
+		float: none;
+		margin: 0;
+		padding: 0;
+	}
+
 	.main-header .nav-toggler {
 		display: block;
+		float: none;
+		margin: 0 0 0 22px;
+	}
+}
+
+@media only screen and (min-width: 1200px) {
+	.main-header .header-upper .link-btn > .btn-style-one {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-height: 50px;
+		padding: 12px 23px;
+		border: 1px solid #efd39b;
+		border-radius: 999px;
+		background: linear-gradient(135deg, #f3dda9, #d2a65e);
+		box-shadow: 0 6px 20px rgba(195, 150, 76, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+		letter-spacing: 0.12em;
+		white-space: nowrap;
+	}
+
+	.main-header .header-upper .link-btn > .btn-style-one:hover {
+		box-shadow: 0 9px 25px rgba(195, 150, 76, 0.34);
+	}
+
+	.main-header .header-upper .link-btn > .btn-style-one:focus-visible {
+		outline: 2px solid #f3dda9;
+		outline-offset: 4px;
 	}
 }
 

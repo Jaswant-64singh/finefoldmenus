@@ -5,7 +5,8 @@
 .fully-customized-content .menu-showcase .lede { color: rgba(246, 228, 201, 0.8); }
 .fully-customized-content .menu-showcase__grid {
   display: grid;
-  grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
+  /* Keep the portrait video and 3:4 photo the same height beside the thumbnail rail. */
+  grid-template-columns: minmax(0, calc(42.857% - 62.571px)) minmax(0, 1fr);
   gap: 24px;
   max-width: 1200px;
   margin: 46px auto 0;
@@ -36,13 +37,14 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) 100px;
   gap: 14px;
-  height: 640px;
+  height: auto;
   padding: 16px;
 }
 .fully-customized-content .menu-showcase__photo-stage {
   --stage-image: url('../images/customizemenu5-preview.webp');
   position: relative;
   min-width: 0;
+  aspect-ratio: 3 / 4;
   overflow: hidden;
   border: 1px solid rgba(229, 199, 146, 0.7);
   border-radius: 12px;
@@ -70,7 +72,7 @@
   cursor: zoom-in;
   touch-action: pan-y;
 }
-.menu-showcase__image-button img { width: 100%; height: 100%; object-fit: contain; }
+.menu-showcase__image-button img { width: 100%; height: 100%; object-fit: cover; }
 .fully-customized-content .menu-showcase__slide {
   position: absolute;
   top: 50%;
@@ -127,12 +129,12 @@
 @media (max-width: 950px) {
   .fully-customized-content .menu-showcase__grid { grid-template-columns: minmax(0, 1fr); max-width: 760px; gap: 22px; }
   .fully-customized-content .menu-showcase__video-card { width: min(100%, 360px); margin: 0 auto; }
+  .fully-customized-content .menu-showcase__gallery { width: 100%; max-width: 606px; margin: 0 auto; }
   .fully-customized-content .menu-viewer { padding: 12px; }
   .fully-customized-content .menu-showcase__slide { display: none; }
 }
 @media (max-width: 600px) {
-  .fully-customized-content .menu-showcase__display--photo { grid-template-columns: minmax(0, 1fr) clamp(54px, 12vw, 78px); gap: 8px; height: auto; padding: 10px; }
-  .fully-customized-content .menu-showcase__photo-stage { aspect-ratio: 3 / 4; }
+  .fully-customized-content .menu-showcase__display--photo { grid-template-columns: minmax(0, 1fr) clamp(54px, 12vw, 78px); gap: 8px; padding: 10px; }
   .fully-customized-content .menu-showcase__thumbs { gap: 6px; }
   .fully-customized-content .menu-showcase__thumbs button { padding: 3px; }
 }
