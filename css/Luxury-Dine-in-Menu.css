@@ -260,7 +260,7 @@ body {
     display: flex;
     align-items: center;
     isolation: isolate;
-    padding: 140px 0 120px;
+    padding: 190px 0 88px;
 }
 
 .ff-hero__media {
@@ -283,35 +283,46 @@ body {
     inset: 0;
     z-index: -1;
     background:
-        linear-gradient(180deg, rgba(14, 13, 13, 0.82), rgba(14, 13, 13, 0.68) 45%, rgba(14, 13, 13, 0.95)),
-        radial-gradient(circle at 70% 40%, rgba(216, 179, 106, 0.12), transparent 55%);
+        linear-gradient(180deg, rgba(14, 13, 13, 0.42), transparent 25%, transparent 78%, rgba(14, 13, 13, 0.48)),
+        linear-gradient(90deg, rgba(14, 13, 13, 0.18), transparent 78%);
 }
 
 .ff-hero__inner {
-    max-width: 900px;
+    width: min(58%, 700px);
+    margin-right: auto;
+    text-align: left;
+}
+
+.ff-hero__inner > .ff-eyebrow,
+.ff-hero__inner > h1,
+.ff-hero__inner > p {
+    text-align: left;
 }
 
 .ff-hero h1 {
-    /* font-size: clamp(2.6rem, 6.6vw, 5.2rem); */
-    font-size: 50px;
-    margin: 8px 0 28px;
+    font-size: clamp(2.5rem, 4.1vw, 1.8rem);
+    line-height: 1.12;
+    margin: 8px 0 22px;
 }
 
 .ff-hero h1 em {
+    display: block;
     font-style: italic;
     color: var(--ff-gold);
 }
 
 .ff-hero p {
-    color: rgba(243, 236, 225, 0.78);
-    max-width: 100ch;
+    color: rgba(255, 250, 241, 0.94);
+    max-width: 62ch;
     font-size: 1.03rem;
-    margin-top: 50px;
+    line-height: 1.75;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.62);
 }
 
 .ff-hero__cta {
     display: flex;
     flex-wrap: wrap;
+    justify-content: flex-start;
     gap: 16px;
     margin-top: 40px;
 }
@@ -430,6 +441,136 @@ body {
 
 .ff-media--wide {
     aspect-ratio: 4 / 3;
+}
+
+/* Material library composition ------------------------------------------ */
+.ff-material-section {
+    padding: clamp(64px, 8vw, 112px) 0;
+}
+
+.ff-material-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.35fr);
+    align-items: start;
+    gap: clamp(36px, 5vw, 76px);
+}
+
+.ff-material-intro {
+    min-width: 0;
+    padding: clamp(28px, 3vw, 42px);
+    border: 1px solid rgba(216, 179, 106, 0.2);
+    border-radius: 24px;
+    background: linear-gradient(150deg, rgba(216, 179, 106, 0.09), rgba(18, 16, 16, 0.6) 46%, rgba(18, 16, 16, 0.25));
+    text-align: left;
+}
+
+.ff-material-intro h2 {
+    margin-top: 14px;
+    font-size: clamp(2rem, 3.5vw, 3.2rem);
+}
+
+.ff-material-intro .ff-underline {
+    margin: 20px 0 24px;
+    background: linear-gradient(90deg, var(--ff-gold), transparent);
+}
+
+.ff-material-intro .ff-body-copy {
+    color: var(--ff-muted);
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+.ff-material-intro .ff-body-copy + .ff-body-copy {
+    margin-top: 20px;
+}
+
+.ff-material-showcase {
+    min-width: 0;
+}
+
+.ff-material-image {
+    aspect-ratio: 1.4 / 1;
+    border-radius: 24px;
+}
+
+.ff-material-image img {
+    object-fit: contain;
+}
+
+.ff-material-image:hover img {
+    transform: none;
+}
+
+.ff-material-library {
+    position: relative;
+    width: 100%;
+    margin: 18px 0 0;
+    padding: 22px 26px 24px;
+    border-color: rgba(216, 179, 106, 0.38);
+    background:
+        radial-gradient(circle at 8% 0%, rgba(159, 84, 37, 0.2), transparent 52%),
+        linear-gradient(145deg, #251a14, #181310 70%);
+    box-shadow: 0 20px 42px rgba(0, 0, 0, 0.25), inset 0 1px rgba(255, 223, 165, 0.07);
+}
+
+.ff-material-library > .ff-eyebrow {
+    letter-spacing: 0.3em;
+}
+
+.ff-material-library .ff-swatches {
+    gap: 18px 14px;
+    margin-top: 24px;
+}
+
+.ff-material-library .ff-swatch {
+    font-size: 0.64rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: #d8c8ad;
+}
+
+.ff-material-library .ff-swatch i {
+    height: 58px;
+    margin-bottom: 10px;
+    border-color: rgba(239, 196, 122, 0.38);
+    box-shadow: inset 0 1px rgba(255, 255, 255, 0.16), 0 5px 12px rgba(0, 0, 0, 0.2);
+}
+
+.ff-material-library .ff-swatch--leather i {
+    background: url("../images/materials.jpg") -185px -270px / 1408px 1008px no-repeat;
+}
+
+.ff-material-library .ff-swatch--acrylic i {
+    background:
+        linear-gradient(112deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.06) 18%, transparent 37%, rgba(255, 255, 255, 0.19) 78%, transparent 84%),
+        linear-gradient(135deg, #5e6265, #39383d 55%, #20232a);
+}
+
+.ff-material-library .ff-swatch--wood i {
+    background: url("../images/materials.jpg") -625px -170px / 1408px 1008px no-repeat;
+}
+
+.ff-material-library .ff-swatch--metal i {
+    background: url("../images/materials.jpg") -1075px -130px / 1408px 1008px no-repeat;
+}
+
+.ff-material-library .ff-swatch--linen i {
+    background:
+        repeating-linear-gradient(0deg, rgba(116, 87, 54, 0.18) 0 1px, transparent 1px 4px),
+        repeating-linear-gradient(90deg, rgba(116, 87, 54, 0.2) 0 1px, transparent 1px 4px),
+        linear-gradient(135deg, #f0e6d2, #cab69a);
+}
+
+.ff-material-library .ff-swatch--velvet i {
+    background: url("../images/materials.jpg") -745px -750px / 1408px 1008px no-repeat;
+}
+
+.ff-material-library .ff-swatch--canvas i {
+    background: url("../images/materials.jpg") -1175px -720px / 1408px 1008px no-repeat;
+}
+
+.ff-material-library .ff-swatch--cork i {
+    background: url("../images/materials.jpg") -375px -750px / 1408px 1008px no-repeat;
 }
 
 .ff-media__glow {
@@ -934,7 +1075,70 @@ body {
     text-transform: uppercase;
 }
 
+@media (max-width: 1100px) {
+    .ff-material-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 34px;
+    }
+
+    .ff-material-intro,
+    .ff-material-showcase {
+        width: min(100%, 800px);
+        margin-right: auto;
+        margin-left: auto;
+    }
+}
+
 @media (max-width: 899px) {
+    .ff .ff-material-section {
+        padding: 68px 0 76px;
+    }
+
+    .ff-material-intro {
+        padding: 30px;
+    }
+
+    .ff-material-intro .ff-body-copy {
+        font-size: 0.94rem;
+        line-height: 1.7;
+    }
+
+    .ff-material-library {
+        width: 100%;
+        margin-top: 18px;
+        padding: 22px 22px 24px;
+    }
+
+    .ff-material-library .ff-swatches {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px 10px;
+    }
+
+    .ff-hero {
+        min-height: 100svh;
+        align-items: center;
+        padding: 170px 0 80px;
+    }
+
+    .ff-hero__media img,
+    .ff-hero__media video {
+        object-position: 68% center;
+    }
+
+    .ff-hero__overlay {
+        background:
+            linear-gradient(180deg, rgba(14, 13, 13, 0.34), rgba(14, 13, 13, 0.22) 45%, rgba(14, 13, 13, 0.62)),
+            linear-gradient(90deg, rgba(14, 13, 13, 0.68), rgba(14, 13, 13, 0.38) 72%, rgba(14, 13, 13, 0.12));
+    }
+
+    .ff-hero__inner {
+        width: min(100%, 680px);
+    }
+
+    .ff-hero h1 {
+        font-size: clamp(2.5rem, 7vw, 3.8rem);
+    }
+
     .ff-section {
         padding: 84px 0;
     }
@@ -945,5 +1149,105 @@ body {
 
     .ff-swatches {
         grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 540px) {
+    .ff .ff-material-section {
+        padding: 52px 0 60px;
+    }
+
+    .ff-material-intro {
+        padding: 24px 20px;
+        border-radius: 18px;
+    }
+
+    .ff-material-intro h2 {
+        font-size: clamp(1.8rem, 8vw, 2.35rem);
+    }
+
+    .ff-material-section .ff-wrap {
+        padding-right: 14px;
+        padding-left: 14px;
+    }
+
+    .ff-material-image {
+        border-radius: 18px;
+    }
+
+    .ff-material-library {
+        width: 100%;
+        margin-top: 14px;
+        padding: 20px 16px 22px;
+        border-radius: 16px;
+    }
+
+    .ff-material-library .ff-swatches {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px 8px;
+        margin-top: 18px;
+    }
+
+    .ff-material-library .ff-swatch {
+        font-size: 0.63rem;
+        letter-spacing: 0.08em;
+    }
+
+    .ff-material-library .ff-swatch i {
+        height: 40px;
+        border-radius: 8px;
+        margin-bottom: 7px;
+    }
+
+    .ff-hero {
+        min-height: 100svh;
+        padding: 156px 0 70px;
+    }
+
+    .ff-hero .ff-wrap {
+        padding-right: 22px;
+        padding-left: 22px;
+    }
+
+    .ff-hero__inner {
+        width: 100%;
+    }
+
+    .ff-hero h1 {
+        font-size: clamp(2.15rem, 9vw, 3rem);
+        margin-bottom: 18px;
+    }
+
+    .ff-hero p {
+        font-size: 0.94rem;
+        line-height: 1.65;
+    }
+
+    .ff-hero__cta {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        margin-top: 24px;
+    }
+
+    .ff-hero__cta .ff-btn {
+        width: 100%;
+        min-width: 0;
+        padding: 14px 12px;
+        font-size: 0.68rem;
+        letter-spacing: 0.12em;
+        line-height: 1.35;
+        text-align: center;
+        white-space: normal;
+    }
+
+    .ff-hero .ff-scroll {
+        display: none;
+    }
+}
+
+@media (max-width: 380px) {
+    .ff-material-library .ff-swatches {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }

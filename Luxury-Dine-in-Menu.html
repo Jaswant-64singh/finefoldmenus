@@ -14,6 +14,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
     <link href="css/responsive.css" rel="stylesheet">
     <link href="css/Luxury-Dine-in-Menu.css" rel="stylesheet">
+    <link href="css/luxury-showcase.css" rel="stylesheet">
+    <script src="js/luxury-showcase.js" defer></script>
     <!--[if lt IE 9]><script src="https://cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.js"></script><![endif]-->
     <style>
         /* Small header logo placed between the service notice and contact number. */
@@ -546,17 +548,16 @@
             <header class="ff-hero">
                 <div class="ff-hero__media">
                     <!-- Reserved media area: replace <img> with a looping <video autoplay muted loop playsinline> -->
-                    <img src="images/hero-dining.jpg"
+                    <img src="images/Luxury-Dine-in-Menu-hero.webp"
                         alt="Luxury fine dining table setting with a premium leather menu cover in candlelight" />
                 </div>
                 <div class="ff-hero__overlay"></div>
                 <div class="ff-frame ff-hero__frame"></div>
                 <div class="ff-wrap">
-                    <div class="ff-hero__inner ff-reveal"
-                        style="text-align: center; display: flex; flex-direction: column; align-items: center; margin: 0 auto;">
+                    <div class="ff-hero__inner ff-reveal">
                         <p class="ff-eyebrow">PREMIUM DINE-IN MENU COLLECTION</p>
                         <div style="margin-top: 18px">
-                            <div class="ff-deco ff-deco--center"><span></span><i></i><i
+                            <div class="ff-deco"><span></span><i></i><i
                                     class="solid"></i><i></i><span></span></div>
                         </div>
                         <h1>Luxury Dine-In Menu Covers <em>Crafted for Exceptional Dining Experiences</em></h1>
@@ -571,7 +572,7 @@
                             lasting
                             impression from the moment your guests take their seats.
                         </p>
-                        <div class="ff-hero__cta" style="justify-content: center;">
+                        <div class="ff-hero__cta">
                             <a href="#quote" class="ff-btn ff-btn--gold">Explore Collection</a>
                             <a href="#quote" class="ff-btn ff-btn--ghost">Request a Custom Quote</a>
                         </div>
@@ -587,7 +588,7 @@
                         <div class="ff-outline ff-outline--tl"></div>
                         <div class="ff-media ff-media--tall">
                             <div class="ff-media__glow"></div>
-                            <img src="images/about-menu.jpg"
+                            <img src="images/Luxury-Dine-in-Menu-about.webp"
                                 alt="Waiter presenting a black leather menu cover with gold embossed logo"
                                 loading="lazy" />
                         </div>
@@ -625,6 +626,57 @@
                 </div>
             </section>
 
+            <!-- ================= PRODUCT SHOWCASE ================= -->
+            <section class="luxury-showcase" aria-labelledby="luxury-showcase-title">
+                <div class="ff-wrap">
+                    <div class="luxury-showcase__heading">
+                        <div><p class="ff-eyebrow">The Amaltas Collection</p>
+                            <h2 class="ff-h2" id="luxury-showcase-title">An Invitation to <em>Look Closer.</em></h2></div>
+                        <p class="ff-body-copy">Warm leather. Intricate details. A distinctive silhouette.<br>Explore the menu in motion and discover the craftsmanship from every angle.</p>
+                    </div>
+                    <div class="luxury-showcase__grid">
+                        <figure class="luxury-showcase__video-card">
+                            <video class="luxury-showcase__video" autoplay muted loop playsinline preload="metadata" poster="images/Luxury-Dine-In-Menu1.jpeg" tabindex="0" aria-label="Luxury Amaltas menu video. Tap to view fullscreen.">
+                                <source src="video/Luxury-Dine-In-Menu-video.mp4" type="video/mp4">
+                                <a href="video/Luxury-Dine-In-Menu-video.mp4">Watch the luxury menu video</a>
+                            </video>
+                            <figcaption>Craftsmanship in motion <span>Tap to expand ↗</span></figcaption>
+                        </figure>
+                        <div class="luxury-showcase__gallery">
+                            <div class="luxury-showcase__photo-stage">
+                                <button class="luxury-showcase__slide luxury-showcase__slide--prev" type="button" aria-label="Previous menu photo">←</button>
+                                <button class="luxury-showcase__image-button" type="button" aria-label="Enlarge luxury menu photo" aria-haspopup="dialog">
+                                    <img id="luxury-showcase-photo" src="images/Luxury-Dine-In-Menu1.jpeg" alt="Amaltas luxury leather menu, arched front cover" loading="lazy" draggable="false">
+                                </button>
+                                <button class="luxury-showcase__slide luxury-showcase__slide--next" type="button" aria-label="Next menu photo">→</button>
+                                <span class="luxury-showcase__zoom-hint">Swipe to browse · Tap to zoom</span>
+                            </div>
+                            <div class="luxury-showcase__thumbs" aria-label="Choose a luxury menu photograph"></div>
+                        </div>
+                    </div>
+                </div>
+                <dialog class="luxury-video-viewer" aria-label="Luxury menu video player">
+                    <button type="button" aria-label="Close video player">Close ×</button>
+                </dialog>
+                <dialog class="luxury-viewer" aria-label="Menu photograph viewer">
+                    <div class="luxury-viewer__toolbar">
+                        <span class="luxury-viewer__count" aria-live="polite">1 / 5</span>
+                        <div class="luxury-viewer__tools">
+                            <button type="button" data-viewer="out" aria-label="Zoom out">−</button>
+                            <button type="button" data-viewer="reset" aria-label="Reset zoom">100%</button>
+                            <button type="button" data-viewer="in" aria-label="Zoom in">＋</button>
+                            <button type="button" data-viewer="close" aria-label="Close image viewer">✕</button>
+                        </div>
+                    </div>
+                    <div class="luxury-viewer__stage"><img alt="" draggable="false"></div>
+                    <div class="luxury-viewer__footer">
+                        <button type="button" data-viewer="prev" aria-label="Previous image">←</button>
+                        <span>Pinch or use + to zoom · Drag to explore</span>
+                        <button type="button" data-viewer="next" aria-label="Next image">→</button>
+                    </div>
+                </dialog>
+            </section>
+
             <!-- ================= WHY CHOOSE ================= -->
             <section class="ff-section" style="background: var(--ff-black-2)">
                 <div class="ff-wrap">
@@ -644,7 +696,7 @@
                     </div>
                     <div class="ff-stagger">
                         <article class="ff-card ff-reveal">
-                            <div class="ff-card__img"><img src="images/about-menu.jpg" alt="" loading="lazy" /></div>
+                            <!-- <div class="ff-card__img"><img src="images/about-menu.jpg" alt="" loading="lazy" /></div> -->
                             <span class="ff-num">01</span>
                             <div class="ff-card__inner">
                                 <div class="ff-icon">
@@ -663,7 +715,7 @@
                             </div>
                         </article>
                         <article class="ff-card ff-reveal">
-                            <div class="ff-card__img"><img src="images/customization.jpg" alt="" loading="lazy" /></div>
+                            <!-- <div class="ff-card__img"><img src="images/customization.jpg" alt="" loading="lazy" /></div> -->
                             <span class="ff-num">02</span>
                             <div class="ff-card__inner">
                                 <div class="ff-icon">
@@ -682,7 +734,7 @@
                             </div>
                         </article>
                         <article class="ff-card ff-reveal">
-                            <div class="ff-card__img"><img src="images/about-menu.jpg" alt="" loading="lazy" /></div>
+                            <!-- <div class="ff-card__img"><img src="images/about-menu.jpg" alt="" loading="lazy" /></div> -->
                             <span class="ff-num">03</span>
                             <div class="ff-card__inner">
                                 <div class="ff-icon">
@@ -700,7 +752,7 @@
                             </div>
                         </article>
                         <article class="ff-card ff-reveal">
-                            <div class="ff-card__img"><img src="images/customization.jpg" alt="" loading="lazy" /></div>
+                            <!-- <div class="ff-card__img"><img src="images/customization.jpg" alt="" loading="lazy" /></div> -->
                             <span class="ff-num">04</span>
                             <div class="ff-card__inner">
                                 <div class="ff-icon">
@@ -722,57 +774,38 @@
             </section>
 
             <!-- ================= MATERIALS ================= -->
-            <section class="ff-section" style="background: var(--ff-black-2)">
-                <div class="ff-wrap ff-split ff-split--reverse">
-                    <div class="ff-split__media ff-reveal">
-                        <div class="ff-outline ff-outline--br"></div>
-                        <div class="ff-media ff-media--wide">
-                            <div class="ff-media__glow"></div>
-                            <img src="images/materials.jpg"
-                                alt="Luxury material swatches: leather, velvet, linen, wood, metal, acrylic, cork and canvas"
+            <section class="ff-section ff-material-section" style="background: var(--ff-black-2)">
+                <div class="ff-wrap ff-material-layout">
+                    <div class="ff-material-intro ff-reveal">
+                        <p class="ff-eyebrow">Premium Materials</p>
+                        <h2 class="ff-h2">Choose the Finish That Fits Your Brand</h2>
+                        <div class="ff-underline"></div>
+                        <p class="ff-body-copy">Explore tactile materials, refined finishes, binding styles, and page
+                            options. Each combination can be tailored to complement your restaurant’s identity and
+                            dining experience.</p>
+                        <p class="ff-body-copy">From durable leather and contemporary acrylic to warm wood, elegant
+                            linen, velvet, canvas, and cork, our team can help you pair the right material with
+                            embossing, foil stamping, stitching, binding, and inner page options.</p>
+                    </div>
+                    <div class="ff-material-showcase ff-reveal">
+                        <div class="ff-media ff-media--wide ff-material-image">
+                            <img src="images/Luxury-Dine-in-Menu-material.webp"
+                                alt="Luxury menu material options, finishes, binding styles and inner page choices"
                                 loading="lazy" />
                         </div>
-                        <div class="ff-floatcard" style="margin-top: 22px">
+                        <div class="ff-floatcard ff-material-library">
                             <p class="ff-eyebrow">Material Library</p>
                             <div class="ff-swatches">
-                                <div class="ff-swatch"><i
-                                        style="background: linear-gradient(135deg,#6b4a30,#3a2417)"></i>Leather</div>
-                                <div class="ff-swatch"><i
-                                        style="background: linear-gradient(135deg,#cfd6d8,#7d8a8f)"></i>Acrylic</div>
-                                <div class="ff-swatch"><i
-                                        style="background: linear-gradient(135deg,#a9773f,#5c3a1c)"></i>Wood</div>
-                                <div class="ff-swatch"><i
-                                        style="background: linear-gradient(135deg,#e3d3a6,#8d7a4c)"></i>Metal</div>
-                                <div class="ff-swatch"><i
-                                        style="background: linear-gradient(135deg,#e6ddcc,#b6a88f)"></i>Linen</div>
-                                <div class="ff-swatch"><i
-                                        style="background: linear-gradient(135deg,#4a1f2a,#20090f)"></i>Velvet</div>
-                                <div class="ff-swatch"><i
-                                        style="background: linear-gradient(135deg,#cdbfa5,#8b7c62)"></i>Canvas</div>
-                                <div class="ff-swatch"><i
-                                        style="background: linear-gradient(135deg,#c9a06a,#8a6337)"></i>Cork</div>
+                                <div class="ff-swatch ff-swatch--leather"><i></i>Leather</div>
+                                <div class="ff-swatch ff-swatch--acrylic"><i></i>Acrylic</div>
+                                <div class="ff-swatch ff-swatch--wood"><i></i>Wood</div>
+                                <div class="ff-swatch ff-swatch--metal"><i></i>Metal</div>
+                                <div class="ff-swatch ff-swatch--linen"><i></i>Linen</div>
+                                <div class="ff-swatch ff-swatch--velvet"><i></i>Velvet</div>
+                                <div class="ff-swatch ff-swatch--canvas"><i></i>Canvas</div>
+                                <div class="ff-swatch ff-swatch--cork"><i></i>Cork</div>
                             </div>
                         </div>
-                    </div>
-                    <div class="ff-split__body ff-reveal">
-                        <p class="ff-eyebrow">Premium Materials</p>
-                        <h2 class="ff-h2" style="margin-top: 16px">Luxury Materials That Complement Your Restaurant's
-                            Ambience</h2>
-                        <div class="ff-underline" style="margin: 18px 0 26px"></div>
-                        <p class="ff-body-copy">
-                            The material you choose sets the mood of the entire presentation. Soft full-grain leather
-                            speaks of
-                            heritage and warmth, brushed metal and acrylic feel contemporary and architectural, while
-                            linen, velvet,
-                            canvas, cork, and wood introduce texture that echoes your interior finishes.
-                        </p>
-                        <p class="ff-body-copy">
-                            Our team helps you select the material, weight, and finish that best suits your lighting,
-                            your table
-                            settings, and the pace of your service—so your menu covers feel like they were made for the
-                            room they live
-                            in, because they were.
-                        </p>
                     </div>
                 </div>
             </section>
@@ -861,7 +894,7 @@
                         <div class="ff-outline ff-outline--tl"></div>
                         <div class="ff-media ff-media--tall">
                             <div class="ff-media__glow"></div>
-                            <img src="images/customization.jpg"
+                            <img src="images/Luxury-Dine-in-Menu-material-imbos.webp"
                                 alt="Artisan gold foil stamping a logo onto a leather menu cover" loading="lazy" />
                         </div>
                     </div>
@@ -909,7 +942,7 @@
             <section class="ff-final" id="quote">
                 <div class="ff-final__media">
                     <!-- Reserved media area for a looping hero video -->
-                    <img src="images/cta-closing.jpg" alt="Rooftop fine dining terrace at dusk with candlelit tables"
+                    <img src="images/Candlelit-Rooftop-Terrace-at-Sunset.webp.webp" alt="Rooftop fine dining terrace at dusk with candlelit tables"
                         loading="lazy" />
                 </div>
                 <div class="ff-final__overlay"></div>

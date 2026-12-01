@@ -1,0 +1,60 @@
+/* Amaltas product gallery — scoped to the luxury dine-in page. */
+.luxury-showcase {
+  padding: clamp(60px, 7vw, 100px) 0;
+  background: radial-gradient(ellipse at 75% 40%, #26362b 0, transparent 62%), #111c18;
+  border-block: 1px solid rgba(216,179,106,.22);
+}
+.luxury-showcase__heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 36px; margin-bottom: 40px; }
+.luxury-showcase__heading .ff-h2 { margin: 12px 0 0; font-size: clamp(2rem,3.5vw,3.2rem); }
+.luxury-showcase__heading em { display: block; color: var(--ff-gold); font-weight: inherit; }
+.luxury-showcase__heading > p { max-width: 390px; margin: 0; color: #c6c9be; }
+.luxury-showcase__grid { display: grid; grid-template-columns: minmax(0,.558fr) minmax(0,.91fr); gap: 24px; max-width: 1100px; margin: auto; align-items: stretch; }
+.luxury-showcase__video-card { position: relative; min-width: 0; margin: 0; overflow: hidden; border: 1px solid #8d7448; border-radius: 12px; background: #18231c; box-shadow: 0 22px 48px #0004; }
+.luxury-showcase__video { display: block; width: 100%; height: auto; aspect-ratio: 464 / 832; object-fit: contain; cursor: zoom-in; }
+.luxury-showcase__video:fullscreen { height: 100%; object-fit: contain; background: #000; }
+.luxury-video-viewer { position: fixed; inset: 0; width: 100%; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 52px 12px 12px; border: 0; background: #070c09; }
+.luxury-video-viewer::backdrop { background: #000e; }
+.luxury-video-viewer .luxury-showcase__video { height: 100%; object-fit: contain; }
+.luxury-video-viewer > button { position: absolute; top: 8px; right: 12px; min-height: 40px; padding: 8px 16px; color: #efd7a8; background: #203027; border: 1px solid #a88b51; border-radius: 6px; }
+.luxury-showcase__video-card figcaption { position: absolute; bottom: 0; inset-inline: 0; display: flex; justify-content: space-between; gap: 12px; padding: 42px 18px 16px; background: linear-gradient(transparent,#0b110ee6); color: #f1e3c9; font-size: 12px; pointer-events: none; }
+.luxury-showcase__video-card figcaption span { color: #e2c486; font-size: 10px; }
+.luxury-showcase__gallery { display: grid; grid-template-columns: minmax(0,1fr) 68px; gap: 12px; padding: 12px; min-width: 0; min-height: 0; border: 1px solid #8d7448; border-radius: 12px; background: linear-gradient(145deg,#b18c5520,#15211b); box-shadow: 0 22px 48px #0004; }
+.luxury-showcase__photo-stage { position: relative; min-width: 0; min-height: 0; overflow: hidden; border-radius: 6px; background: #d9d2c3; }
+.luxury-showcase__image-button { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: transparent; cursor: zoom-in; touch-action: pan-y; }
+.luxury-showcase__image-button img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.luxury-showcase__slide { position: absolute; top: 50%; z-index: 2; width: 32px; height: 32px; padding: 0; transform: translateY(-50%); border: 1px solid #dbc18b; border-radius: 50%; background: #17241de8; color: #f2d7a3; font-size: 18px; line-height: 1; }
+.luxury-showcase__slide--prev { left: 8px; }
+.luxury-showcase__slide--next { right: 8px; }
+.luxury-showcase__zoom-hint { position: absolute; bottom: 0; inset-inline: 0; padding: 28px 8px 12px; text-align: center; background: linear-gradient(transparent,#142018d9); color: #f6ebd7; font-size: 10px; letter-spacing: .04em; pointer-events: none; }
+.luxury-showcase__thumbs { display: grid; grid-template-rows: repeat(5,minmax(0,1fr)); gap: 10px; min-height: 0; }
+.luxury-showcase__thumbs button { min-height: 0; padding: 3px; border: 1px solid #a48a5559; border-radius: 5px; overflow: hidden; background: #27332b; cursor: pointer; }
+.luxury-showcase__thumbs img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.luxury-showcase__thumbs button[aria-pressed="true"] { border-color: #e1b765; background: #b58a4240; box-shadow: 0 0 0 1px #e1b765; }
+.luxury-showcase button:focus-visible, .luxury-showcase video:focus-visible { outline: 2px solid #f0cf8c; outline-offset: 3px; }
+.luxury-viewer { position: fixed; inset: 0; width: 100%; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 16px; border: 0; background: #101812; color: #f4e5cb; }
+.luxury-viewer[open] { display: flex; flex-direction: column; }
+.luxury-viewer::backdrop { background: #000e; }
+.luxury-viewer__toolbar, .luxury-viewer__footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-shrink: 0; }
+.luxury-viewer__tools { display: flex; gap: 8px; }
+.luxury-viewer button { min-width: 44px; min-height: 44px; padding: 8px; color: #edcc8b; background: #203027; border: 1px solid #a88b5159; border-radius: 6px; }
+.luxury-viewer__stage { position: relative; flex: 1; min-height: 0; overflow: hidden; touch-action: none; cursor: grab; margin: 12px 0; }
+.luxury-viewer__stage:active { cursor: grabbing; }
+.luxury-viewer__stage img { width: 100%; height: 100%; max-width: none; object-fit: contain; user-select: none; transform-origin: center; }
+.luxury-viewer__footer span { text-align: center; font-size: 12px; color: #bfc5b8; }
+@media (max-width: 800px) {
+  .luxury-showcase__heading { display: block; }
+  .luxury-showcase__heading > p { margin-top: 22px; max-width: 560px; }
+  .luxury-showcase__grid { grid-template-columns: minmax(0,1fr); max-width: 540px; gap: 20px; }
+  .luxury-showcase__video-card { width: min(100%,360px); justify-self: center; }
+  .luxury-showcase__gallery { grid-template-columns: minmax(0,1fr) clamp(48px,12vw,68px); gap: 8px; padding: 8px; }
+  .luxury-showcase__photo-stage { aspect-ratio: 3 / 4; }
+  .luxury-showcase__slide { display: none; }
+  .luxury-showcase__thumbs { gap: 7px; }
+}
+@media (max-width: 420px) {
+  .luxury-showcase .ff-wrap { padding-inline: 16px; }
+  .luxury-showcase__video-card figcaption { padding-inline: 12px; font-size: 11px; }
+  .luxury-viewer { padding: 10px; }
+  .luxury-viewer__tools { gap: 4px; }
+  .luxury-viewer__footer span { font-size: 10px; }
+}
