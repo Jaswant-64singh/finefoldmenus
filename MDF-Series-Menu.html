@@ -12,6 +12,10 @@
     <link href="css/bootstrap.css" rel="stylesheet">
     <link href="css/style.css" rel="stylesheet">
     <link href="css/MDF-Series-Menu.css" rel="stylesheet">
+    <link href="css/mdf-showcase.css" rel="stylesheet">
+    <link href="red-door-3d/style.css" rel="stylesheet">
+    <link href="red-door-3d/integration.css" rel="stylesheet">
+    <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/","gsap":"https://cdn.jsdelivr.net/npm/gsap@3.12.5/index.js","gsap/ScrollTrigger":"https://cdn.jsdelivr.net/npm/gsap@3.12.5/ScrollTrigger.js"}}</script>
     <link rel="shortcut icon" href="images/favicon.png" type="image/x-icon">
     <link rel="icon" href="images/favicon.png" type="image/x-icon">
     <!-- Responsive -->
@@ -50,7 +54,7 @@
 </head>
 
 <body>
-    <div class="page-wrapper">
+    <div class="page-wrapper mdf-page-wrapper">
 
         <!-- Preloader -->
         <div class="loader-wrap">
@@ -398,6 +402,90 @@
                 </div>
             </section>
 
+            <section class="mdf-showcase" aria-labelledby="mdf-showcase-title">
+                <div class="wrap">
+                    <div class="mdf-showcase__heading">
+                        <div>
+                            <p class="eyebrow">The Red Door · MDF Series</p>
+                            <h2 id="mdf-showcase-title">A closer look at <em>every detail.</em></h2>
+                        </div>
+                        <p>See the structure, finish and hardware that give this menu its distinctive presence. Watch it in motion, then explore each view.</p>
+                    </div>
+                    <div class="mdf-showcase__grid">
+                        <figure class="mdf-showcase__motion">
+                            <video class="mdf-showcase__video" autoplay muted loop playsinline preload="metadata" poster="images/MDF-Series-Menu1.webp" tabindex="0" aria-label="The Red Door MDF menu in motion. Select to view fullscreen.">
+                                <source src="video/MDF-Series-Menu-video.mp4" type="video/mp4">
+                                <a href="video/MDF-Series-Menu-video.mp4">Watch the MDF menu video</a>
+                            </video>
+                            <figcaption><span>01 / In motion</span><span>Tap to expand ↗</span></figcaption>
+                        </figure>
+                        <div class="mdf-showcase__gallery">
+                            <div class="mdf-showcase__stage">
+                                <button class="mdf-showcase__arrow mdf-showcase__arrow--prev" type="button" aria-label="Previous MDF menu photo">←</button>
+                                <button class="mdf-showcase__photo" type="button" aria-label="Enlarge MDF menu photo" aria-haspopup="dialog">
+                                    <img src="images/MDF-Series-Menu1.webp" alt="The Red Door MDF menu, red front cover" draggable="false">
+                                </button>
+                                <button class="mdf-showcase__arrow mdf-showcase__arrow--next" type="button" aria-label="Next MDF menu photo">→</button>
+                                <span class="mdf-showcase__stage-note">Tap to examine detail ↗</span>
+                            </div>
+                            <div class="mdf-showcase__rail" aria-label="Choose an MDF menu photo"></div>
+                        </div>
+                    </div>
+                </div>
+                <dialog class="mdf-showcase__viewer" aria-label="Enlarged MDF menu photo">
+                    <div class="mdf-showcase__viewer-bar">
+                        <span class="mdf-showcase__count">01 / 04</span>
+                        <div>
+                            <button type="button" data-action="out" aria-label="Zoom out">−</button>
+                            <button type="button" data-action="reset" aria-label="Reset zoom">100%</button>
+                            <button type="button" data-action="in" aria-label="Zoom in">+</button>
+                            <button type="button" data-action="close" aria-label="Close enlarged photo">×</button>
+                        </div>
+                    </div>
+                    <div class="mdf-showcase__viewer-stage"><img src="images/MDF-Series-Menu1.webp" alt="The Red Door MDF menu, red front cover" draggable="false"></div>
+                    <div class="mdf-showcase__viewer-footer">
+                        <button type="button" data-action="prev" aria-label="Previous photo">← Previous</button>
+                        <span>Pinch or use the controls to zoom</span>
+                        <button type="button" data-action="next" aria-label="Next photo">Next →</button>
+                    </div>
+                </dialog>
+            </section>
+
+            <section class="rd" id="red-door-experience" aria-label="The Red Door interactive 3D menu showcase">
+                <div class="rd__sticky">
+                    <div class="rd__main">
+                        <div class="rd__copy">
+                            <div class="rd__eyebrow"><span data-kicker>THE RED DOOR · MDF SERIES</span></div>
+                            <h2 class="rd__title" data-title>The Red Door</h2>
+                            <p class="rd__description" data-description>A red double-door menu cover with fine gold lines and a brass clasp.</p>
+                            <p class="rd__guide">Scroll through the views. Drag the menu to rotate it.</p>
+                        </div>
+                        <div class="rd__visual">
+                            <div class="rd__viewport" data-viewport>
+                                <div class="rd__fallback" data-fallback><img src="red-door-3d/assets/reference-front.webp" alt="The Red Door MDF menu with gold artwork, dark binding and brass clasp"></div>
+                                <div class="rd__loader" data-loader role="status"><span class="rd__spinner"></span> Preparing 3D experience</div>
+                                <div class="rd__canvas" data-canvas tabindex="0" aria-label="3D menu. Drag to rotate, pinch to zoom, arrow keys to orbit."></div>
+                                <div class="rd__controls" data-controls hidden>
+                                    <button type="button" data-action="in" aria-label="Zoom in" title="Zoom in">+</button>
+                                    <button type="button" data-action="out" aria-label="Zoom out" title="Zoom out">−</button>
+                                    <button type="button" data-action="reset" aria-label="Reset camera to current stage" title="Reset camera">↺</button>
+                                    <button type="button" data-action="spin" aria-label="Toggle automatic rotation" aria-pressed="false" title="Auto rotate">360°</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="rd__footer">
+                        <nav class="rd__nav" aria-label="3D menu presentation chapters">
+                            <button type="button" data-step="0" aria-current="step">Front</button>
+                            <button type="button" data-step="1">Back</button>
+                            <button type="button" data-step="2">Clasp</button>
+                            <button type="button" data-step="3">Full view</button>
+                        </nav>
+                        <div class="rd__progress" aria-hidden="true"><span data-progress></span></div>
+                    </div>
+                </div>
+            </section>
+
             <!-- SECTION 3 -->
             <section class="section alt">
                 <div class="wrap">
@@ -485,7 +573,7 @@
                     <div class="split-media reveal sticky-media">
                         <div class="frame-outline"></div>
                         <div class="media-box tall zoomable" aria-label="Premium material showcase">
-                            <img src="images/materials-mdf.jpg" alt="Premium Material Showcase">
+                            <img src="images/MDF-Series.webp" alt="Premium Material Showcase">
                         </div>
                     </div>
                 </div>
@@ -653,7 +741,7 @@
             <!-- FINAL CTA -->
             <section class="final" id="final">
                 <div class="final-media" aria-label="Luxury MDF Menu Cover">
-                    <img src="images/closing-mdf.jpg" alt="Luxury MDF Menu Cover">
+                    <img src="images/MDF-Series-cta.webp" alt="Luxury MDF Menu Cover">
                 </div>
                 <div class="final-overlay"></div>
                 <div class="wrap final-inner reveal">
@@ -759,6 +847,8 @@
     <script src="js/parallax.min.js"></script>
     <script src="js/custom-script.js"></script>
     <script src="js/MDF-Series-Menu.js"></script>
+    <script src="js/mdf-showcase.js" defer></script>
+    <script type="module" src="red-door-3d/script.js"></script>
     <script src="js/video-widget.js"></script>
 
 </body>
