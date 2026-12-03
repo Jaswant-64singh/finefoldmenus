@@ -23,6 +23,7 @@
     <link href="css/responsive.css" rel="stylesheet">
     <!-- Page Specific -->
     <link rel="stylesheet" href="css/Waterproof-Menu-NTR.css" />
+    <link rel="stylesheet" href="css/Waterproof-Menu-NTR-showcase.css" />
     <!--[if lt IE 9]><script src="https://cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.js"></script><![endif]-->
 
     <style>
@@ -477,21 +478,16 @@
         <!-- ================= HERO ================= -->
         <header class="hero" id="top">
             <div class="hero__media">
-                <img src="images/hero.jpg"
-                    alt="Luxury poolside restaurant table with a premium waterproof menu cover" />
+                <img src="images/Waterproof-Menu-(NTR)-hero.webp"
+                    alt="Two premium restaurant menu covers on a warmly lit table" />
             </div>
             <div class="hero__overlay"></div>
-            <div class="hero__spot"></div>
             <div class="hero__inner reveal">
                 <p class="eyebrow">Premium Waterproof Menu Collection</p>
                 <div class="deco-divider"><span></span><i class="deco-diamond"></i><span></span></div>
-                <h1 class="hero__title">Waterproof Menu Covers Built for Everyday Hospitality Excellence</h1>
-                <p class="hero__desc">Designed for demanding hospitality environments, our Waterproof Menu Covers (NTR)
-                    combine exceptional durability, premium aesthetics, and effortless maintenance. Engineered to resist
-                    water, moisture, spills, stains, and everyday wear, these menu covers are the perfect choice for
-                    restaurants, cafés, hotels, poolside venues, bars, resorts, and outdoor dining spaces. With complete
-                    customization and elegant finishes, they deliver a professional presentation while ensuring
-                    long-lasting performance in every service environment.</p>
+                <h1 class="hero__title">Waterproof Menu Covers for Every Service</h1>
+                <p class="hero__desc">Durable, easy-care covers made for restaurants, hotels, resorts, and outdoor dining.
+                    Choose the finish and details that suit your brand.</p>
                 <div class="hero__cta">
                     <a href="#materials" class="btn btn--gold ripple">Explore Collection</a>
                     <a href="#final-cta" class="btn btn--ghost ripple">Request a Custom Quote</a>
@@ -509,8 +505,8 @@
             <div class="wrap about__grid">
                 <div class="about__media reveal">
                     <div class="frame-outline"></div>
-                    <img src="images/about.jpg"
-                        alt="Close-up of a waterproof menu cover with water droplets and gold border" loading="lazy" />
+                    <img src="images/Waterproof-Menu-(NTR)-hero-about.webp"
+                        alt="Waterproof menu covers with water droplets and close-up views of their details" loading="lazy" />
                     <div class="badge-float">
                         <span>✔ Waterproof</span>
                         <span>✔ Spill Resistant</span>
@@ -520,21 +516,69 @@
                 <div class="about__cards">
                     <div class="card card--offset reveal">
                         <p class="eyebrow eyebrow--sm">About Waterproof Menu Covers (NTR)</p>
-                        <h2 class="h2 underline-gold">Premium Protection Without Compromising Style</h2>
-                        <p>Waterproof Menu Covers (NTR) are crafted for hospitality spaces where menus are handled
-                            constantly and exposed to moisture, humidity, spills, and outdoor conditions. Built with a
-                            specialised waterproof surface, they keep your menu presentation crisp, clean, and
-                            professional service after service, without the wear, warping, and staining of conventional
-                            covers.</p>
+                        <h2 class="h2 underline-gold">Waterproof protection, considered design.</h2>
+                        <p>Made for busy restaurants, hotels, and outdoor venues, our NTR covers protect menus from
+                            splashes, moisture, and constant handling. Their easy-clean surface keeps every menu
+                            looking its best, service after service.</p>
                     </div>
                     <div class="card card--offset card--second reveal">
-                        <p>Every cover is finished with premium materials and refined detailing, so protection never
-                            comes at the cost of presentation. From matte and gloss surfaces to embossed logos and metal
-                            corner protectors, each piece is tailored to reflect your brand while delivering dependable,
-                            long-lasting performance in the busiest environments.</p>
+                        <p>Choose a matte or gloss finish, add your logo, and complete the cover with details that suit
+                            your space. Each piece brings dependable performance to a presentation that feels distinctly
+                            yours.</p>
                     </div>
                 </div>
             </div>
+        </section>
+
+        <!-- ================= WATERPROOF MENU SHOWCASE ================= -->
+        <section class="ntr-showcase" id="menu-showcase" data-waterproof-showcase aria-labelledby="ntr-showcase-title">
+            <div class="wrap">
+                <div class="ntr-showcase__header">
+                    <div class="ntr-showcase__intro">
+                        <h2 id="ntr-showcase-title">Waterproof menus</h2>
+                        <p>Select a photo to watch its menu in motion.</p>
+                    </div>
+                </div>
+
+                <div class="ntr-showcase__thumbs" data-photo-thumbs role="group" aria-label="Waterproof menu photos"></div>
+                <div class="ntr-showcase__display">
+                    <div class="ntr-showcase__video-column">
+                        <div class="ntr-showcase__label"><span>In motion</span><span class="ntr-showcase__rule"></span></div>
+                        <div class="ntr-showcase__video-frame">
+                            <video src="video/Waterproof-Menu-video.mp4" poster="images/Waterproof-Menu1.webp"
+                                muted loop playsinline controls preload="none" aria-label="Taste of Village menu video"></video>
+                        </div>
+                    </div>
+
+                    <div class="ntr-showcase__gallery-column">
+                        <div class="ntr-showcase__label"><span>Close-up views</span><span class="ntr-showcase__rule"></span></div>
+                        <div class="ntr-showcase__gallery">
+                            <button class="ntr-showcase__photo" type="button" data-photo-open aria-label="Enlarge brown menu front cover photo">
+                                <img src="images/Waterproof-Menu1.webp" alt="Brown waterproof menu front cover" loading="lazy">
+                                <span>View larger ↗</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="ntr-showcase__gallery-footer">
+                    <span data-photo-caption>Taste of Village · Front cover</span>
+                    <div class="ntr-showcase__gallery-controls">
+                        <button type="button" data-photo-prev aria-label="Previous menu photo">←</button>
+                        <span data-photo-count aria-live="polite">1 / 9</span>
+                        <button type="button" data-photo-next aria-label="Next menu photo">→</button>
+                    </div>
+                </div>
+            </div>
+
+            <dialog class="ntr-showcase__viewer" aria-label="Menu photo viewer">
+                <button class="ntr-showcase__viewer-close" type="button" data-viewer-close aria-label="Close photo viewer">×</button>
+                <img alt="">
+                <div class="ntr-showcase__viewer-nav">
+                    <button type="button" data-viewer-prev aria-label="Previous enlarged photo">←</button>
+                    <span data-viewer-count aria-live="polite">1 / 9</span>
+                    <button type="button" data-viewer-next aria-label="Next enlarged photo">→</button>
+                </div>
+            </dialog>
         </section>
 
         <!-- ================= SECTION 3 — WHY CHOOSE ================= -->
@@ -835,7 +879,7 @@
         <!-- ================= FINAL CTA ================= -->
         <section class="final" id="final-cta">
             <div class="final__media">
-                <img src="images/cta.jpg" alt="Elegant rooftop restaurant with a premium menu cover" loading="lazy" />
+                <img src="images/Waterproof-Menu-(NTR)-hero-cta.webp" alt="Elegant rooftop restaurant with a premium menu cover" loading="lazy" />
                 <span class="final__fade"></span>
             </div>
             <div class="final__content reveal">
@@ -931,6 +975,7 @@
     <script src="js/parallax.min.js"></script>
     <script src="js/custom-script.js"></script>
     <script src="js/Waterproof-Menu-NTR.js"></script>
+    <script src="js/Waterproof-Menu-NTR-showcase.js"></script>
     <script src="js/video-widget.js"></script>
 
 </body>

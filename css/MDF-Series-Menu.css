@@ -16,7 +16,7 @@
     --mdf-serif: var(--font-family-Forum);
     --mdf-sans: var(--font-family-DMsans);
     --mdf-r: 22px;
-    --mdf-pad: clamp(44px, 5.5vw, 84px);
+    --mdf-pad: clamp(44px, 5.5vw, 60px);
 }
 
 /* Wrapper that contains only the MDF page-specific content */
