@@ -1128,7 +1128,8 @@ body {
     }
 
     .custom__grid {
-        grid-template-columns: 1fr
+        grid-template-columns: 1fr;
+        gap: 24px;
     }
 
     .custom .chips { margin-top: 0; }
