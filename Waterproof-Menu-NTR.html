@@ -533,39 +533,35 @@
         <!-- ================= WATERPROOF MENU SHOWCASE ================= -->
         <section class="ntr-showcase" id="menu-showcase" data-waterproof-showcase aria-labelledby="ntr-showcase-title">
             <div class="wrap">
-                <div class="ntr-showcase__header">
-                    <div class="ntr-showcase__intro">
-                        <h2 id="ntr-showcase-title">Waterproof menus</h2>
-                        <p>Select a photo to watch its menu in motion.</p>
-                    </div>
-                </div>
-
-                <div class="ntr-showcase__thumbs" data-photo-thumbs role="group" aria-label="Waterproof menu photos"></div>
                 <div class="ntr-showcase__display">
-                    <div class="ntr-showcase__video-column">
-                        <div class="ntr-showcase__label"><span>In motion</span><span class="ntr-showcase__rule"></span></div>
-                        <div class="ntr-showcase__video-frame">
-                            <video src="video/Waterproof-Menu-video.mp4" poster="images/Waterproof-Menu1.webp"
-                                muted loop playsinline controls preload="none" aria-label="Taste of Village menu video"></video>
-                        </div>
+                    <div class="ntr-showcase__intro">
+                        <span class="ntr-showcase__eyebrow">The waterproof collection</span>
+                        <h2 id="ntr-showcase-title">See every side of the menu.</h2>
+                        <p>Explore the covers and inside pages. The film changes with the menu you select.</p>
                     </div>
 
                     <div class="ntr-showcase__gallery-column">
-                        <div class="ntr-showcase__label"><span>Close-up views</span><span class="ntr-showcase__rule"></span></div>
                         <div class="ntr-showcase__gallery">
                             <button class="ntr-showcase__photo" type="button" data-photo-open aria-label="Enlarge brown menu front cover photo">
                                 <img src="images/Waterproof-Menu1.webp" alt="Brown waterproof menu front cover" loading="lazy">
-                                <span>View larger ↗</span>
                             </button>
+                            <div class="ntr-showcase__gallery-controls">
+                                <button type="button" data-photo-prev aria-label="Previous menu photo">←</button>
+                                <button type="button" data-photo-next aria-label="Next menu photo">→</button>
+                            </div>
                         </div>
+                        <div class="ntr-showcase__gallery-footer">
+                            <span data-photo-caption>Taste of Village · Front cover</span>
+                            <span data-photo-count aria-live="polite">1 / 9</span>
+                        </div>
+                        <div class="ntr-showcase__thumbs" data-photo-thumbs role="group" aria-label="Waterproof menu photos"></div>
                     </div>
-                </div>
-                <div class="ntr-showcase__gallery-footer">
-                    <span data-photo-caption>Taste of Village · Front cover</span>
-                    <div class="ntr-showcase__gallery-controls">
-                        <button type="button" data-photo-prev aria-label="Previous menu photo">←</button>
-                        <span data-photo-count aria-live="polite">1 / 9</span>
-                        <button type="button" data-photo-next aria-label="Next menu photo">→</button>
+
+                    <div class="ntr-showcase__video-column">
+                        <div class="ntr-showcase__video-frame">
+                            <video src="video/Waterproof-Menu-video.mp4" poster="images/Waterproof-Menu1.webp"
+                                autoplay muted loop playsinline controls preload="none" aria-label="Taste of Village menu video"></video>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -641,92 +637,63 @@
             <div class="wrap">
                 <header class="sec-head sec-head--center reveal">
                     <!-- <p class="eyebrow eyebrow--sm">Premium Waterproof Materials</p> -->
-                    <h2 class="h2 underline-gold">Engineered for Strength, Designed for Elegance</h2>
-                    <p class="lede">Each Waterproof Menu Cover (NTR) is produced using carefully selected materials that
-                        balance protection with a luxurious tactile feel. The surfaces are chosen to resist water,
-                        stains, and scratches while retaining the depth and richness expected of a premium menu
-                        presentation.</p>
-                    <p class="lede">From textured waterproof finishes to refined synthetic and PU leathers, every option
-                        is tested for real hospitality conditions — frequent handling, cleaning, humidity, and outdoor
-                        exposure.</p>
+                    <h2 class="h2 underline-gold">See the Materials Up Close</h2>
+                    <p class="lede">The surface changes how a menu feels in hand and looks on the table. Compare the
+                        grain, sheen, water protection, and everyday care of each finish below.</p>
                 </header>
                 <div class="swatches">
 
                     <!-- SWATCH 01 — Waterproof NTR Material -->
                     <figure class="swatch reveal">
-                        <!-- DESKTOP: CSS gradient background (unchanged) -->
-                        <span class="swatch__tex t1"></span>
-                        <!-- MOBILE/TABLET: replace src below with your image for swatch 01 -->
-                        <img src="" alt="Waterproof NTR Material" class="swatch__mob-img" />
-                        <figcaption><span class="swatch__num">01</span>Waterproof NTR Material</figcaption>
+                        <span class="swatch__tex t1" aria-hidden="true"></span>
+                        <figcaption><span class="swatch__num">01</span><span class="swatch__name">Waterproof NTR Material</span><span class="swatch__note">Water beads on the sealed outer surface instead of soaking in.</span></figcaption>
                     </figure>
 
                     <!-- SWATCH 02 — Premium Synthetic Leather -->
                     <figure class="swatch reveal">
-                        <!-- DESKTOP: CSS gradient background (unchanged) -->
-                        <span class="swatch__tex t2"></span>
-                        <!-- MOBILE/TABLET: replace src below with your image for swatch 02 -->
-                        <img src="" alt="Premium Synthetic Leather" class="swatch__mob-img" />
-                        <figcaption><span class="swatch__num">02</span>Premium Synthetic Leather</figcaption>
+                        <span class="swatch__tex t2" aria-hidden="true"></span>
+                        <figcaption><span class="swatch__num">02</span><span class="swatch__name">Premium Synthetic Leather</span><span class="swatch__note">Fine grain and neat stitching create a warm leather look.</span></figcaption>
                     </figure>
 
                     <!-- SWATCH 03 — Waterproof PU Leather -->
                     <figure class="swatch reveal">
-                        <!-- DESKTOP: CSS gradient background (unchanged) -->
-                        <span class="swatch__tex t3"></span>
-                        <!-- MOBILE/TABLET: replace src below with your image for swatch 03 -->
-                        <img src="" alt="Waterproof PU Leather" class="swatch__mob-img" />
-                        <figcaption><span class="swatch__num">03</span>Waterproof PU Leather</figcaption>
+                        <span class="swatch__tex t3" aria-hidden="true"></span>
+                        <figcaption><span class="swatch__num">03</span><span class="swatch__name">Waterproof PU Leather</span><span class="swatch__note">A supple, leather-grain finish with a wipeable surface.</span></figcaption>
                     </figure>
 
                     <!-- SWATCH 04 — Textured Waterproof Finish -->
                     <figure class="swatch reveal">
-                        <!-- DESKTOP: CSS gradient background (unchanged) -->
-                        <span class="swatch__tex t4"></span>
-                        <!-- MOBILE/TABLET: replace src below with your image for swatch 04 -->
-                        <img src="" alt="Textured Waterproof Finish" class="swatch__mob-img" />
-                        <figcaption><span class="swatch__num">04</span>Textured Waterproof Finish</figcaption>
+                        <span class="swatch__tex t4" aria-hidden="true"></span>
+                        <figcaption><span class="swatch__num">04</span><span class="swatch__name">Textured Waterproof Finish</span><span class="swatch__note">A visible crosshatch texture adds depth and grip.</span></figcaption>
                     </figure>
 
                     <!-- SWATCH 05 — Matte & Gloss Surface Options -->
                     <figure class="swatch reveal">
-                        <!-- DESKTOP: CSS gradient background (unchanged) -->
-                        <span class="swatch__tex t5"></span>
-                        <!-- MOBILE/TABLET: replace src below with your image for swatch 05 -->
-                        <img src="" alt="Matte and Gloss Surface Options" class="swatch__mob-img" />
-                        <figcaption><span class="swatch__num">05</span>Matte &amp; Gloss Surface Options</figcaption>
+                        <span class="swatch__tex t5" aria-hidden="true"></span>
+                        <figcaption><span class="swatch__num">05</span><span class="swatch__name">Matte &amp; Gloss Surface Options</span><span class="swatch__note">Compare a soft, low-sheen look with a reflective finish.</span></figcaption>
                     </figure>
 
                     <!-- SWATCH 06 — Scratch-Resistant Coating -->
                     <figure class="swatch reveal">
-                        <!-- DESKTOP: CSS gradient background (unchanged) -->
-                        <span class="swatch__tex t6"></span>
-                        <!-- MOBILE/TABLET: replace src below with your image for swatch 06 -->
-                        <img src="" alt="Scratch-Resistant Coating" class="swatch__mob-img" />
-                        <figcaption><span class="swatch__num">06</span>Scratch-Resistant Coating</figcaption>
+                        <span class="swatch__tex t6" aria-hidden="true"></span>
+                        <figcaption><span class="swatch__num">06</span><span class="swatch__name">Scratch-Resistant Coating</span><span class="swatch__note">A protective topcoat helps with everyday handling.</span></figcaption>
                     </figure>
 
                     <!-- SWATCH 07 — Anti-Stain Surface Finish -->
                     <figure class="swatch reveal">
-                        <!-- DESKTOP: CSS gradient background (unchanged) -->
-                        <span class="swatch__tex t7"></span>
-                        <!-- MOBILE/TABLET: replace src below with your image for swatch 07 -->
-                        <img src="" alt="Anti-Stain Surface Finish" class="swatch__mob-img" />
-                        <figcaption><span class="swatch__num">07</span>Anti-Stain Surface Finish</figcaption>
+                        <span class="swatch__tex t7" aria-hidden="true"></span>
+                        <figcaption><span class="swatch__num">07</span><span class="swatch__name">Anti-Stain Surface Finish</span><span class="swatch__note">Small spills stay on the surface for quick cleanup.</span></figcaption>
                     </figure>
 
                     <!-- SWATCH 08 — Easy-Clean Protective Layer -->
                     <figure class="swatch reveal">
-                        <!-- DESKTOP: CSS gradient background (unchanged) -->
-                        <span class="swatch__tex t8"></span>
-                        <!-- MOBILE/TABLET: replace src below with your image for swatch 08 -->
-                        <img src="" alt="Easy-Clean Protective Layer" class="swatch__mob-img" />
-                        <figcaption><span class="swatch__num">08</span>Easy-Clean Protective Layer</figcaption>
+                        <span class="swatch__tex t8" aria-hidden="true"></span>
+                        <figcaption><span class="swatch__num">08</span><span class="swatch__name">Easy-Clean Protective Layer</span><span class="swatch__note">Wipe the cover between services with a soft cloth.</span></figcaption>
                     </figure>
 
                 </div>
-                <p class="closing reveal">Together, these materials ensure your menus remain elegant, hygienic, and
-                    durable — maintaining a premium look and feel long after everyday use.</p>
+                <p class="closing reveal">These close-ups illustrate the finish and care options. Ask for a physical
+                    sample to confirm the exact colour and texture for your venue.</p>
             </div>
             <div class="curve-bottom"></div>
         </section>

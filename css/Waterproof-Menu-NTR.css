@@ -680,59 +680,43 @@ body {
 .swatch {
     margin: 0;
     border: 1px solid var(--gold-line);
-    border-radius: 18px;
+    border-radius: 12px;
     overflow: hidden;
     background: var(--black-3);
-    box-shadow: 0 20px 50px -30px #000;
-    transition: transform 420ms var(--ease), box-shadow 420ms var(--ease), border-color 420ms var(--ease);
-}
-
-/* Remove the staggered offset from the original design */
-.swatch:nth-child(even) {
-    transform: none
+    box-shadow: 0 14px 30px -26px #000;
+    transition: border-color 220ms var(--ease);
 }
 
 .swatch:hover {
-    transform: translateY(-6px);
     border-color: var(--gold);
-    box-shadow: 0 30px 60px -20px rgba(216, 179, 106, .35)
-}
-
-.swatch:nth-child(even):hover {
-    transform: translateY(-6px) scale(1.01)
 }
 
 /* ── Photo area ── */
 .swatch__tex {
     display: block;
     height: 200px;
-    transition: transform 700ms var(--ease);
-    background-image: url('../images/Designed.jpg');
-    background-size: 400% 200%;  /* desktop: 4 cols × 2 rows */
+    background-position: center;
+    background-size: cover;
     background-repeat: no-repeat;
 }
 
-.swatch:hover .swatch__tex {
-    transform: scale(1.05)
-}
-
-/* Desktop sprite positions: col(0–3) × row(0–1) */
-.t1 { background-position: 0%   0% }
-.t2 { background-position: 33%  0% }
-.t3 { background-position: 66%  0% }
-.t4 { background-position: 100% 0% }
-.t5 { background-position: 0%   100% }
-.t6 { background-position: 33%  100% }
-.t7 { background-position: 66%  100% }
-.t8 { background-position: 100% 100% }
+.t1 { background-image: url('../images/waterproof-material-01.webp'); }
+.t2 { background-image: url('../images/waterproof-material-02.webp'); }
+.t3 { background-image: url('../images/waterproof-material-03.webp'); }
+.t4 { background-image: url('../images/waterproof-material-04.webp'); }
+.t5 { background-image: url('../images/waterproof-material-05.webp'); }
+.t6 { background-image: url('../images/waterproof-material-06.webp'); }
+.t7 { background-image: url('../images/waterproof-material-07.webp'); }
+.t8 { background-image: url('../images/waterproof-material-08.webp'); }
 
 /* ── Caption area ── */
 .swatch figcaption {
-    padding: 14px 18px 18px;
+    min-height: 150px;
+    padding: 16px 18px 20px;
     border-top: 1px solid var(--gold-line);
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 7px;
     color: #e4cea5;
     font-family: var(--font-family-Forum);
     font-size: 19px;
@@ -747,7 +731,7 @@ body {
     font-weight: 400;
 }
 
-.swatch figcaption > :not(.swatch__num) {
+.swatch figcaption > .swatch__name {
     font-family: var(--serif);
     font-size: 1.05rem;
     color: var(--ink);
@@ -757,16 +741,11 @@ body {
     line-height: 1.3;
 }
 
-/* ── Mobile / tablet image ── */
-/* Hidden on desktop — only shown on tablet & mobile (≤1100px) */
-.swatch__mob-img {
-    display: none;
-    width: 100%;
-    height: 200px;
-    object-fit: cover;
-    object-position: center;
-    border-radius: 0;
-    flex-shrink: 0;
+.swatch figcaption > .swatch__note {
+    color: #beb4a8;
+    font-family: var(--sans);
+    font-size: .82rem;
+    line-height: 1.5;
 }
 
 /* =========================================================
@@ -1144,29 +1123,6 @@ body {
         grid-template-columns: repeat(2, 1fr)
     }
 
-    /* TABLET (≤1100px): hide CSS gradient, show mobile image */
-    .swatch__tex  { display: none; }
-    .swatch__mob-img {
-        display: block;
-        height: 200px;
-    }
-
-    /* Tablet: 2-col grid — recalculate sprite to 2 cols × 2 rows */
-    .swatch__tex {
-        background-size: 200% 200%;
-    }
-
-    /* Row 1: t1 col-left, t2 col-right, t3 col-left, t4 col-right */
-    /* Row 2: t5 col-left, t6 col-right, t7 col-left, t8 col-right */
-    .t1 { background-position: 0%   0%   }
-    .t2 { background-position: 100% 0%   }
-    .t3 { background-position: 0%   0%   }
-    .t4 { background-position: 100% 0%   }
-    .t5 { background-position: 0%   100% }
-    .t6 { background-position: 100% 100% }
-    .t7 { background-position: 0%   100% }
-    .t8 { background-position: 100% 100% }
-
     .custom__grid {
         grid-template-columns: 1fr
     }
@@ -1269,10 +1225,7 @@ body {
         gap: 14px;
     }
 
-    /* MOBILE (≤680px): image fills full width */
-    .swatch__mob-img {
-        height: 180px;
-    }
+    .swatch__tex { height: 180px; }
 
     /* --- Section 5: CUSTOMIZATION --- */
     /* Stack the two columns into one on mobile */

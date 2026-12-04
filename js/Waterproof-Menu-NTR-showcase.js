@@ -5,10 +5,11 @@
   const village = { name: 'Taste of Village', stem: 'Waterproof-Menu' };
   const roma = { name: 'Pizza Le Roma', stem: 'Waterproof-Menuwhite' };
   const photos = [
-    [village, 1, 'Front cover'], [roma, 1, 'Front cover'],
-    [village, 2, 'Back cover'], [village, 3, 'Spine detail'],
-    [village, 4, 'Signature dishes'], [village, 5, 'Inside spread'],
-    [roma, 2, 'Back cover'], [roma, 3, 'Spine detail'], [roma, 4, 'Inside page']
+    [village, 1, 'Front cover'], [village, 2, 'Back cover'],
+    [village, 3, 'Spine detail'], [village, 4, 'Signature dishes'],
+    [village, 5, 'Inside spread'], [roma, 1, 'Front cover'],
+    [roma, 2, 'Back cover'], [roma, 3, 'Spine detail'],
+    [roma, 4, 'Inside page']
   ].map(([menu, number, caption]) => ({
     menu, src: 'images/' + menu.stem + number + '.webp', caption
   }));
