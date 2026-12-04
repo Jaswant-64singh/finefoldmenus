@@ -768,6 +768,10 @@ body {
     gap: 14px
 }
 
+.custom .chips {
+    margin-top: 120px;
+}
+
 .chip {
     position: relative;
     padding: 14px 24px 14px 44px;
@@ -1126,6 +1130,8 @@ body {
     .custom__grid {
         grid-template-columns: 1fr
     }
+
+    .custom .chips { margin-top: 0; }
 
     .about__grid {
         grid-template-columns: 1fr;
