@@ -34,6 +34,7 @@
 }
 .menu-showcase__video:fullscreen { object-fit: contain; cursor: auto; }
 .fully-customized-content .menu-showcase__display--photo {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) 100px;
   gap: 14px;
@@ -41,7 +42,7 @@
   padding: 16px;
 }
 .fully-customized-content .menu-showcase__photo-stage {
-  --stage-image: url('../images/customizemenu5-preview.webp');
+  --stage-image: url('../images/customized-menu1.webp');
   position: relative;
   min-width: 0;
   aspect-ratio: 3 / 4;
@@ -94,8 +95,13 @@
 .menu-showcase__slide--next { right: 10px; }
 .menu-showcase__slide:hover { background: rgba(14, 13, 13, 0.98); }
 .fully-customized-content .menu-showcase__thumbs {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  bottom: 16px;
+  width: 100px;
   display: grid;
-  grid-template-rows: repeat(5, minmax(0, 1fr));
+  grid-template-rows: repeat(8, minmax(0, 1fr));
   gap: 10px;
   min-height: 0;
 }
@@ -135,6 +141,6 @@
 }
 @media (max-width: 600px) {
   .fully-customized-content .menu-showcase__display--photo { grid-template-columns: minmax(0, 1fr) clamp(54px, 12vw, 78px); gap: 8px; padding: 10px; }
-  .fully-customized-content .menu-showcase__thumbs { gap: 6px; }
+  .fully-customized-content .menu-showcase__thumbs { top: 10px; right: 10px; bottom: 10px; width: clamp(54px, 12vw, 78px); gap: 6px; }
   .fully-customized-content .menu-showcase__thumbs button { padding: 3px; }
 }

@@ -25,7 +25,16 @@
     if (document.fullscreenElement !== video) video.controls = false;
   });
   video.addEventListener('webkitendfullscreen', () => { video.controls = false; });
-  const descriptions = ['Customized Amritsr menu cover, front view', 'Customized menu cover, side detail', 'Customized menu cover, detail view', 'Customized menu cover, additional detail', 'Customized Amritsr menu cover, open interior view'];
+  const descriptions = [
+    'Customized Amritsr menu, front cover',
+    'Customized Amritsr menu, alternate front view',
+    'Customized Amritsr menu, front cover in hand',
+    'Customized Amritsr menu, open interior',
+    'Customized Amritsr menu, angled front view',
+    'Customized Amritsr menu, back cover',
+    'Customized Amritsr menu, binding and corner detail',
+    'Customized Amritsr menu, spine detail'
+  ];
   const photo = section.querySelector('#menu-showcase-photo');
   const imageButton = section.querySelector('.menu-showcase__image-button');
   const photoStage = section.querySelector('.menu-showcase__photo-stage');
@@ -34,9 +43,9 @@
   const stage = dialog.querySelector('.menu-viewer__stage');
   const enlarged = stage.querySelector('img');
   const reset = dialog.querySelector('[data-viewer="reset"]');
-  let index = 4, scale = 1, x = 0, y = 0, oldOverflow = '';
+  let index = 0, scale = 1, x = 0, y = 0, oldOverflow = '';
   const pointers = new Map();
-  const source = (i, preview = false) => !preview && i === 3 ? 'images/customizemenu4.webp.webp' : `images/customizemenu${i + 1}${preview ? '-preview' : ''}.webp`;
+  const source = (i) => `images/customized-menu${i + 1}.webp`;
   function paint() {
     const fit = Math.min(stage.clientWidth / (enlarged.naturalWidth || 1), stage.clientHeight / (enlarged.naturalHeight || 1));
     const maxX = Math.max(0, ((enlarged.naturalWidth || 1) * fit * scale - stage.clientWidth) / 2);
@@ -49,14 +58,14 @@
   function zoom(value) { scale = Math.max(1, Math.min(5, value)); paint(); }
   function select(next) {
     index = (next + descriptions.length) % descriptions.length;
-    photo.src = source(index, true);
+    photo.src = source(index);
     photo.alt = descriptions[index];
-    photoStage.style.setProperty('--stage-image', `url("${source(index, true)}")`);
+    photoStage.style.setProperty('--stage-image', `url("${source(index)}")`);
     [...thumbs.children].forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
     if (dialog.open) {
       enlarged.src = source(index);
       enlarged.alt = descriptions[index];
-      dialog.querySelector('.menu-viewer__count').textContent = `${index + 1} / 5`;
+      dialog.querySelector('.menu-viewer__count').textContent = `${index + 1} / ${descriptions.length}`;
       scale = 1; x = 0; y = 0; paint();
     }
   }
@@ -66,7 +75,7 @@
     button.setAttribute('aria-label', `View photo ${i + 1}: ${description}`);
     button.setAttribute('aria-pressed', String(i === index));
     const image = document.createElement('img');
-    image.src = source(i, true); image.alt = ''; image.loading = 'lazy';
+    image.src = source(i); image.alt = ''; image.loading = 'lazy';
     button.append(image); button.addEventListener('click', () => select(i)); thumbs.append(button);
   });
   section.querySelector('.menu-showcase__slide--prev').addEventListener('click', () => select(index - 1));
