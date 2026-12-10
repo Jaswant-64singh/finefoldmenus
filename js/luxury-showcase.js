@@ -47,7 +47,14 @@
     if (document.fullscreenElement !== video) video.controls = false;
   });
   video.addEventListener('webkitendfullscreen', () => { video.controls = false; });
-  const descriptions = ['Amaltas luxury leather menu, arched front cover', 'Amaltas menu, leather back cover', 'Amaltas menu, binding and side profile', 'Amaltas menu, interior page detail', 'Amaltas menu, illustrated inner cover'];
+  const descriptions = [
+    'Amaltas luxury leather menu, arched front cover',
+    'Amaltas menu, open illustrated inner cover',
+    'Amaltas menu, opened and held in both hands',
+    'Amaltas menu, embossed logo and floral artwork detail',
+    'Amaltas menu, leather back cover',
+    'Amaltas menu, leather binding detail'
+  ];
   const photo = section.querySelector('#luxury-showcase-photo');
   const imageButton = section.querySelector('.luxury-showcase__image-button');
   const photoStage = section.querySelector('.luxury-showcase__photo-stage');
@@ -58,7 +65,7 @@
   const reset = dialog.querySelector('[data-viewer="reset"]');
   let index = 0, scale = 1, x = 0, y = 0, oldOverflow = '';
   const pointers = new Map();
-  const source = (i) => `images/Luxury-Dine-In-Menu${i + 1}.jpeg`;
+  const source = (i) => `images/Luxury-Dine-in-Menu${i + 1}.webp`;
   function paint() {
     const fit = Math.min(stage.clientWidth / (enlarged.naturalWidth || 1), stage.clientHeight / (enlarged.naturalHeight || 1));
     const maxX = Math.max(0, ((enlarged.naturalWidth || 1) * fit * scale - stage.clientWidth) / 2);
@@ -71,14 +78,14 @@
   function zoom(value) { scale = Math.max(1, Math.min(5, value)); paint(); }
   function select(next) {
     index = (next + descriptions.length) % descriptions.length;
-    photo.src = source(index, true);
+    photo.src = source(index);
     photo.alt = descriptions[index];
-    photoStage.style.setProperty('--stage-image', `url("${source(index, true)}")`);
+    photoStage.style.setProperty('--stage-image', `url("${source(index)}")`);
     [...thumbs.children].forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
     if (dialog.open) {
       enlarged.src = source(index);
       enlarged.alt = descriptions[index];
-      dialog.querySelector('.luxury-viewer__count').textContent = `${index + 1} / 5`;
+      dialog.querySelector('.luxury-viewer__count').textContent = `${index + 1} / ${descriptions.length}`;
       scale = 1; x = 0; y = 0; paint();
     }
   }
@@ -88,7 +95,7 @@
     button.setAttribute('aria-label', `View photo ${i + 1}: ${description}`);
     button.setAttribute('aria-pressed', String(i === index));
     const image = document.createElement('img');
-    image.src = source(i, true); image.alt = ''; image.loading = 'lazy';
+    image.src = source(i); image.alt = ''; image.loading = 'lazy';
     button.append(image); button.addEventListener('click', () => select(i)); thumbs.append(button);
   });
   section.querySelector('.luxury-showcase__slide--prev').addEventListener('click', () => select(index - 1));
