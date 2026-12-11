@@ -1153,6 +1153,24 @@ body {
 }
 
 @media (max-width: 540px) {
+    .ff-final__cta {
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .ff-final__cta .ff-btn {
+        box-sizing: border-box;
+        width: min(100%, 330px);
+        min-height: 54px;
+        padding: 14px 12px;
+        font-size: 0.74rem;
+        letter-spacing: 0.08em;
+        line-height: 1.2;
+        text-align: center;
+        white-space: nowrap;
+    }
+
     .ff .ff-material-section {
         padding: 52px 0 60px;
     }
