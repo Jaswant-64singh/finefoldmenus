@@ -33,12 +33,15 @@
     video.addEventListener('webkitendfullscreen', () => { video.controls = false; });
 
     const descriptions = [
-        'The Red Door MDF menu, red front cover',
-        'The Red Door MDF menu, reverse and board construction',
-        'The Red Door MDF menu, edge and binding detail',
-        'The Red Door MDF menu, decorative red finish and hardware'
+        'The Red Door MDF menu, brass clasp hardware close-up',
+        'The Red Door MDF menu, front cover on marble table',
+        'The Red Door MDF menu, front cover with warm table styling',
+        'The Red Door MDF menu, double-door cover opening view',
+        'The Red Door MDF menu, wooden back board and riveted spine',
+        'The Red Door MDF menu, textured side binding and brass clasp detail',
+        'The Red Door MDF menu, upright front presentation'
     ];
-    const source = index => `images/MDF-Series-Menu${index + 1}.webp`;
+    const source = index => `images/MDF-Series-Menu-${String(index + 1).padStart(2, '0')}.webp`;
     const stage = section.querySelector('.mdf-showcase__stage');
     const photoButton = section.querySelector('.mdf-showcase__photo');
     const photo = photoButton.querySelector('img');
@@ -69,7 +72,7 @@
         if (viewer.open) {
             enlarged.src = source(index);
             enlarged.alt = descriptions[index];
-            viewer.querySelector('.mdf-showcase__count').textContent = `${String(index + 1).padStart(2, '0')} / 04`;
+            viewer.querySelector('.mdf-showcase__count').textContent = `${String(index + 1).padStart(2, '0')} / ${String(descriptions.length).padStart(2, '0')}`;
             scale = 1; x = 0; y = 0; paint();
         }
     }
