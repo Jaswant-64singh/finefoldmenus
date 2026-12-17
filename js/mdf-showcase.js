@@ -16,6 +16,7 @@
         else if (video.getBoundingClientRect().top < innerHeight && video.getBoundingClientRect().bottom > 0) playVideo();
     });
     const expandVideo = async () => {
+        if (document.fullscreenElement === video || video.webkitDisplayingFullscreen) return;
         video.controls = true;
         try {
             if (video.requestFullscreen) await video.requestFullscreen();
@@ -32,16 +33,17 @@
     });
     video.addEventListener('webkitendfullscreen', () => { video.controls = false; });
 
-    const descriptions = [
-        'The Red Door MDF menu, brass clasp hardware close-up',
-        'The Red Door MDF menu, front cover on marble table',
-        'The Red Door MDF menu, front cover with warm table styling',
-        'The Red Door MDF menu, double-door cover opening view',
-        'The Red Door MDF menu, wooden back board and riveted spine',
-        'The Red Door MDF menu, textured side binding and brass clasp detail',
-        'The Red Door MDF menu, upright front presentation'
+    const slides = [
+        { src: 'images/MDF-Series-Menu-02.webp', alt: 'The Red Door MDF menu, front cover on marble table' },
+        { src: 'images/MDF-Series-Menu-03.webp', alt: 'The Red Door MDF menu, front cover with warm table styling' },
+        { src: 'images/MDF-Series-Menu-04.webp', alt: 'The Red Door MDF menu, double-door cover opening view' },
+        { src: 'images/MDF-Series-Menu-05.webp', alt: 'The Red Door MDF menu, wooden back board and riveted spine' },
+        { src: 'images/MDF-Series-Menu-06.webp', alt: 'The Red Door MDF menu, textured side binding and brass clasp detail' },
+        { src: 'images/MDF-Series-Menu-07.webp', alt: 'The Red Door MDF menu, upright front presentation' },
+        { src: 'images/MDF-Series-Menu-01.webp', alt: 'The Red Door MDF menu, brass clasp hardware close-up' }
     ];
-    const source = index => `images/MDF-Series-Menu-${String(index + 1).padStart(2, '0')}.webp`;
+    const descriptions = slides.map(s => s.alt);
+    const source = index => slides[index].src;
     const stage = section.querySelector('.mdf-showcase__stage');
     const photoButton = section.querySelector('.mdf-showcase__photo');
     const photo = photoButton.querySelector('img');

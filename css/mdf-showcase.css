@@ -84,6 +84,24 @@
     cursor: zoom-in;
 }
 
+.mdf-page .mdf-showcase__video:fullscreen {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    object-fit: contain;
+    background: #0b0909;
+    cursor: auto;
+}
+
+.mdf-page .mdf-showcase__video:-webkit-full-screen {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    object-fit: contain;
+    background: #0b0909;
+    cursor: auto;
+}
+
 .mdf-page .mdf-showcase__motion figcaption {
     position: absolute;
     inset: auto 0 0;
