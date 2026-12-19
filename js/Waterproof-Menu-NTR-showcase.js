@@ -2,16 +2,18 @@
   const showcase = document.querySelector('[data-waterproof-showcase]');
   if (!showcase) return;
 
-  const village = { name: 'Taste of Village', stem: 'Waterproof-Menu' };
-  const roma = { name: 'Pizza Le Roma', stem: 'Waterproof-Menuwhite' };
+  const village = { name: 'Taste of Village', photoStem: 'Waterproof-Menu-NTRR-', videoStem: 'Waterproof-Menu' };
+  const roma = { name: 'Pizza Le Roma', photoStem: 'Waterproof-Menu-NTR', videoStem: 'Waterproof-Menuwhite' };
   const photos = [
-    [village, 1, 'Front cover'], [village, 2, 'Back cover'],
-    [village, 3, 'Spine detail'], [village, 4, 'Signature dishes'],
-    [village, 5, 'Inside spread'], [roma, 1, 'Front cover'],
-    [roma, 2, 'Back cover'], [roma, 3, 'Spine detail'],
-    [roma, 4, 'Inside page']
+    [village, 1, 'Front cover'], [village, 2, 'Angled open view'],
+    [village, 3, 'Front cover in hand'], [village, 4, 'Table presentation'],
+    [village, 5, 'Inside spread'], [village, 6, 'Back cover in hand'],
+    [village, 7, 'Back cover'],
+    [roma, 1, 'Front cover'], [roma, 2, 'Angled open view'],
+    [roma, 3, 'Front cover in hand'], [roma, 4, 'Inside spread'],
+    [roma, 5, 'Back cover'], [roma, 6, 'Back cover in hand']
   ].map(([menu, number, caption]) => ({
-    menu, src: 'images/' + menu.stem + number + '.webp', caption
+    menu, src: 'images/' + menu.photoStem + number + '.webp', caption
   }));
 
   const video = showcase.querySelector('video');
@@ -57,9 +59,9 @@
     }
     if (menu !== playingMenu) {
       playingMenu = menu;
-      video.poster = 'images/' + menu.stem + '1.webp';
+      video.poster = 'images/' + menu.photoStem + '1.webp';
       video.setAttribute('aria-label', menu.name + ' menu video');
-      video.src = 'video/' + menu.stem + '-video.mp4';
+      video.src = 'video/' + menu.videoStem + '-video.mp4';
       play();
     }
   }
