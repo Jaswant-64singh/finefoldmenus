@@ -93,25 +93,72 @@ if($('.main-header').length){
 	    });
 	}
 
-	//Info Sidebar Toggle
-	if($('.main-header .info-toggler .info-btn').length){
-		//Show Form
-		$('.main-header .info-toggler .info-btn').on('click', function(e) {
+	// Shared contact and navigation drawer controls.
+	function setupDrawer(panelSelector, openerSelector, backdropSelector, bodyClass) {
+		var panel = $(panelSelector);
+		if (!panel.length) return;
+		var opener = $(openerSelector);
+		var lastFocus;
+		var closeControl = panel.find('.cross-icon');
+		if (!closeControl.is('button')) {
+			closeControl.replaceWith($('<button>', {
+				type: 'button',
+				class: closeControl.attr('class'),
+				html: closeControl.html()
+			}));
+		}
+		var panelId = panel.attr('id') || bodyClass + '-dialog';
+		panel.attr({ id: panelId, role: 'dialog', 'aria-modal': 'true', 'aria-label': panel.is('.info-bar') ? 'Visit Us' : 'Menu and contact information', 'aria-hidden': 'true', tabindex: '-1' });
+		panel.find('.cross-icon').attr({ type: 'button', 'aria-label': 'Close ' + (panel.is('.info-bar') ? 'contact information' : 'menu') }).find('span').attr('aria-hidden', 'true');
+		opener.attr({ 'aria-controls': panelId, 'aria-expanded': 'false', 'aria-haspopup': 'dialog' });
+
+		function closeDrawer() {
+			if (panel.attr('aria-hidden') === 'true') return;
+			$('body').removeClass(bodyClass);
+			panel.removeClass('visible-sidebar').attr('aria-hidden', 'true');
+			opener.attr('aria-expanded', 'false');
+			if (panel.is('.hidden-bar')) {
+				panel.find('.side-menu li.dropdown ul').stop(true, true).slideUp();
+				panel.find('.btn-expander i').removeClass('fa-angle-down').addClass('fa-angle-right');
+			}
+			if (lastFocus && document.contains(lastFocus)) lastFocus.focus({ preventScroll: true });
+		}
+
+		opener.on('click', function(e) {
 			e.preventDefault();
-			$('body').addClass('side-content-visible');
+			lastFocus = this;
+			$('body').addClass(bodyClass);
+			if (panel.is('.hidden-bar')) panel.addClass('visible-sidebar');
+			panel.attr('aria-hidden', 'false').scrollTop(0);
+			opener.attr('aria-expanded', 'true');
+			panel.find('.cross-icon')[0].focus({ preventScroll: true });
 		});
-		//Hide Form
-		$('.info-bar .inner-box .cross-icon,.info-back-drop,.close-menu').on('click', function(e) {
+		panel.find('.cross-icon,.close-menu').add(backdropSelector).on('click', function(e) {
 			e.preventDefault();
-			$('body').removeClass('side-content-visible');
+			closeDrawer();
 		});
-		$(document).keydown(function(e){
-	        if(e.keyCode == 27) {
-	            $('body').removeClass('side-content-visible');
-	        }
-	    });
+		$(document).on('keydown', function(e) {
+			if (panel.attr('aria-hidden') === 'true') return;
+			if (e.key === 'Escape') {
+				e.preventDefault();
+				closeDrawer();
+			} else if (e.key === 'Tab') {
+				var items = panel.find('a[href],button:not([disabled]),[tabindex="0"]').filter(':visible');
+				var first = items[0], last = items[items.length - 1];
+				if (e.shiftKey && (document.activeElement === first || document.activeElement === panel[0])) {
+					e.preventDefault();
+					last.focus();
+				} else if (!e.shiftKey && document.activeElement === last) {
+					e.preventDefault();
+					first.focus();
+				}
+			}
+		});
 	}
-	
+
+	setupDrawer('.info-bar', '.main-header .info-toggler .info-btn', '.info-back-drop', 'side-content-visible');
+	setupDrawer('.hidden-bar', '.hidden-bar-opener', '.menu-backdrop', 'visible-sidebar');
+
 	//Hidden Bar Menu Config
 	function hiddenBarMenuConfig() {
 		var menuWrap = $('.hidden-bar .side-menu');
@@ -133,26 +180,6 @@ if($('.main-header').length){
 
 	hiddenBarMenuConfig();
 
-
-	//Custom Scroll for Hidden Sidebar
-	if ($('.hidden-bar').length) {
-		
-		$('.hidden-bar-closer,.menu-backdrop').on('click', function () {
-			$('.hidden-bar,body').removeClass('visible-sidebar');
-			$('.side-menu ul li.dropdown ul').slideUp();
-			$('.side-menu ul li.dropdown > a i').removeClass('fa-angle-right').addClass('fa-angle-down');
-		});
-		$(document).keydown(function(e){
-	        if(e.keyCode == 27) {
-	            $('.hidden-bar,body').removeClass('visible-sidebar');
-	            $('.side-menu ul li.dropdown ul').slideUp();
-					$('.side-menu ul li.dropdown > a i').removeClass('fa-angle-right').addClass('fa-angle-down');
-	        }
-	    });
-		$('.hidden-bar-opener').on('click', function () {
-			$('.hidden-bar,body').addClass('visible-sidebar');
-		});
-	}
 
 	//Banner Carousel
 	if ($('.banner-slider').length) {
