@@ -67,6 +67,10 @@ img {
     max-width: 100%
 }
 
+.main-footer .info-col .logo img {
+    margin-inline: auto;
+}
+
 a {
     text-decoration: none;
     color: inherit

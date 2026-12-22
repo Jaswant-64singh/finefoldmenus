@@ -2,8 +2,8 @@
   const showcase = document.querySelector('[data-waterproof-showcase]');
   if (!showcase) return;
 
-  const village = { name: 'Taste of Village', photoStem: 'Waterproof-Menu-NTRR-', videoStem: 'Waterproof-Menu' };
-  const roma = { name: 'Pizza Le Roma', photoStem: 'Waterproof-Menu-NTR', videoStem: 'Waterproof-Menuwhite' };
+  const village = { name: 'Taste of Village', photoStem: 'Waterproof-Menu-NTRR-', videoSrc: 'video/Taste of Village Menu Edit-compressed.mp4' };
+  const roma = { name: 'Pizza Le Roma', photoStem: 'Waterproof-Menu-NTR', videoSrc: 'video/Pizza Le Roma Menu Edit v2-compressed.mp4' };
   const photos = [
     [village, 1, 'Front cover'], [village, 2, 'Angled open view'],
     [village, 3, 'Front cover in hand'], [village, 4, 'Table presentation'],
@@ -61,7 +61,7 @@
       playingMenu = menu;
       video.poster = 'images/' + menu.photoStem + '1.webp';
       video.setAttribute('aria-label', menu.name + ' menu video');
-      video.src = 'video/' + menu.videoStem + '-video.mp4';
+      video.src = menu.videoSrc;
       play();
     }
   }
