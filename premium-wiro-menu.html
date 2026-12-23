@@ -361,6 +361,250 @@
         @media (prefers-reduced-motion: reduce) {
             .wiro-showcase * { transition: none !important; scroll-behavior: auto !important; }
         }
+
+        /* Matched media panels: portrait film, full-size photo, vertical contact sheet. */
+        .wiro-showcase > .wm-container { max-width: 1200px; container-type: inline-size; }
+        .wiro-showcase__grid {
+            --ws-height: calc((100cqw - 118px) / 1.3125);
+            display: grid;
+            grid-template-columns: minmax(0, calc(var(--ws-height) * .5625)) minmax(0, 1fr);
+            gap: 20px;
+            align-items: start;
+        }
+        .wiro-showcase__grid > div { min-width: 0; }
+        .wiro-showcase__gallery-frame {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 80px;
+            gap: 12px;
+            height: var(--ws-height);
+            min-height: 0;
+            padding: 12px;
+            border: 1px solid var(--wm-border-bright);
+            border-radius: 16px;
+            background: linear-gradient(135deg, #322417, #1c1711 65%);
+            box-shadow: 0 20px 45px -30px #000;
+            overflow: hidden;
+        }
+        .wiro-showcase__stage {
+            position: relative;
+            min-width: 0;
+            height: 100%;
+            padding: 0;
+            border: 1px solid rgba(236,214,166,.5);
+            border-radius: 9px;
+            background: #17130e;
+            box-shadow: none;
+            overflow: hidden;
+        }
+        .wiro-showcase__photo img { object-fit: cover; }
+        .wiro-showcase__film {
+            height: var(--ws-height);
+            padding: 0;
+            border-radius: 16px;
+            border-color: var(--wm-border-bright);
+        }
+        .wiro-showcase__film video,
+        .wiro-showcase__film-poster { border-radius: 0; object-fit: contain; }
+        .wiro-showcase__thumbs {
+            min-width: 0;
+            min-height: 0;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding: 2px;
+            overflow-x: hidden;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            scrollbar-width: thin;
+        }
+        .wiro-showcase .wiro-showcase__thumb {
+            flex: 0 0 72px;
+            width: 100%;
+            height: 72px;
+            padding: 4px;
+            border-radius: 7px;
+            border-color: rgba(216,179,106,.6);
+            background: #493522;
+            opacity: .85;
+        }
+        .wiro-showcase__thumb img { object-fit: contain; }
+        .wiro-showcase .wiro-showcase__thumb[aria-pressed="true"] {
+            background: #694a28;
+            border-color: #f2cf83;
+            box-shadow: 0 0 0 1px #f2cf83;
+        }
+        .wiro-showcase__stage > [data-ws-prev] { left: 10px; }
+        .wiro-showcase__stage > [data-ws-next] { right: 10px; }
+        .wiro-showcase__zoom { right: 12px; bottom: 12px; }
+        .wiro-showcase__caption,
+        .wiro-showcase__film-note { padding-top: 12px; font-size: 12px; line-height: 1.5; }
+        .wiro-showcase__film-note { flex-wrap: wrap; gap: 4px 12px; }
+        @media (max-width: 760px) {
+            .wiro-showcase__grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+            .wiro-showcase__video-column { width: 100%; max-width: 420px; margin-inline: auto; }
+            .wiro-showcase__film { height: auto; aspect-ratio: 9 / 16; }
+            .wiro-showcase__gallery-frame {
+                position: relative;
+                display: block;
+                height: auto;
+                padding-right: 88px;
+            }
+            .wiro-showcase__stage { height: auto; aspect-ratio: 3 / 4; }
+            .wiro-showcase__thumbs {
+                position: absolute;
+                top: 12px;
+                right: 12px;
+                bottom: 12px;
+                width: 64px;
+                height: auto;
+            }
+            .wiro-showcase .wiro-showcase__thumb { flex-basis: 70px; height: 70px; }
+        }
+        @media (max-width: 480px) {
+            .wiro-showcase__gallery-frame { padding: 8px 72px 8px 8px; border-radius: 12px; }
+            .wiro-showcase__thumbs { top: 8px; right: 8px; bottom: 8px; width: 56px; }
+            .wiro-showcase .wiro-showcase__thumb { flex-basis: 62px; height: 62px; padding: 3px; }
+            .wiro-showcase__stage > .wiro-showcase__arrow { width: 34px; height: 34px; top: calc(50% - 17px); font-size: 19px; }
+            .wiro-showcase__stage > [data-ws-prev] { left: 6px; }
+            .wiro-showcase__stage > [data-ws-next] { right: 6px; }
+            .wiro-showcase__zoom { right: 7px; bottom: 7px; font-size: 8px; letter-spacing: .08em; padding: 5px 7px; }
+        }
+    </style>
+
+    <style>
+        /* Sun Plaza banner — responsive layout matched to Fully Customized Menu. */
+        #wm-hero {
+            min-height: 100svh;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            padding: 150px max(5vw, 20px) 30px;
+            background: #100d09;
+        }
+        #wm-hero .wm-hero__bg {
+            position: absolute;
+            inset: 145px 0 0;
+            width: 100%;
+            margin: 0;
+            will-change: auto;
+        }
+        #wm-hero .wm-hero__bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: right center;
+            filter: none;
+        }
+        #wm-hero .wm-hero__overlay {
+            background:
+                linear-gradient(90deg, rgba(14,13,13,.76), rgba(14,13,13,.58) 38%, transparent 75%),
+                linear-gradient(180deg, rgba(14,13,13,.42), transparent 25%, transparent 78%, rgba(14,13,13,.48)),
+                rgba(14,13,13,.18);
+        }
+        #wm-hero .wm-hero__lines { display: none; }
+        #wm-hero .wm-hero__inner {
+            display: block;
+            width: min(100%, 55em);
+            max-width: none;
+            margin: 0 auto 0 0;
+            text-align: left;
+        }
+        #wm-hero .wm-hero__copy {
+            width: 100%;
+            max-width: none;
+            padding-top: 0;
+            text-align: inherit;
+        }
+        #wm-hero .wm-hero__copy h1 {
+            margin-top: 10px;
+            font-size: clamp(2.6rem, 6vw, 3.4rem);
+            line-height: 1.14;
+            letter-spacing: -.01em;
+            overflow-wrap: break-word;
+        }
+        #wm-hero .wm-hero__lead {
+            max-width: 48rem;
+            margin: 16px 0 0;
+            padding: 16px 8px;
+            border-radius: 24px;
+            background: rgba(14,13,13,.35);
+            color: rgba(236,231,221,.85);
+            font-size: .98rem;
+            line-height: 1.65;
+            backdrop-filter: blur(2px);
+        }
+        #wm-hero .wm-btn-row {
+            margin-top: 20px;
+            justify-content: flex-start;
+            flex-wrap: nowrap;
+            gap: 10px;
+        }
+        #wm-hero .wm-btn {
+            flex: 0 1 auto;
+            width: auto;
+            min-width: 0;
+            padding: 14px 18px;
+            font-size: .72rem;
+            letter-spacing: .14em;
+            text-align: center;
+            white-space: normal;
+        }
+        #wm-hero .wm-hero__scroll { display: none; }
+        @media (max-width: 900px) {
+            #wm-hero {
+                min-height: 100svh;
+                flex-direction: column;
+                justify-content: center;
+                padding: 190px 20px 64px;
+            }
+            #wm-hero .wm-hero__bg img {
+                object-fit: cover;
+                object-position: 68% center;
+            }
+            #wm-hero .wm-hero__overlay {
+                background:
+                    linear-gradient(180deg, rgba(14,13,13,.42), transparent 25%, transparent 78%, rgba(14,13,13,.48)),
+                    rgba(14,13,13,.62);
+            }
+            #wm-hero .wm-hero__inner {
+                width: min(100%, 42rem);
+                margin: 0 auto;
+                padding-top: 0;
+                text-align: center;
+            }
+            #wm-hero .wm-hero__copy h1 {
+                text-shadow: 0 2px 18px rgba(0,0,0,.75);
+            }
+            #wm-hero .wm-hero__lead {
+                margin: 16px auto 0;
+                background: rgba(14,13,13,.58);
+                color: var(--wm-white);
+            }
+            #wm-hero .wm-btn-row {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            #wm-hero .wm-hero__scroll {
+                display: block;
+                position: relative;
+                bottom: auto;
+                left: auto;
+                transform: none;
+                margin: 40px auto 0;
+            }
+        }
+        @media (max-width: 767px) {
+            #wm-hero { padding-top: 164px; }
+            #wm-hero .wm-hero__bg { top: 124px; }
+        }
+        @media (max-width: 540px) {
+            #wm-hero .wm-hero__inner { padding-top: 24px; }
+            #wm-hero .wm-hero__copy h1 { font-size: clamp(2rem, 8vw, 2.6rem); }
+            #wm-hero .wm-hero__lead { padding: 16px; }
+            #wm-hero .wm-btn { flex: 1 1 100%; width: 100%; }
+            #wm-hero .wm-eyebrow { font-size: .65rem; letter-spacing: .28em; }
+        }
     </style>
 </head>
 
@@ -660,10 +904,10 @@
                  HERO — "Open the Experience"
                  ============================================================ -->
             <section class="wm-hero" id="wm-hero">
-                <div class="wm-hero__bg" data-parallax="12">
-                    <img src="images/menus/spiral-wire-o-menu.jpg"
-                        alt="Premium custom Wiro menu cover for restaurants and hospitality brands" width="1920"
-                        height="1080">
+                <div class="wm-hero__bg">
+                    <img src="images/Luxury%20Menu%20Showcase%20at%20Sun%20Plaza.webp"
+                        alt="Sun Plaza and Maddy's premium Wiro menus displayed on a gold-edged presentation table"
+                        width="1768" height="890" fetchpriority="high">
                     <div class="wm-hero__overlay"></div>
                 </div>
                 <div class="wm-hero__lines" aria-hidden="true">
@@ -690,44 +934,6 @@
                         </div>
                     </div>
 
-                    <!-- Cinematic CSS-built Wiro menu, slightly open -->
-                    <div class="wm-hero__stage wm-reveal" data-delay="200" aria-hidden="true">
-                        <div class="wm-book-scene" id="wmBookScene">
-                            <div class="wm-book">
-                                <span class="wm-sheet wm-sheet--3"></span>
-                                <span class="wm-sheet wm-sheet--2"></span>
-                                <span class="wm-sheet wm-sheet--1"></span>
-                                <div class="wm-book__cover">
-                                    <span class="wm-book__frame"></span>
-                                    <span class="wm-book__emblem">FINE FOLD MENUS</span>
-                                    <span class="wm-book__tagline">EST. CRAFT &nbsp;&middot;&nbsp; DELHI</span>
-                                </div>
-                                <div class="wm-book__spine">
-                                    <span class="wm-ring"></span><span class="wm-ring"></span><span
-                                        class="wm-ring"></span><span class="wm-ring"></span><span
-                                        class="wm-ring"></span><span class="wm-ring"></span><span
-                                        class="wm-ring"></span><span class="wm-ring"></span><span
-                                        class="wm-ring"></span>
-                                    <span class="wm-spine-shine"></span>
-                                </div>
-                                <div class="wm-book__page">
-                                    <span class="wm-page-head"></span>
-                                    <span class="wm-line wm-line--w60"></span>
-                                    <span class="wm-line"></span>
-                                    <span class="wm-line wm-line--w85"></span>
-                                    <span class="wm-gap"></span>
-                                    <span class="wm-line wm-line--w70"></span>
-                                    <span class="wm-line"></span>
-                                    <span class="wm-line wm-line--w40"></span>
-                                    <span class="wm-gap"></span>
-                                    <span class="wm-line wm-line--w75"></span>
-                                    <span class="wm-line wm-line--w55"></span>
-                                    <span class="wm-page-price"></span>
-                                </div>
-                            </div>
-                            <div class="wm-book-shadow"></div>
-                        </div>
-                    </div>
                 </div>
 
                 <div class="wm-hero__scroll" aria-hidden="true">
@@ -801,24 +1007,8 @@
                         <button class="wiro-showcase__collection" type="button" data-ws-collection="1" aria-pressed="false" aria-controls="wiro-gallery"><span>02</span> Maddy's</button>
                     </div>
                     <div class="wiro-showcase__grid">
-                        <div id="wiro-gallery" aria-label="Premium Wiro menu gallery">
-                            <div class="wiro-showcase__kicker">01 / The details</div>
-                            <div class="wiro-showcase__stage">
-                                <button class="wiro-showcase__photo" type="button" data-ws-open aria-label="Enlarge Sun Plaza Premium Wiro Menu, view 1">
-                                    <img src="images/Premium-Wiro-Menub1-cleaned.webp" alt="Sun Plaza Premium Wiro Menu, view 1" loading="lazy">
-                                    <span class="wiro-showcase__zoom">Explore the detail ↗</span>
-                                </button>
-                                <button class="wiro-showcase__arrow" type="button" data-ws-prev aria-label="Previous menu photo">←</button>
-                                <button class="wiro-showcase__arrow" type="button" data-ws-next aria-label="Next menu photo">→</button>
-                            </div>
-                            <div class="wiro-showcase__caption">
-                                <span data-ws-caption>Sun Plaza · View 01 of 07</span>
-                                <span data-ws-count aria-live="polite" aria-atomic="true">01 / 14</span>
-                            </div>
-                            <div class="wiro-showcase__thumbs" data-ws-thumbs role="group" aria-label="All 14 Wiro menu photos"></div>
-                        </div>
-                        <div>
-                            <div class="wiro-showcase__kicker">02 / In motion</div>
+                        <div class="wiro-showcase__video-column">
+                            <div class="wiro-showcase__kicker">01 / In motion</div>
                             <div class="wiro-showcase__film">
                                 <video data-ws-video muted loop playsinline controls preload="none" hidden aria-label="Sun Plaza menu film"></video>
                                 <img class="wiro-showcase__film-poster" data-ws-poster src="images/Premium-Wiro-Menub1-cleaned.webp" alt="" loading="lazy">
@@ -829,6 +1019,24 @@
                                 </div>
                             </div>
                             <div class="wiro-showcase__film-note"><span data-ws-film-caption>Sun Plaza Premium Wiro Menu</span><span>Crafted to turn heads.</span></div>
+                        </div>
+                        <div id="wiro-gallery" aria-label="Premium Wiro menu gallery">
+                            <div class="wiro-showcase__kicker">02 / The details</div>
+                            <div class="wiro-showcase__gallery-frame">
+                                <div class="wiro-showcase__stage">
+                                    <button class="wiro-showcase__photo" type="button" data-ws-open aria-label="Enlarge Sun Plaza Premium Wiro Menu, view 1">
+                                        <img src="images/Premium-Wiro-Menub1-cleaned.webp" alt="Sun Plaza Premium Wiro Menu, view 1" loading="lazy">
+                                        <span class="wiro-showcase__zoom">Explore the detail ↗</span>
+                                    </button>
+                                    <button class="wiro-showcase__arrow" type="button" data-ws-prev aria-label="Previous menu photo">←</button>
+                                    <button class="wiro-showcase__arrow" type="button" data-ws-next aria-label="Next menu photo">→</button>
+                                </div>
+                                <div class="wiro-showcase__thumbs" data-ws-thumbs role="group" aria-label="All 14 Wiro menu photos"></div>
+                            </div>
+                            <div class="wiro-showcase__caption">
+                                <span data-ws-caption>Sun Plaza · View 01 of 07</span>
+                                <span data-ws-count aria-live="polite" aria-atomic="true">01 / 14</span>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -1588,11 +1796,10 @@
             const root = document.getElementById('wiro-collection');
             if (!root) return;
 
-            // Add each future video path to videoSrc, for example "video/sun-plaza-wiro.mp4".
-            // The matching film will then follow the selected collection automatically.
+            // The matching film follows the selected collection automatically.
             const collections = [
-                { name: 'Sun Plaza', stem: 'Premium-Wiro-Menub', videoSrc: '' },
-                { name: "Maddy's", stem: 'Premium-Wiro-Menu', videoSrc: '' }
+                { name: 'Sun Plaza', stem: 'Premium-Wiro-Menub', videoSrc: 'video/Sun Plaza Wiro Menu Edit-compressed.mp4' },
+                { name: "Maddy's", stem: 'Premium-Wiro-Menu', videoSrc: 'video/Maddys Wiro Menu Edit-compressed.mp4' }
             ];
             const photos = collections.flatMap((collection, group) =>
                 Array.from({ length: 7 }, (_, i) => ({
@@ -1646,9 +1853,9 @@
                     button.setAttribute('aria-pressed', String(Number(button.dataset.wsCollection) === item.group));
                 });
                 const activeThumb = thumbs.children[index];
-                const offset = activeThumb.getBoundingClientRect().left - thumbs.getBoundingClientRect().left;
-                if (offset < 0 || offset + activeThumb.offsetWidth > thumbs.clientWidth) {
-                    thumbs.scrollLeft += offset - (thumbs.clientWidth - activeThumb.offsetWidth) / 2;
+                const offset = activeThumb.getBoundingClientRect().top - thumbs.getBoundingClientRect().top;
+                if (offset < 0 || offset + activeThumb.offsetHeight > thumbs.clientHeight) {
+                    thumbs.scrollTop += offset - (thumbs.clientHeight - activeThumb.offsetHeight) / 2;
                 }
                 if (viewer.open) {
                     enlarged.src = item.src;
