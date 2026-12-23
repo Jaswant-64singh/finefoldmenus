@@ -606,6 +606,214 @@
             #wm-hero .wm-eyebrow { font-size: .65rem; letter-spacing: .28em; }
         }
     </style>
+
+    <style>
+        /* Wiro customization — responsive product presentation and option cards. */
+        #customization {
+            padding: clamp(52px, 7vw, 96px) 20px;
+            background: radial-gradient(ellipse at 0 100%, rgba(216,179,106,.07), transparent 60%), #141311;
+            border-block: 1px solid rgba(216,179,106,.16);
+        }
+        #customization .wm-container { max-width: 1200px; }
+        #customization .wm-tailor-heading {
+            display: grid;
+            grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+            align-items: end;
+            gap: 32px;
+            margin-bottom: 32px;
+            padding-bottom: 28px;
+            border-bottom: 1px solid var(--wm-border);
+        }
+        #customization .wm-tailor-heading h2 {
+            max-width: 670px;
+            margin: 14px 0 0;
+            font-size: clamp(32px, 3.8vw, 50px);
+            line-height: 1.12;
+            text-wrap: balance;
+        }
+        #customization .wm-tailor-heading > p {
+            max-width: 350px;
+            margin: 0 0 2px auto;
+            padding-left: 20px;
+            border-left: 1px solid var(--wm-border);
+            color: #c9c3b9;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+        #customization .wm-tailor-layout {
+            display: grid;
+            grid-template-columns: minmax(0, .86fr) minmax(0, 1.24fr);
+            gap: 24px;
+            align-items: stretch;
+        }
+        #customization .wm-tailor-visual {
+            position: relative;
+            min-width: 0;
+            min-height: 560px;
+            margin: 0;
+            overflow: hidden;
+            border: 1px solid var(--wm-border-bright);
+            border-radius: 14px;
+            background: #19130d;
+        }
+        #customization .wm-tailor-visual > img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+        #customization .wm-tailor-visual::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: linear-gradient(180deg, rgba(0,0,0,.2), transparent 25%, transparent 60%, rgba(12,10,8,.94));
+        }
+        #customization .wm-tailor-label {
+            position: absolute;
+            z-index: 1;
+            top: 20px;
+            left: 20px;
+            padding: 8px 12px;
+            border: 1px solid rgba(236,214,166,.42);
+            border-radius: 4px;
+            background: rgba(17,14,10,.82);
+            color: #f0d9ae;
+            font-size: 10px;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+        }
+        #customization .wm-tailor-visual figcaption {
+            position: absolute;
+            z-index: 1;
+            left: 26px;
+            right: 26px;
+            bottom: 26px;
+            color: #f7eddd;
+        }
+        #customization .wm-tailor-visual figcaption span {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--wm-gold-soft);
+            font-size: 10px;
+            letter-spacing: .22em;
+            text-transform: uppercase;
+        }
+        #customization .wm-tailor-visual figcaption strong {
+            display: block;
+            max-width: 280px;
+            font: 400 clamp(28px, 3vw, 38px)/1.1 var(--wm-serif);
+        }
+        #customization .wm-tailor-cards {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+            min-width: 0;
+        }
+        #customization .wm-tailor-card {
+            position: relative;
+            min-width: 0;
+            padding: clamp(20px, 2.3vw, 28px);
+            border: 1px solid rgba(216,179,106,.23);
+            border-radius: 12px;
+            background: linear-gradient(145deg, #242019, #191816 72%);
+            transition: border-color .25s ease, background-color .25s ease, box-shadow .25s ease;
+        }
+        #customization .wm-tailor-card:hover {
+            border-color: rgba(236,214,166,.65);
+            box-shadow: 0 12px 28px -22px rgba(216,179,106,.5);
+        }
+        #customization .wm-tailor-card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+        #customization .wm-tailor-icon {
+            display: grid;
+            place-items: center;
+            width: 42px;
+            height: 42px;
+            border: 1px solid rgba(216,179,106,.3);
+            border-radius: 9px;
+            color: var(--wm-gold-soft);
+            background: rgba(216,179,106,.06);
+        }
+        #customization .wm-tailor-icon svg {
+            display: block;
+            width: 23px;
+            height: 23px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.4;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+        #customization .wm-tailor-number {
+            color: #b99b68;
+            font-size: 12px;
+            letter-spacing: .12em;
+            font-variant-numeric: tabular-nums;
+        }
+        #customization .wm-tailor-card h3 {
+            margin: 0 0 10px;
+            color: #f8efdf;
+            font-size: clamp(23px, 2.1vw, 28px);
+            line-height: 1.18;
+        }
+        #customization .wm-tailor-card p {
+            margin: 0;
+            color: #c7c1b7;
+            font-size: 14px;
+            line-height: 1.75;
+            overflow-wrap: break-word;
+        }
+        #customization .wm-tailor-card:last-child {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: 42px minmax(0, 1fr);
+            gap: 20px;
+            align-items: start;
+        }
+        #customization .wm-tailor-card:last-child .wm-tailor-card-top { display: contents; }
+        #customization .wm-tailor-card:last-child .wm-tailor-number {
+            position: absolute;
+            right: 24px;
+            top: 24px;
+        }
+        #customization .wm-tailor-card:last-child h3 { padding-right: 28px; }
+        @media (max-width: 1000px) {
+            #customization .wm-tailor-layout { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 18px; }
+            #customization .wm-tailor-card { padding: 20px; }
+            #customization .wm-tailor-card p { font-size: 14px; }
+        }
+        @media (max-width: 800px) {
+            #customization .wm-tailor-heading { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+            #customization .wm-tailor-heading > p { margin: 0; max-width: 580px; }
+            #customization .wm-tailor-layout { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+            #customization .wm-tailor-visual { min-height: 0; aspect-ratio: 3 / 4; width: 100%; max-width: 420px; justify-self: center; }
+            #customization .wm-tailor-cards { gap: 14px; }
+        }
+        @media (max-width: 540px) {
+            #customization { padding-inline: 18px; }
+            #customization .wm-eyebrow { font-size: 10px; letter-spacing: .24em; }
+            #customization .wm-tailor-heading { margin-bottom: 24px; padding-bottom: 24px; }
+            #customization .wm-tailor-heading > p { padding-left: 14px; }
+            #customization .wm-tailor-cards { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+            #customization .wm-tailor-card { padding: 22px; }
+            #customization .wm-tailor-card:last-child { display: block; grid-column: auto; }
+            #customization .wm-tailor-card:last-child .wm-tailor-card-top { display: flex; }
+            #customization .wm-tailor-card:last-child .wm-tailor-number { position: static; }
+            #customization .wm-tailor-card:last-child h3 { padding-right: 0; }
+            #customization .wm-tailor-visual figcaption { left: 22px; right: 22px; bottom: 22px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            #customization .wm-tailor-card { transition: none; }
+        }
+    </style>
 </head>
 
 <body>
@@ -1123,80 +1331,63 @@
             <!-- ============================================================
                  CUSTOMIZATION — Wiro Menu Configurator
                  ============================================================ -->
-            <section class="wm-section wm-section--surface" id="customization">
+            <section class="wm-section wm-section--surface" id="customization" aria-labelledby="wiro-tailor-title">
                 <div class="wm-container">
-                    <div class="wm-head wm-text-center">
-                        <p class="wm-eyebrow wm-reveal">Complete Wiro Menu Customization</p>
-                        <h2 class="wm-title wm-reveal" data-delay="100">Every Detail Tailored to Your Brand</h2>
-                        <div class="wm-rule wm-rule--center wm-reveal" data-delay="150"></div>
-                        <p class="wm-lede wm-reveal" data-delay="200">Your Wiro menu can be customized to create a
-                            consistent and recognizable brand experience across your dining space.</p>
-                    </div>
-
-                    <div class="wm-config wm-reveal" id="wmConfig">
-                        <svg class="wm-config__lines" aria-hidden="true" preserveAspectRatio="none"
-                            viewBox="0 0 100 62">
-                            <line data-line="size" x1="50" y1="31" x2="21" y2="9" />
-                            <line data-line="cover" x1="50" y1="31" x2="20" y2="52" />
-                            <line data-line="logo" x1="50" y1="31" x2="79" y2="7" />
-                            <line data-line="binding" x1="50" y1="31" x2="81" y2="30" />
-                            <line data-line="print" x1="50" y1="31" x2="79" y2="53" />
-                        </svg>
-
-                        <!-- Central mockup -->
-                        <div class="wm-config__menu" aria-hidden="true">
-                            <div class="wm-mini-book">
-                                <div class="wm-mini-book__cover">
-                                    <span class="wm-mini-emblem" data-zone="logo"></span>
-                                </div>
-                                <div class="wm-mini-book__binding" data-zone="binding">
-                                    <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-                                </div>
-                                <div class="wm-mini-book__pages" data-zone="print">
-                                    <span class="wm-mline"></span><span class="wm-mline wm-mline--s"></span><span
-                                        class="wm-mline"></span><span class="wm-mline wm-mline--xs"></span><span
-                                        class="wm-mline wm-mline--s"></span><span class="wm-mline"></span>
-                                </div>
-                                <span class="wm-mini-outline" data-zone="size"></span>
-                                <span class="wm-mini-cover-glow" data-zone="cover"></span>
-                            </div>
+                    <div class="wm-tailor-heading">
+                        <div>
+                            <p class="wm-eyebrow">Complete Wiro Menu Customization</p>
+                            <h2 id="wiro-tailor-title">Every Detail Tailored to Your Brand</h2>
                         </div>
-
-                        <!-- Customization points -->
-                        <article class="wm-node wm-node--tl" data-zone="size" tabindex="0">
-                            <span class="wm-node__dot"></span>
-                            <h3>Custom Size &amp; Format</h3>
-                            <p>Choose the dimensions, orientation, page count, and overall format according to your
-                                menu and table setup.</p>
-                        </article>
-
-                        <article class="wm-node wm-node--bl" data-zone="cover" tabindex="0">
-                            <span class="wm-node__dot"></span>
-                            <h3>Custom Cover Design</h3>
-                            <p>Select your preferred material, color, texture, thickness, and finish to create a
-                                distinctive menu cover.</p>
-                        </article>
-
-                        <article class="wm-node wm-node--tr" data-zone="logo" tabindex="0">
-                            <span class="wm-node__dot"></span>
-                            <h3>Logo Branding</h3>
-                            <p>Add your restaurant or hospitality logo through embossing, debossing, foil stamping,
-                                UV printing, digital printing, or other suitable branding methods.</p>
-                        </article>
-
-                        <article class="wm-node wm-node--mr" data-zone="binding" tabindex="0">
-                            <span class="wm-node__dot"></span>
-                            <h3>Wiro Binding</h3>
-                            <p>Choose suitable Wiro binding colors and specifications to complement the overall design
-                                and provide a coordinated finish.</p>
-                        </article>
-
-                        <article class="wm-node wm-node--br" data-zone="print" tabindex="0">
-                            <span class="wm-node__dot"></span>
-                            <h3>Interior Printing</h3>
-                            <p>Customize your menu pages with food photography, descriptions, pricing, categories,
-                                branding elements, and other required information.</p>
-                        </article>
+                        <p>Your Wiro menu can be customized to create a consistent and recognizable brand experience across your dining space.</p>
+                    </div>
+                    <div class="wm-tailor-layout">
+                        <figure class="wm-tailor-visual">
+                            <img src="images/Premium-Wiro-Menub1-cleaned.webp" alt="Custom Sun Plaza Wiro menu with branded cover and black wire binding" loading="lazy" width="864" height="1152">
+                            <span class="wm-tailor-label">Premium Wiro Menus</span>
+                            <figcaption><span>Made for your brand</span><strong>Your signature.<br>In every detail.</strong></figcaption>
+                        </figure>
+                        <div class="wm-tailor-cards">
+                            <article class="wm-tailor-card">
+                                <div class="wm-tailor-card-top">
+                                    <span class="wm-tailor-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 4v4M12 4v2M16 4v4M4 8h4M4 12h2M4 16h4"/></svg></span>
+                                    <span class="wm-tailor-number" aria-hidden="true">01</span>
+                                </div>
+                                <div><h3>Custom Size &amp; Format</h3><p>Choose the dimensions, orientation, page count, and overall format according to your
+                                menu and table setup.</p></div>
+                            </article>
+                            <article class="wm-tailor-card">
+                                <div class="wm-tailor-card-top">
+                                    <span class="wm-tailor-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg></span>
+                                    <span class="wm-tailor-number" aria-hidden="true">02</span>
+                                </div>
+                                <div><h3>Custom Cover Design</h3><p>Select your preferred material, color, texture, thickness, and finish to create a
+                                distinctive menu cover.</p></div>
+                            </article>
+                            <article class="wm-tailor-card">
+                                <div class="wm-tailor-card-top">
+                                    <span class="wm-tailor-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 9 9-9 9-9-9 9-9Z"/><path d="M9 16V8h6M9 12h5"/></svg></span>
+                                    <span class="wm-tailor-number" aria-hidden="true">03</span>
+                                </div>
+                                <div><h3>Logo Branding</h3><p>Add your restaurant or hospitality logo through embossing, debossing, foil stamping,
+                                UV printing, digital printing, or other suitable branding methods.</p></div>
+                            </article>
+                            <article class="wm-tailor-card">
+                                <div class="wm-tailor-card-top">
+                                    <span class="wm-tailor-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 4h12v16H8"/><path d="M5 6h5M5 10h5M5 14h5M5 18h5"/><path d="M6 3v18"/></svg></span>
+                                    <span class="wm-tailor-number" aria-hidden="true">04</span>
+                                </div>
+                                <div><h3>Wiro Binding</h3><p>Choose suitable Wiro binding colors and specifications to complement the overall design
+                                and provide a coordinated finish.</p></div>
+                            </article>
+                            <article class="wm-tailor-card">
+                                <div class="wm-tailor-card-top">
+                                    <span class="wm-tailor-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 17H4V9h16v8h-2"/><path d="M7 14h10v7H7zM16 11h1"/></svg></span>
+                                    <span class="wm-tailor-number" aria-hidden="true">05</span>
+                                </div>
+                                <div><h3>Interior Printing</h3><p>Customize your menu pages with food photography, descriptions, pricing, categories,
+                                branding elements, and other required information.</p></div>
+                            </article>
+                        </div>
                     </div>
                 </div>
             </section>
@@ -1546,13 +1737,13 @@
                  ============================================================ -->
             <section class="wm-final" id="cta-final">
                 <div class="wm-final__bg">
-                    <img src="images/cta-closing.jpg" alt="" aria-hidden="true" loading="lazy">
+                    <img src="images/wiro-cta-banner.webp" alt="" aria-hidden="true" loading="lazy">
                     <div class="wm-final__overlay"></div>
                 </div>
                 <div class="wm-final__panel wm-reveal">
                     <p class="wm-eyebrow">Final CTA</p>
                     <h2>Create a Wiro Menu That Works Beautifully for Your Brand</h2>
-                    <div class="wm-rule wm-rule--center"></div>
+                    <div class="wm-rule wm-rule--center" aria-hidden="true"><span></span></div>
                     <p class="wm-final__copy">Give your guests a menu that combines easy handling, flexible
                         functionality, and premium presentation. At Fine Fold Menus, we create customized Wiro menus
                         designed around your restaurant's identity, menu requirements, and everyday service needs.
