@@ -46,20 +46,6 @@ if($('.main-header').length){
 	"use strict";
 	
 	
-	//Hide Loading Box (Preloader)
-	function handlePreloader() {
-		if($('.loader-wrap').length){
-			$('.loader-wrap').delay(1000).fadeOut(500);
-		}
-	}
-
-	if ($(".preloader-close").length) {
-        $(".preloader-close").on("click", function(){
-            $('.loader-wrap').delay(200).fadeOut(500);
-        })
-    }
-	
-	
 	//Update Header Style and Scroll to Top
 	function headerStyle() {
 		if($('.main-header').length){
@@ -504,7 +490,6 @@ if($('.main-header').length){
    ========================================================================== */
 	
 	$(window).on('load', function() {
-		handlePreloader();
 		if($('body.page-loaded').length){
 			$('body').addClass('page-done');
 		}
@@ -521,13 +506,3 @@ if($('.main-header').length){
 	
 
 })(window.jQuery);
-
-// Sticky Instagram Reel Video Widget loader (Single Central Control)
-(function() {
-	if (typeof STICKY_REEL_CONFIG === 'undefined' && !document.getElementById('finefold-reel-widget-script')) {
-		var s = document.createElement('script');
-		s.id = 'finefold-reel-widget-script';
-		s.src = 'js/video-widget.js';
-		document.body ? document.body.appendChild(s) : document.head.appendChild(s);
-	}
-})();
