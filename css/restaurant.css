@@ -1,3 +1,149 @@
+/* Restaurant page: hero section */
+.inner-banner.restaurant-hero {
+    display: flex;
+    align-items: center;
+    min-height: clamp(540px, 78vh, 720px);
+    padding: 185px 0 92px;
+    border-bottom: 1px solid rgba(214, 173, 98, 0.24);
+}
+
+.inner-banner.restaurant-hero .video-layer video {
+    opacity: 0.68;
+}
+
+.inner-banner.restaurant-hero::before {
+    background:
+        radial-gradient(ellipse at 50% 45%, rgba(16, 12, 8, 0.44), rgba(14, 11, 8, 0.82) 86%),
+        linear-gradient(180deg, rgba(12, 10, 8, 0.62) 0%, rgba(12, 10, 8, 0.24) 45%, rgba(17, 16, 15, 0.92) 100%);
+}
+
+.inner-banner.restaurant-hero .inner {
+    max-width: 900px;
+}
+
+.inner-banner.restaurant-hero .inner .subtitle {
+    margin-bottom: 12px;
+    color: #e4c590;
+    letter-spacing: 0.28em;
+}
+
+.inner-banner.restaurant-hero .pattern-image {
+    margin-bottom: 22px;
+}
+
+.inner-banner.restaurant-hero .inner h1 {
+    margin: 0 auto;
+    max-width: 860px;
+    font-family: var(--font-family-Forum);
+    font-size: clamp(2.5rem, 4.4vw, 4rem);
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+    color: #f8f4ec;
+    text-shadow: 0 4px 24px rgba(0, 0, 0, 0.55);
+}
+
+.inner-banner.restaurant-hero .inner h1 em {
+    color: #dfb65f;
+    font-style: italic;
+}
+
+.restaurant-hero__desc {
+    margin: 22px auto 0;
+    max-width: 650px;
+    color: rgba(240, 234, 224, 0.88);
+    font: 400 clamp(0.95rem, 1.2vw, 1.08rem)/1.75 var(--font-family-DMsans);
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+}
+
+.restaurant-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 34px;
+}
+
+.restaurant-hero__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 13px 28px;
+    border-radius: 4px;
+    font: 700 11px/1 var(--font-family-DMsans);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: transform 0.22s ease, background 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.restaurant-hero__btn--gold {
+    background: linear-gradient(135deg, #ebd096, #cfa350);
+    border: 1px solid #ebd096;
+    color: #16120c;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+}
+
+.restaurant-hero__btn--gold:hover {
+    background: #f5dfb0;
+    color: #120e09;
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px rgba(216, 179, 106, 0.28);
+}
+
+.restaurant-hero__btn--ghost {
+    background: rgba(18, 14, 10, 0.52);
+    border: 1px solid rgba(228, 197, 144, 0.55);
+    color: #f6efe2;
+    backdrop-filter: blur(6px);
+}
+
+.restaurant-hero__btn--ghost:hover {
+    background: rgba(223, 182, 95, 0.14);
+    border-color: #ebd096;
+    color: #fff5de;
+    transform: translateY(-2px);
+}
+
+@media (max-width: 991px) {
+    .inner-banner.restaurant-hero {
+        min-height: 480px;
+        padding: 165px 0 76px;
+    }
+}
+
+@media (max-width: 767px) {
+    .inner-banner.restaurant-hero {
+        min-height: auto;
+        padding: 145px 0 64px;
+    }
+
+    .inner-banner.restaurant-hero .inner {
+        padding-inline: 22px;
+    }
+
+    .inner-banner.restaurant-hero .inner h1 {
+        font-size: clamp(2.05rem, 8.2vw, 2.75rem);
+        line-height: 1.12;
+    }
+
+    .restaurant-hero__desc {
+        margin-top: 16px;
+        font-size: 0.94rem;
+        line-height: 1.68;
+    }
+
+    .restaurant-hero__actions {
+        margin-top: 26px;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .restaurant-hero__btn {
+        width: min(100%, 300px);
+    }
+}
+
 /* Restaurant page: first-impression introduction */
 .restaurant-intro-showcase {
     background: #11100f;
@@ -263,21 +409,21 @@
 /* Restaurant page: closing quote CTA */
 .restaurant-quote-cta {
     position: relative;
-    min-height: 640px;
+    padding: 108px 24px;
     display: grid;
     place-items: center;
     overflow: hidden;
     isolation: isolate;
     background: #090908;
+    border-top: 1px solid rgba(214, 173, 98, 0.2);
 }
 
 .restaurant-quote-cta__background {
     position: absolute;
     z-index: -2;
-    inset: -24px;
-    background: linear-gradient(180deg, rgba(5, 5, 5, .3) 0%, rgba(5, 5, 5, .79) 65%, #080807 100%), url('../images/background/banner-image-5.jpg') center / cover no-repeat;
-    filter: blur(3px);
-    transform: scale(1.04);
+    inset: 0;
+    background: url('../images/hero-restaurant.jpg') center / cover no-repeat;
+    filter: brightness(0.76) contrast(1.04);
 }
 
 .restaurant-quote-cta:after {
@@ -285,44 +431,54 @@
     position: absolute;
     z-index: -1;
     inset: 0;
-    background: radial-gradient(ellipse at center, transparent 0%, rgba(8, 8, 7, .12) 36%, rgba(7, 7, 6, .88) 100%);
+    background:
+        radial-gradient(ellipse at 50% 50%, rgba(14, 12, 10, 0.44) 0%, rgba(12, 10, 9, 0.72) 85%),
+        linear-gradient(180deg, #11100f 0%, rgba(12, 10, 9, 0.32) 38%, rgba(12, 10, 9, 0.42) 68%, #090908 100%);
 }
 
 .restaurant-quote-cta__frame {
     position: relative;
-    width: min(610px, calc(100% - 42px));
-    min-height: 341px;
-    display: grid;
-    place-items: center;
-    margin: 54px 0;
-    padding: 1px;
-    overflow: hidden;
-    background: rgba(195, 146, 61, .22);
-    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+    width: min(820px, 100%);
+    margin: 0 auto;
+    padding: 54px 48px;
+    border-radius: 16px;
+    background: linear-gradient(160deg, rgba(18, 15, 13, 0.82), rgba(11, 10, 9, 0.76));
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(216, 179, 106, 0.38);
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 240, 204, 0.1);
 }
 
-.restaurant-quote-cta__frame:before {
+.restaurant-quote-cta__frame::before,
+.restaurant-quote-cta__frame::after {
     content: '';
     position: absolute;
-    width: 170%;
-    height: 150%;
-    background: conic-gradient(from 0deg, transparent 0 19%, #eccb7e 23%, transparent 27% 57%, #b98736 62%, transparent 67% 100%);
-    animation: restaurantQuoteBorder 8s linear infinite;
+    width: 34px;
+    height: 34px;
+    border-color: #d7af66;
+    border-style: solid;
+    pointer-events: none;
 }
 
-.restaurant-quote-cta__frame:after {
-    content: '';
-    position: absolute;
-    inset: 1px;
-    background: rgba(10, 10, 9, .78);
-    backdrop-filter: blur(2px);
+.restaurant-quote-cta__frame::before {
+    top: 12px;
+    left: 12px;
+    border-width: 1px 0 0 1px;
+    border-top-left-radius: 8px;
+}
+
+.restaurant-quote-cta__frame::after {
+    bottom: 12px;
+    right: 12px;
+    border-width: 0 1px 1px 0;
+    border-bottom-right-radius: 8px;
 }
 
 .restaurant-quote-cta__content {
     position: relative;
     z-index: 1;
-    max-width: 590px;
-    padding: 32px 47px 39px;
+    max-width: 660px;
+    margin: 0 auto;
     text-align: center;
 }
 
@@ -331,67 +487,120 @@
     align-items: center;
     justify-content: center;
     gap: 11px;
-    margin-bottom: 27px;
-    color: #dcaf58;
-    font: 700 9px/1 var(--font-family-DMsans);
-    letter-spacing: .31em;
+    margin-bottom: 18px;
+    color: #e4c590;
+    font: 700 10px/1 var(--font-family-DMsans);
+    letter-spacing: .28em;
     text-transform: uppercase;
 }
-.restaurant-quote-cta__eyebrow:before, .restaurant-quote-cta__eyebrow:after { content: ''; width: 29px; height: 1px; background: rgba(225, 176, 86, .77); }
-.restaurant-quote-cta__eyebrow i { font-size: 12px; }
+.restaurant-quote-cta__eyebrow:before, .restaurant-quote-cta__eyebrow:after { content: ''; width: 32px; height: 1px; background: rgba(225, 176, 86, .7); }
+.restaurant-quote-cta__eyebrow i { font-size: 11px; }
 
 .restaurant-quote-cta h2 {
-    margin: 0 0 21px;
+    margin: 0;
     color: #fcf8f1;
     font-family: var(--font-family-Forum);
-    font-size: clamp(43px, 4vw, 57px);
+    font-size: clamp(2.2rem, 3.8vw, 3.25rem);
     font-weight: 400;
-    line-height: .91;
-    letter-spacing: -.025em;
+    line-height: 1.12;
+    letter-spacing: -.015em;
 }
 .restaurant-quote-cta h2 em { color: #dfb969; font-style: italic; }
 
+.restaurant-quote-cta__rule {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 148px;
+    margin: 18px auto 22px;
+}
+.restaurant-quote-cta__rule::before,
+.restaurant-quote-cta__rule::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+}
+.restaurant-quote-cta__rule::before {
+    background: linear-gradient(90deg, transparent, #d7af66);
+}
+.restaurant-quote-cta__rule::after {
+    background: linear-gradient(90deg, #d7af66, transparent);
+}
+.restaurant-quote-cta__rule span {
+    width: 7px;
+    height: 7px;
+    border: 1px solid #d7af66;
+    transform: rotate(45deg);
+    flex: none;
+}
+
 .restaurant-quote-cta p {
-    max-width: 475px;
-    margin: 0 auto 31px;
-    color: #eeebe5;
-    font-size: 12px;
-    font-weight: 600;
-    line-height: 1.7;
+    max-width: 600px;
+    margin: 0 auto;
+    color: rgba(240, 234, 224, 0.88);
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.78;
+}
+
+.restaurant-quote-cta__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 32px;
 }
 
 .restaurant-quote-cta__button {
     display: inline-flex;
     align-items: center;
-    gap: 14px;
-    padding: 16px 26px;
-    border: 1px solid #e0b35d;
-    background: #dfb65f;
+    justify-content: center;
+    gap: 12px;
+    min-height: 48px;
+    padding: 13px 26px;
+    border-radius: 4px;
+    border: 1px solid #ebd096;
+    background: linear-gradient(135deg, #ebd096, #cfa350);
     color: #17130d;
-    font: 700 10px/1 var(--font-family-DMsans);
-    letter-spacing: .2em;
+    font: 700 11px/1 var(--font-family-DMsans);
+    letter-spacing: .18em;
     text-transform: uppercase;
-    transition: background .25s ease, color .25s ease, box-shadow .25s ease;
+    text-decoration: none;
+    transition: transform .22s ease, background .25s ease, color .25s ease, border-color .25s ease, box-shadow .25s ease;
 }
-.restaurant-quote-cta__button:hover { background: #1a1711; color: #f4d18c; box-shadow: 0 0 25px rgba(226, 180, 91, .3); }
+.restaurant-quote-cta__button:hover {
+    background: #f5dfb0;
+    color: #120e09;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(216, 179, 106, .3);
+}
 
-@keyframes restaurantQuoteBorder { to { transform: rotate(360deg); } }
+.restaurant-quote-cta__button--ghost {
+    background: rgba(18, 14, 10, 0.52);
+    border-color: rgba(228, 197, 144, 0.55);
+    color: #f6efe2;
+}
+.restaurant-quote-cta__button--ghost:hover {
+    background: rgba(223, 182, 95, 0.14);
+    border-color: #ebd096;
+    color: #fff5de;
+    box-shadow: none;
+}
 
 @media (max-width: 767px) {
-    .restaurant-quote-cta { min-height: 570px; }
-    .restaurant-quote-cta__frame { width: calc(100% - 28px); min-height: 360px; }
-    .restaurant-quote-cta__content { padding: 32px 24px; }
-    .restaurant-quote-cta h2 { font-size: clamp(39px, 10vw, 51px); }
+    .restaurant-quote-cta { padding: 76px 16px; }
+    .restaurant-quote-cta__frame { padding: 40px 22px; }
+    .restaurant-quote-cta h2 { font-size: clamp(2rem, 8.2vw, 2.7rem); }
+    .restaurant-quote-cta p { font-size: 0.94rem; line-height: 1.68; }
+    .restaurant-quote-cta__actions { margin-top: 26px; flex-direction: column; align-items: center; }
+    .restaurant-quote-cta__button { width: min(100%, 300px); }
 }
 
 @media (max-width: 420px) {
-    .restaurant-quote-cta { min-height: 525px; }
-    .restaurant-quote-cta__content { padding: 29px 18px; }
-    .restaurant-quote-cta__eyebrow { gap: 7px; font-size: 8px; letter-spacing: .22em; }.restaurant-quote-cta__eyebrow:before, .restaurant-quote-cta__eyebrow:after { width: 16px; }
-    .restaurant-quote-cta p { font-size: 11px; }.restaurant-quote-cta__button { padding: 15px 18px; font-size: 9px; letter-spacing: .16em; }
+    .restaurant-quote-cta__eyebrow { gap: 7px; font-size: 9px; letter-spacing: .2em; }
+    .restaurant-quote-cta__eyebrow:before, .restaurant-quote-cta__eyebrow:after { width: 18px; }
 }
-
-@media (prefers-reduced-motion: reduce) { .restaurant-quote-cta__frame:before { animation: none; } }
 
 /* Restaurant page: end-to-end customization options */
 .restaurant-customization-grid {
