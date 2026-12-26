@@ -115,7 +115,11 @@ const iconDefs = {
   "stamp": `<path d="M5 22h14"/><path d="M19.27 13.73A2.5 2.5 0 0 0 17.5 13h-11A2.5 2.5 0 0 0 4 13a2.5 2.5 0 0 0 1.73 4.27"/><path d="M7 17h10"/>`,
   "layout": `<rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><line x1="3" x2="21" y1="9" y2="9"/><line x1="9" x2="9" y1="21" y2="9"/>`,
   "gem": `<path d="M6 3h12l4 6-10 13L2 9Z"/><path d="M11 3 8 9l4 13 4-13-3-6"/><path d="M2 9h20"/>`,
-  "droplets": `<path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z"/><path d="M12.56 6.6A1.05 1.05 0 0 0 13 7.05c0 1.16-.57 2.26-1.71 3.19S9.29 12.25 9 13.8c-.29-1.45-1.14-2.84-2.29-3.76S5 8.9 5 10.05c0 2.22 1.8 4.05 4 4.05"/>`
+  "droplets": `<path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z"/><path d="M12.56 6.6A1.05 1.05 0 0 0 13 7.05c0 1.16-.57 2.26-1.71 3.19S9.29 12.25 9 13.8c-.29-1.45-1.14-2.84-2.29-3.76S5 8.9 5 10.05c0 2.22 1.8 4.05 4 4.05"/>`,
+  "sun": `<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>`,
+  "waves": `<path d="M2 10c2 2 4 2 6 0s4-2 6 0 4 2 6 0"/><path d="M2 16c2 2 4 2 6 0s4-2 6 0 4 2 6 0"/>`,
+  "umbrella": `<path d="M22 12a10.06 10.06 1 0 0-20 0Z"/><path d="M12 12v8a2 2 0 0 0 4 0"/><path d="M12 2v1"/>`,
+  "building": `<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M9 15h1M14 15h1M9 21v-3h6v3"/>`
 };
 
 function svgIcon(name, size = 24) {
@@ -171,27 +175,40 @@ if (studioItems) {
   `).join("");
 }
 
-/* ---------- Render: Hospitality — Destination Grid ---------- */
+/* ---------- Render: Hospitality — Destination Grid (Zero-Image Editorial Cards) ---------- */
 const destGrid = document.getElementById("pm-destinations");
 if (destGrid) {
-  const destinationImages = [
-    "images/experience.jpg", "images/hero-dining.jpg", "images/craft.jpg", "images/materials.jpg",
-    "images/hardcover-menus.jpg", "images/brand-value.jpg", "images/menu.jpg", "images/menu-1.jpg",
-    "images/experience.jpg", "images/hero-dining.jpg", "images/craft.jpg", "images/hardcover-menus.jpg",
-    "images/materials.jpg", "images/brand-value.jpg"
+  const destinationMeta = [
+    { sub: "Five-star pool decks", icon: "crown" },
+    { sub: "Oceanfront & sea-view tables", icon: "waves" },
+    { sub: "Cabana & lounger service", icon: "umbrella" },
+    { sub: "Curated intimate terraces", icon: "gem" },
+    { sub: "High-energy poolside decks", icon: "sparkle" },
+    { sub: "Sun-lit coastal lounges", icon: "sun" },
+    { sub: "Skyline terrace dining", icon: "building" },
+    { sub: "All-day open-air seating", icon: "layout" },
+    { sub: "Quick bites & refreshments", icon: "droplet" },
+    { sub: "Private suite & plunge pools", icon: "crown" },
+    { sub: "Member lounge decks", icon: "gem" },
+    { sub: "Leisure & family pool areas", icon: "umbrella" },
+    { sub: "Patios & garden courtyards", icon: "sun" },
+    { sub: "Multi-property consistency", icon: "building" }
   ];
 
-  destGrid.innerHTML = destinations.map((d, i) => `
-    <div class="pm-destination pm-reveal" data-delay="${(i % 4) * 60}">
-      <div class="pm-destination__bg">
-        <img src="${destinationImages[i]}" alt="" loading="lazy" />
+  destGrid.innerHTML = destinations.map((d, i) => {
+    const meta = destinationMeta[i] || { sub: "Hospitality dining", icon: "sparkle" };
+    return `
+    <article class="pm-destination pm-reveal" data-delay="${(i % 5) * 55}">
+      <div class="pm-destination__head">
+        <span class="pm-destination__num">${String(i + 1).padStart(2, '0')}</span>
+        <span class="pm-destination__icon" aria-hidden="true">${svgIcon(meta.icon, 17)}</span>
       </div>
-      <div class="pm-destination__text">
-        <span class="pm-destination__icon">&#9670;</span>
-        ${d}
+      <div class="pm-destination__body">
+        <h3 class="pm-destination__title">${d}</h3>
+        <span class="pm-destination__sub">${meta.sub}</span>
       </div>
-    </div>
-  `).join("");
+    </article>`;
+  }).join("");
 }
 
 /* ---------- Render: Applications — Horizontal Showcase ---------- */

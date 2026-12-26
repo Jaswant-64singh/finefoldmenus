@@ -205,6 +205,350 @@
                 height: 30px;
             }
         }
+
+        /* ============================================================
+           POOLSIDE REAL MENU SHOWCASE
+           ============================================================ */
+        .poolside-menu-content .pm-showcase {
+            position: relative;
+            isolation: isolate;
+            border-block: 1px solid rgba(216, 179, 106, 0.24);
+            background:
+                radial-gradient(circle at 16% 24%, rgba(32, 148, 166, 0.16), transparent 44%),
+                radial-gradient(circle at 86% 76%, rgba(216, 179, 106, 0.12), transparent 46%),
+                linear-gradient(180deg, #0b1417 0%, #0f1d21 52%, #0e0d0d 100%);
+            overflow: hidden;
+        }
+        .poolside-menu-content .pm-showcase::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            background: radial-gradient(ellipse at 50% 0%, rgba(120, 214, 224, 0.06), transparent 62%);
+            pointer-events: none;
+        }
+        .poolside-menu-content .pm-showcase .pm-section-title em {
+            color: var(--pm-gold);
+            font-style: italic;
+        }
+        .poolside-menu-content .pm-showcase__grid {
+            display: grid;
+            grid-template-columns: minmax(0, 0.61fr) minmax(0, 1fr);
+            gap: clamp(18px, 2.4vw, 28px);
+            max-width: 1180px;
+            margin: 44px auto 0;
+            align-items: stretch;
+        }
+        .poolside-menu-content .pm-showcase__video-card,
+        .poolside-menu-content .pm-showcase__gallery {
+            min-width: 0;
+            margin: 0;
+            border: 1px solid rgba(216, 179, 106, 0.56);
+            border-radius: 18px;
+            overflow: hidden;
+            background: linear-gradient(155deg, rgba(19, 43, 49, 0.9), rgba(10, 20, 23, 0.96));
+            box-shadow:
+                0 24px 54px rgba(0, 0, 0, 0.52),
+                inset 0 0 0 4px rgba(102, 204, 214, 0.06);
+        }
+        .poolside-menu-content .pm-showcase__video-card {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+        .poolside-menu-content .pm-showcase__video {
+            display: block;
+            width: 100%;
+            height: 100%;
+            aspect-ratio: 9 / 16;
+            object-fit: cover;
+            background: #091316;
+            cursor: zoom-in;
+        }
+        .poolside-menu-content .pm-showcase__video:fullscreen {
+            width: 100%;
+            height: 100%;
+            aspect-ratio: auto;
+            object-fit: contain;
+            background: #091316;
+            cursor: auto;
+        }
+        .poolside-menu-content .pm-showcase__video:-webkit-full-screen {
+            width: 100%;
+            height: 100%;
+            aspect-ratio: auto;
+            object-fit: contain;
+            background: #091316;
+            cursor: auto;
+        }
+        .poolside-menu-content .pm-showcase__video-card figcaption {
+            position: absolute;
+            inset: auto 0 0;
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 46px 18px 15px;
+            background: linear-gradient(transparent, rgba(7, 15, 17, 0.9));
+            color: #f3ece0;
+            font-size: 0.7rem;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            pointer-events: none;
+        }
+        .poolside-menu-content .pm-showcase__video-card figcaption span:last-child {
+            color: var(--pm-gold-soft);
+        }
+        .poolside-menu-content .pm-showcase__gallery {
+            display: flex;
+            flex-direction: column;
+            padding: 15px;
+            gap: 12px;
+        }
+        .poolside-menu-content .pm-showcase__stage-wrap {
+            position: relative;
+            flex: 1;
+            min-height: 0;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 92px;
+            gap: 12px;
+        }
+        .poolside-menu-content .pm-showcase__photo-stage {
+            --pm-stage-image: url('images/Poolside-Menu1.webp');
+            position: relative;
+            min-width: 0;
+            aspect-ratio: 3 / 4;
+            overflow: hidden;
+            border: 1px solid rgba(216, 179, 106, 0.58);
+            border-radius: 12px;
+            background: #e6ebe9;
+            isolation: isolate;
+        }
+        .poolside-menu-content .pm-showcase__photo-stage::before {
+            content: '';
+            position: absolute;
+            inset: -24px;
+            z-index: 0;
+            background: var(--pm-stage-image) center / cover no-repeat;
+            filter: blur(18px) saturate(1.08);
+            opacity: 0.28;
+            pointer-events: none;
+        }
+        .poolside-menu-content .pm-showcase__image-button {
+            position: relative;
+            z-index: 1;
+            display: block;
+            width: 100%;
+            height: 100%;
+            padding: 0;
+            background: transparent;
+            cursor: zoom-in;
+            touch-action: pan-y;
+        }
+        .poolside-menu-content .pm-showcase__image-button img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+        .poolside-menu-content .pm-showcase__slide {
+            position: absolute;
+            top: 50%;
+            z-index: 2;
+            display: grid;
+            place-items: center;
+            width: 38px;
+            height: 38px;
+            transform: translateY(-50%);
+            border: 1px solid rgba(236, 214, 166, 0.85);
+            border-radius: 50%;
+            background: rgba(12, 26, 30, 0.86);
+            color: var(--pm-gold-soft);
+            font-size: 18px;
+            line-height: 1;
+            backdrop-filter: blur(6px);
+            transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+        }
+        .poolside-menu-content .pm-showcase__slide--prev { left: 12px; }
+        .poolside-menu-content .pm-showcase__slide--next { right: 12px; }
+        .poolside-menu-content .pm-showcase__slide:hover {
+            background: var(--pm-gold);
+            color: #111c1e;
+            transform: translateY(-50%) scale(1.06);
+        }
+        .poolside-menu-content .pm-showcase__stage-note {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            z-index: 2;
+            padding: 20px 14px 10px 30px;
+            color: #f8eedc;
+            font-size: 0.64rem;
+            letter-spacing: 0.13em;
+            text-transform: uppercase;
+            background: linear-gradient(90deg, transparent, rgba(9, 20, 23, 0.82));
+            pointer-events: none;
+        }
+        .poolside-menu-content .pm-showcase__thumbs {
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            width: 92px;
+            display: grid;
+            grid-template-rows: repeat(5, minmax(0, 1fr));
+            gap: 10px;
+            min-height: 0;
+        }
+        .poolside-menu-content .pm-showcase__thumbs button {
+            min-width: 0;
+            min-height: 0;
+            padding: 4px;
+            border: 1px solid rgba(216, 179, 106, 0.42);
+            border-radius: 9px;
+            background: rgba(14, 30, 34, 0.85);
+            overflow: hidden;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .poolside-menu-content .pm-showcase__thumbs button:hover,
+        .poolside-menu-content .pm-showcase__thumbs button[aria-pressed="true"] {
+            border-color: var(--pm-gold-soft);
+            box-shadow: 0 0 0 1.5px var(--pm-gold), 0 0 16px rgba(216, 179, 106, 0.38);
+        }
+        .poolside-menu-content .pm-showcase__thumbs img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+        .poolside-menu-content .pm-showcase__meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 2px 4px 0;
+            border-top: 1px solid rgba(216, 179, 106, 0.22);
+            padding-top: 10px;
+            font-size: 0.84rem;
+            color: #e7dfd0;
+        }
+        .poolside-menu-content .pm-showcase__meta span:last-child {
+            color: var(--pm-gold-soft);
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+        }
+        .poolside-menu-content .pm-showcase button:focus-visible,
+        .poolside-menu-content .pm-showcase video:focus-visible {
+            outline: 2px solid var(--pm-gold-soft);
+            outline-offset: 3px;
+        }
+        .poolside-menu-content .pm-viewer {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100dvh;
+            max-width: none;
+            max-height: none;
+            margin: 0;
+            padding: 16px;
+            border: 0;
+            background: #0a1214;
+            color: #f4ece0;
+        }
+        .poolside-menu-content .pm-viewer[open] {
+            display: flex;
+            flex-direction: column;
+        }
+        .poolside-menu-content .pm-viewer::backdrop {
+            background: rgba(0, 0, 0, 0.9);
+        }
+        .poolside-menu-content .pm-viewer__toolbar,
+        .poolside-menu-content .pm-viewer__footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+        .poolside-menu-content .pm-viewer__tools {
+            display: flex;
+            gap: 8px;
+        }
+        .poolside-menu-content .pm-viewer button {
+            min-width: 44px;
+            min-height: 44px;
+            padding: 8px 12px;
+            color: var(--pm-gold-soft);
+            border: 1px solid rgba(216, 179, 106, 0.5);
+            border-radius: 8px;
+            background: rgba(19, 43, 49, 0.85);
+        }
+        .poolside-menu-content .pm-viewer__stage {
+            position: relative;
+            flex: 1;
+            min-height: 0;
+            margin: 12px 0;
+            overflow: hidden;
+            touch-action: none;
+            cursor: grab;
+        }
+        .poolside-menu-content .pm-viewer__stage:active { cursor: grabbing; }
+        .poolside-menu-content .pm-viewer__stage img {
+            width: 100%;
+            height: 100%;
+            max-width: none;
+            object-fit: contain;
+            user-select: none;
+            transform-origin: center;
+        }
+        .poolside-menu-content .pm-viewer__footer span {
+            text-align: center;
+            color: #b7c2c3;
+            font-size: 12px;
+        }
+        @media (max-width: 950px) {
+            .poolside-menu-content .pm-showcase__grid {
+                grid-template-columns: minmax(0, 1fr);
+                max-width: 600px;
+                gap: 22px;
+            }
+            .poolside-menu-content .pm-showcase__video-card {
+                width: min(100%, 360px);
+                margin: 0 auto;
+            }
+            .poolside-menu-content .pm-showcase__video {
+                height: auto;
+            }
+            .poolside-menu-content .pm-showcase__slide {
+                display: none;
+            }
+            .poolside-menu-content .pm-viewer {
+                padding: 12px;
+            }
+        }
+        @media (max-width: 600px) {
+            .poolside-menu-content .pm-showcase__gallery {
+                padding: 10px;
+                gap: 8px;
+            }
+            .poolside-menu-content .pm-showcase__stage-wrap {
+                grid-template-columns: minmax(0, 1fr) clamp(56px, 14vw, 78px);
+                gap: 8px;
+            }
+            .poolside-menu-content .pm-showcase__thumbs {
+                width: clamp(56px, 14vw, 78px);
+                gap: 6px;
+            }
+            .poolside-menu-content .pm-showcase__thumbs button {
+                padding: 3px;
+                border-radius: 6px;
+            }
+            .poolside-menu-content .pm-showcase__meta {
+                font-size: 0.76rem;
+            }
+            .poolside-menu-content .pm-viewer__footer span {
+                display: none;
+            }
+        }
     </style>
     <script type="application/ld+json">
     {
@@ -528,8 +872,8 @@
             <!-- ===== HERO ===== -->
             <section class="pm-hero">
                 <div class="pm-hero__bg">
-                    <img src="images/experience.jpg"
-                        alt="Premium custom poolside menu for luxury hotels, resorts and outdoor dining" width="1920"
+                    <img src="images/poolside-golden-banner.webp"
+                        alt="Frosted acrylic poolside menu standing beside a sunlit resort swimming pool" width="1920"
                         height="1080" />
                     <div class="pm-hero__overlay"></div>
                 </div>
@@ -538,12 +882,6 @@
                     <span class="pm-hero__arch-line pm-hero__arch-line--2"></span>
                     <span class="pm-hero__arch-line pm-hero__arch-line--3"></span>
                     <span class="pm-hero__arch-line pm-hero__arch-line--4"></span>
-                </div>
-                <div class="pm-hero__menu-float">
-                    <div class="pm-hero__menu-card">
-                        <img src="images/hero-dining.jpg" alt="Premium poolside menu" loading="lazy" />
-                        <div class="pm-hero__menu-glow"></div>
-                    </div>
                 </div>
                 <div class="pm-hero__inner">
                     <div class="pm-reveal">
@@ -579,8 +917,8 @@
                     <div class="pm-about-layout">
                         <div class="pm-about-visual pm-reveal">
                             <div class="pm-about-visual__main">
-                                <img src="images/craft.jpg"
-                                    alt="Premium custom poolside menu for luxury hotels, resorts and outdoor dining"
+                                <img src="images/poolside-menu-sec.webp"
+                                    alt="Splash-resistant acrylic poolside menu standing beside resort pool water"
                                     loading="lazy" width="1200" height="900" />
                                 <div class="pm-about-visual__frame"></div>
                             </div>
@@ -627,58 +965,63 @@
                 </div>
             </section>
 
-            <!-- ===== MATERIALS ===== -->
-            <section class="pm-section pm-section--materials">
+            <!-- ===== REAL POOLSIDE SHOWCASE ===== -->
+            <section class="pm-section pm-showcase" id="poolside-showcase" aria-labelledby="pm-showcase-title">
                 <div class="pm-container">
                     <div class="pm-text-center">
-                        <p class="pm-eyebrow pm-reveal">Poolside Menu Materials</p>
+                        <p class="pm-eyebrow pm-reveal">A Closer Look</p>
                         <div class="pm-deco-rule pm-reveal"></div>
-                        <h2 class="pm-section-title pm-reveal">Choose Materials That Suit Your Outdoor Environment</h2>
+                        <h2 class="pm-section-title pm-reveal" id="pm-showcase-title">Crafted for the <em>Water's Edge</em></h2>
                         <div class="pm-rule-line pm-reveal"></div>
                     </div>
-                    <p class="pm-lede pm-reveal" data-delay="100">The right material can make a significant difference
-                        to the appearance, functionality, and maintenance of a poolside menu. At Fine Fold Menus, we
-                        offer a variety of materials and finishes that can be selected according to your design
-                        preferences and usage requirements.</p>
-                    <div class="pm-material-gallery" id="pm-material-gallery"></div>
-                </div>
-            </section>
-
-            <!-- ===== COMPLETE CUSTOMIZATION ===== -->
-            <section class="pm-section pm-section--alt">
-                <div class="pm-container">
-                    <div class="pm-text-center">
-                        <p class="pm-eyebrow pm-reveal">Complete Poolside Menu Customization</p>
-                        <div class="pm-deco-rule pm-reveal"></div>
-                        <h2 class="pm-section-title pm-reveal">Every Detail Designed Around Your Brand</h2>
-                        <div class="pm-rule-line pm-reveal"></div>
-                    </div>
-                    <p class="pm-lede pm-reveal" data-delay="100">Your poolside menu should feel like a natural
-                        extension of your hotel's, resort's, or restaurant's visual identity. That's why we offer
-                        extensive customization options to create a presentation that is uniquely yours.</p>
-                    <div class="pm-studio" id="pm-studio">
-                        <div class="pm-studio__visual pm-reveal">
-                            <div class="pm-studio__visual-glow"></div>
-                            <div class="pm-studio__visual-main">
-                                <img src="images/hardcover-menus.jpg" alt="Premium poolside menu customization"
-                                    loading="lazy" />
-                                <div class="pm-studio__visual-frame"></div>
-                            </div>
-                            <div class="pm-studio__visual-accent">
-                                <img src="images/customization.jpg" alt="Custom menu branding and finishing details"
-                                    loading="lazy" />
-                            </div>
-                            <div class="pm-studio__badge">
-                                <span class="pm-diamond"></span>
-                                <div class="pm-studio__badge-text">
-                                    <strong>Fully Bespoke</strong>
-                                    <span>Designed Around Your Brand</span>
+                    <p class="pm-lede pm-reveal" data-delay="100">Explore our waterproof frosted acrylic poolside menu in motion and up close — featuring raised gold lettering, rounded edges, and effortless poolside durability.</p>
+                    <div class="pm-showcase__grid">
+                        <figure class="pm-showcase__video-card">
+                            <video class="pm-showcase__video" autoplay muted loop playsinline preload="metadata"
+                                poster="images/Poolside-Menu1.webp"
+                                aria-label="Tap to view the poolside acrylic menu video in fullscreen"
+                                tabindex="0">
+                                <source src="video/Poolside Menu Edit v2.mp4" type="video/mp4">
+                                <a href="video/Poolside Menu Edit v2.mp4">Watch the poolside menu video</a>
+                            </video>
+                            <figcaption><span>01 / In Motion</span><span>Tap to expand ↗</span></figcaption>
+                        </figure>
+                        <div class="pm-showcase__gallery">
+                            <div class="pm-showcase__stage-wrap">
+                                <div class="pm-showcase__photo-stage">
+                                    <button class="pm-showcase__slide pm-showcase__slide--prev" type="button" aria-label="Previous poolside menu photo">←</button>
+                                    <button class="pm-showcase__image-button" type="button" aria-label="Enlarge poolside menu photo" aria-haspopup="dialog">
+                                        <img id="pm-showcase-photo" src="images/Poolside-Menu1.webp" alt="Frosted acrylic poolside menu standing beside resort pool" loading="lazy">
+                                    </button>
+                                    <button class="pm-showcase__slide pm-showcase__slide--next" type="button" aria-label="Next poolside menu photo">→</button>
+                                    <span class="pm-showcase__stage-note">Tap to examine detail ↗</span>
                                 </div>
+                                <div class="pm-showcase__thumbs" aria-label="Choose a poolside menu photograph"></div>
+                            </div>
+                            <div class="pm-showcase__meta">
+                                <span id="pm-showcase-caption">Poolside Acrylic Menu · Poolside Deck Presentation</span>
+                                <span id="pm-showcase-count" aria-live="polite">01 / 05</span>
                             </div>
                         </div>
-                        <div class="pm-studio__list" id="pm-studio-items"></div>
                     </div>
                 </div>
+                <dialog class="pm-viewer" aria-label="Poolside menu photograph viewer">
+                    <div class="pm-viewer__toolbar">
+                        <span class="pm-viewer__count" aria-live="polite">01 / 05</span>
+                        <div class="pm-viewer__tools">
+                            <button type="button" data-pm-viewer="out" aria-label="Zoom out">−</button>
+                            <button type="button" data-pm-viewer="reset" aria-label="Reset zoom">100%</button>
+                            <button type="button" data-pm-viewer="in" aria-label="Zoom in">＋</button>
+                            <button type="button" data-pm-viewer="close" aria-label="Close image viewer">✕</button>
+                        </div>
+                    </div>
+                    <div class="pm-viewer__stage"><img alt="" draggable="false"></div>
+                    <div class="pm-viewer__footer">
+                        <button type="button" data-pm-viewer="prev" aria-label="Previous image">←</button>
+                        <span>Pinch or use + to zoom · Drag to explore</span>
+                        <button type="button" data-pm-viewer="next" aria-label="Next image">→</button>
+                    </div>
+                </dialog>
             </section>
 
             <!-- ===== PERFECT FOR HOSPITALITY ===== -->
@@ -690,6 +1033,8 @@
                         <h2 class="pm-section-title pm-reveal">Designed for Hotels, Resorts &amp; Outdoor Dining</h2>
                         <div class="pm-rule-line pm-reveal"></div>
                     </div>
+                    <p class="pm-lede pm-reveal" data-delay="100">From five-star resort pools to open-air coastal
+                        decks, every menu is crafted to feel right at home across diverse outdoor hospitality spaces.</p>
                     <div class="pm-destinations" id="pm-destinations"></div>
                 </div>
             </section>
@@ -719,47 +1064,6 @@
                 </div>
             </section>
 
-            <!-- ===== RELAXED LUXURY EXPERIENCE ===== -->
-            <section class="pm-section pm-section--immersive">
-                <div class="pm-immersive-bg">
-                    <img src="images/brand-value.jpg" alt="Relaxed luxury poolside dining experience" loading="lazy" />
-                    <div class="pm-immersive-overlay"></div>
-                </div>
-                <div class="pm-container">
-                    <div class="pm-immersive-panel pm-reveal">
-                        <span class="pm-about-panel__corner pm-about-panel__corner--tl"></span>
-                        <span class="pm-about-panel__corner pm-about-panel__corner--br"></span>
-                        <h2 class="pm-section-title">Designed for a Relaxed Luxury Experience</h2>
-                        <p class="pm-immersive-subtitle pm-reveal" data-delay="80">Presentation That Complements the
-                            Poolside Ambience</p>
-                        <div class="pm-body-copy">
-                            <p>A premium poolside menu should never feel out of place. Its design, material, and finish
-                                should complement the surroundings while remaining easy for guests and staff to use.</p>
-                            <p>Whether your property features a tropical resort atmosphere, contemporary rooftop pool,
-                                elegant hotel terrace, or exclusive beach club, we can create menu presentation
-                                solutions that blend naturally with your environment.</p>
-                            <p>Our focus is on creating a <strong>clean, sophisticated, practical, and brand-consistent
-                                    presentation</strong> that enhances the guest journey from ordering to dining.</p>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- ===== FEATURES & BENEFITS ===== -->
-            <section class="pm-section pm-section--alt">
-                <div class="pm-container">
-                    <div class="pm-text-center">
-                        <p class="pm-eyebrow pm-reveal">Features &amp; Benefits</p>
-                        <div class="pm-deco-rule pm-reveal"></div>
-                        <h2 class="pm-section-title pm-reveal">Practical Performance with Premium Presentation</h2>
-                        <div class="pm-rule-line pm-reveal"></div>
-                    </div>
-                    <p class="pm-lede pm-reveal" data-delay="100">Our poolside menu solutions are designed to combine
-                        functionality with refined aesthetics for demanding hospitality environments.</p>
-                    <div class="pm-spec-layout" id="pm-spec-layout"></div>
-                </div>
-            </section>
-
             <!-- ===== FAQ ===== -->
             <section class="pm-section">
                 <div class="pm-container--narrow">
@@ -776,10 +1080,11 @@
             <!-- ===== FINAL CTA ===== -->
             <section class="pm-section pm-section--cta" id="cta-final">
                 <div class="pm-cta-bg">
-                    <img src="images/experience.jpg" alt="" aria-hidden="true" loading="lazy" />
+                    <img src="images/poolside-cta-banner.webp" alt="Frosted acrylic poolside menu and cocktail beside a resort pool" loading="lazy" />
                     <div class="pm-cta-overlay"></div>
                 </div>
-                <div class="pm-cta-panel pm-reveal">
+                <div class="pm-container">
+                    <div class="pm-cta-panel pm-reveal">
                     <span class="pm-about-panel__corner pm-about-panel__corner--tl"></span>
                     <span class="pm-about-panel__corner pm-about-panel__corner--tr"></span>
                     <span class="pm-about-panel__corner pm-about-panel__corner--bl"></span>
@@ -807,6 +1112,7 @@
                                     Experts</span></a>
                         </div>
                     </div>
+                </div>
                 </div>
             </section>
 
@@ -888,6 +1194,172 @@
     <script src="js/wow.js"></script>
     <script src="js/custom-script.js"></script>
     <script src="js/poolside-menu.js"></script>
+    <script>
+        (() => {
+            const section = document.querySelector('.pm-showcase');
+            if (!section) return;
+
+            const video = section.querySelector('.pm-showcase__video');
+            video.defaultMuted = true;
+            video.muted = true;
+            const playVideo = () => video.play().catch(() => {});
+            const videoObserver = new IntersectionObserver(([entry]) => {
+                if (entry.isIntersecting && !document.hidden) playVideo();
+                else if (document.fullscreenElement !== video && !video.webkitDisplayingFullscreen) video.pause();
+            }, { rootMargin: '200px 0px', threshold: 0.1 });
+            videoObserver.observe(video);
+            document.addEventListener('visibilitychange', () => {
+                if (document.hidden) video.pause();
+                else if (video.getBoundingClientRect().top < innerHeight && video.getBoundingClientRect().bottom > 0) playVideo();
+            });
+            video.addEventListener('click', () => {
+                if (document.fullscreenElement === video || video.webkitDisplayingFullscreen) return;
+                video.controls = true;
+                if (video.webkitEnterFullscreen) video.webkitEnterFullscreen();
+                else if (video.requestFullscreen) video.requestFullscreen().catch(() => { video.controls = false; });
+            });
+            video.addEventListener('keydown', (event) => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    video.click();
+                }
+            });
+            document.addEventListener('fullscreenchange', () => {
+                if (document.fullscreenElement !== video) video.controls = false;
+            });
+            video.addEventListener('webkitendfullscreen', () => { video.controls = false; });
+
+            const slides = [
+                { src: 'images/Poolside-Menu1.webp', alt: 'Poolside Acrylic Menu · Poolside Deck Presentation' },
+                { src: 'images/Poolside-Menu2.png.webp', alt: 'Poolside Acrylic Menu · Resort Poolside In-Hand View' },
+                { src: 'images/Poolside-Menu3.png.webp', alt: 'Poolside Acrylic Menu · Raised Gold Typography Close-Up' },
+                { src: 'images/Poolside-Menu4.png.webp', alt: 'Poolside Acrylic Menu · Server Presentation by the Pool' },
+                { src: 'images/Poolside-Menu5.png.webp', alt: 'Poolside Acrylic Menu · Top-Down Frosted Edge Detail' }
+            ];
+            const photo = section.querySelector('#pm-showcase-photo');
+            const imageButton = section.querySelector('.pm-showcase__image-button');
+            const photoStage = section.querySelector('.pm-showcase__photo-stage');
+            const thumbs = section.querySelector('.pm-showcase__thumbs');
+            const captionEl = section.querySelector('#pm-showcase-caption');
+            const countEl = section.querySelector('#pm-showcase-count');
+            const dialog = section.querySelector('.pm-viewer');
+            const stage = dialog.querySelector('.pm-viewer__stage');
+            const enlarged = stage.querySelector('img');
+            const reset = dialog.querySelector('[data-pm-viewer="reset"]');
+            let index = 0, scale = 1, x = 0, y = 0, oldOverflow = '';
+            const pointers = new Map();
+
+            function paint() {
+                const fit = Math.min(stage.clientWidth / (enlarged.naturalWidth || 1), stage.clientHeight / (enlarged.naturalHeight || 1));
+                const maxX = Math.max(0, ((enlarged.naturalWidth || 1) * fit * scale - stage.clientWidth) / 2);
+                const maxY = Math.max(0, ((enlarged.naturalHeight || 1) * fit * scale - stage.clientHeight) / 2);
+                x = Math.max(-maxX, Math.min(maxX, x));
+                y = Math.max(-maxY, Math.min(maxY, y));
+                enlarged.style.transform = `translate(${x}px, ${y}px) scale(${scale})`;
+                reset.textContent = `${Math.round(scale * 100)}%`;
+            }
+            function zoom(value) { scale = Math.max(1, Math.min(5, value)); paint(); }
+            function select(next) {
+                index = (next + slides.length) % slides.length;
+                const current = slides[index];
+                const label = `${String(index + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+                photo.src = current.src;
+                photo.alt = current.alt;
+                photoStage.style.setProperty('--pm-stage-image', `url("${current.src}")`);
+                captionEl.textContent = current.alt;
+                countEl.textContent = label;
+                [...thumbs.children].forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+                if (dialog.open) {
+                    enlarged.src = current.src;
+                    enlarged.alt = current.alt;
+                    dialog.querySelector('.pm-viewer__count').textContent = label;
+                    scale = 1; x = 0; y = 0; paint();
+                }
+            }
+
+            slides.forEach((item, i) => {
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.setAttribute('aria-label', `View photo ${i + 1}: ${item.alt}`);
+                button.setAttribute('aria-pressed', String(i === index));
+                const image = document.createElement('img');
+                image.src = item.src;
+                image.alt = '';
+                image.loading = 'lazy';
+                button.append(image);
+                button.addEventListener('click', () => select(i));
+                thumbs.append(button);
+            });
+            select(0);
+
+            section.querySelector('.pm-showcase__slide--prev').addEventListener('click', () => select(index - 1));
+            section.querySelector('.pm-showcase__slide--next').addEventListener('click', () => select(index + 1));
+
+            let swipeStart = null, suppressClick = false;
+            imageButton.addEventListener('pointerdown', (event) => {
+                swipeStart = { x: event.clientX, y: event.clientY };
+                imageButton.setPointerCapture(event.pointerId);
+            });
+            imageButton.addEventListener('pointerup', (event) => {
+                if (!swipeStart) return;
+                const dx = event.clientX - swipeStart.x;
+                const dy = event.clientY - swipeStart.y;
+                swipeStart = null;
+                if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+                    suppressClick = true;
+                    select(index + (dx < 0 ? 1 : -1));
+                    setTimeout(() => { suppressClick = false; }, 400);
+                }
+            });
+            imageButton.addEventListener('pointercancel', () => { swipeStart = null; });
+            imageButton.addEventListener('keydown', (event) => {
+                if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+                    event.preventDefault();
+                    select(index + (event.key === 'ArrowRight' ? 1 : -1));
+                }
+            });
+            imageButton.addEventListener('click', () => {
+                if (suppressClick) { suppressClick = false; return; }
+                oldOverflow = document.body.style.overflow;
+                dialog.showModal();
+                document.body.style.overflow = 'hidden';
+                select(index);
+                dialog.querySelector('[data-pm-viewer="close"]').focus();
+            });
+            dialog.addEventListener('close', () => { document.body.style.overflow = oldOverflow; pointers.clear(); });
+            dialog.addEventListener('click', (event) => {
+                const action = event.target.closest('[data-pm-viewer]')?.dataset.pmViewer;
+                if (action === 'close') dialog.close();
+                if (action === 'next') select(index + 1);
+                if (action === 'prev') select(index - 1);
+                if (action === 'in') zoom(scale + 0.5);
+                if (action === 'out') zoom(scale - 0.5);
+                if (action === 'reset') { x = 0; y = 0; zoom(1); }
+            });
+            dialog.addEventListener('keydown', (event) => {
+                if (event.key === 'ArrowRight') { event.preventDefault(); select(index + 1); }
+                if (event.key === 'ArrowLeft') { event.preventDefault(); select(index - 1); }
+                if (event.key === '+' || event.key === '=') zoom(scale + 0.5);
+                if (event.key === '-') zoom(scale - 0.5);
+            });
+
+            const distance = () => { const p = [...pointers.values()]; return p.length < 2 ? 0 : Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y); };
+            stage.addEventListener('pointerdown', (event) => { stage.setPointerCapture(event.pointerId); pointers.set(event.pointerId, { x: event.clientX, y: event.clientY }); });
+            stage.addEventListener('pointermove', (event) => {
+                const previous = pointers.get(event.pointerId);
+                if (!previous) return;
+                const before = distance();
+                pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+                if (pointers.size > 1 && before) zoom(scale * distance() / before);
+                else { x += event.clientX - previous.x; y += event.clientY - previous.y; paint(); }
+            });
+            ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(type => stage.addEventListener(type, event => pointers.delete(event.pointerId)));
+            stage.addEventListener('wheel', event => { event.preventDefault(); zoom(scale + (event.deltaY < 0 ? 0.2 : -0.2)); }, { passive: false });
+            stage.addEventListener('dblclick', () => zoom(scale > 1 ? 1 : 2));
+            enlarged.addEventListener('load', paint);
+            window.addEventListener('resize', () => { if (dialog.open) paint(); });
+        })();
+    </script>
     <script src="js/whatsapp-widget.js" defer></script>
     <script src="js/social-dock.js" defer></script>
 </body>
