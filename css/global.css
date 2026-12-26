@@ -689,10 +689,11 @@ figure{
     text-align: center;
     text-transform: uppercase;
     color: var(--main-color);
-    letter-spacing: 3px;
-    font-weight: 700;
+    font-family: var(--font-family-DMsans);
+    letter-spacing: 0.16em;
+    font-weight: 500;
     padding:11px 45px;
-    font-size:var(--font-12);
+    font-size:0.72rem;
     border: 2px solid var(--main-color);
     border-radius: 0px;
     overflow: hidden;

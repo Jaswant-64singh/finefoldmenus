@@ -181,10 +181,10 @@
   justify-content: center;
   min-height: 52px;
   padding: 14px 34px;
-  font-family: var(--wm-sans);
-  font-size: 0.82rem;
+  font-family: var(--font-family-DMsans);
+  font-size: 0.72rem;
   font-weight: 500;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   text-decoration: none;
   transition: transform 0.35s var(--wm-ease), box-shadow 0.35s var(--wm-ease),
@@ -2053,8 +2053,8 @@
   min-height: 46px;
   padding: 12px 20px;
   border-radius: 6px;
-  font-size: 0.74rem;
-  letter-spacing: 0.13em;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
   white-space: nowrap;
 }
 
