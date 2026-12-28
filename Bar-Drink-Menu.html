@@ -352,41 +352,37 @@
 
         <main class="bar-drink-menu" id="main-content" tabindex="-1">
             <section class="bm-hero" aria-labelledby="bm-hero-title">
-                <div class="bm-container bm-hero-layout">
-                    <div class="bm-hero-copy">
-                        <p class="bm-eyebrow">CUSTOM BAR &amp; BEVERAGE MENU COLLECTION</p>
-                        <h1 id="bm-hero-title">Premium Bar &amp; Drink Menus Designed to <em>Complement Every Pour</em>
-                        </h1>
-                        <p class="bm-hero-description">Create a distinctive beverage presentation with premium Bar &amp;
-                            Drink Menus designed for cocktail bars, lounges, pubs, restaurants, hotels, resorts, and
-                            modern hospitality venues. From sophisticated cocktail menus and elegant wine lists to
-                            complete beverage collections, Fine Fold Menus creates customized menu solutions that
-                            combine premium materials, refined printing, personalized branding, and practical
-                            functionality. Each menu is thoughtfully crafted to complement your venue's atmosphere,
-                            showcase your drinks collection, and create a memorable impression from the moment your
-                            guests begin exploring your offerings.</p>
-                        <div class="bm-actions">
-                            <a class="bm-button bm-button--gold" href="Speak-With-Us.html">Request a Custom Quote <span
-                                    aria-hidden="true">↗</span></a>
-                            <a class="bm-text-link" href="#customization">Explore Menu Customization <span
-                                    aria-hidden="true">↓</span></a>
-                        </div>
-                    </div>
-                    <figure class="bm-hero-visual">
-                        <span class="bm-visual-label">FINE FOLD MENUS</span>
-                        <div class="bm-hero-image"><img src="images/menus/bar-and-lounge-menu.jpg"
-                                alt="Burgundy leather bar menu with gold bottle and glass detailing beside a whisky glass"
-                                width="350" height="412" fetchpriority="high"></div>
-                        <figcaption><span>Bar &amp; Drink Menu</span><span>Made for your venue</span></figcaption>
-                    </figure>
+                <div class="bm-hero-bg">
+                    <img src="images/bar-hero.webp"
+                        alt="Custom illuminated bar menu and burgundy leather bar menu cover displayed on a dark bar counter"
+                        fetchpriority="high">
                 </div>
-                <div class="bm-container bm-hero-bottom"><span>FINE FOLD MENUS</span><a href="#about-bar-menus">Scroll
-                        to Explore <span aria-hidden="true">↓</span></a></div>
+                <div class="bm-hero-overlay" aria-hidden="true"></div>
+                <div class="bm-hero-inner">
+                    <p class="bm-eyebrow">Custom Bar &amp; Beverage Menu Collection</p>
+                    <div class="bm-deco-divider" aria-hidden="true"><span></span><i class="bm-deco-diamond"></i><span></span></div>
+                    <h1 id="bm-hero-title">Premium Bar &amp; Drink Menus Designed to <em>Complement Every Pour</em></h1>
+                    <p class="bm-hero-description">Create a distinctive beverage presentation with premium Bar &amp; Drink
+                        Menus designed for cocktail bars, lounges, pubs, restaurants, hotels, resorts, and modern
+                        hospitality venues. From sophisticated cocktail menus and elegant wine lists to complete
+                        beverage collections, Fine Fold Menus creates customized menu solutions that combine premium
+                        materials, refined printing, personalized branding, and practical functionality.</p>
+                    <div class="bm-actions">
+                        <a class="bm-button bm-button--gold" href="Speak-With-Us.html">Request a Custom Quote <span
+                                aria-hidden="true">↗</span></a>
+                        <a class="bm-button" href="#customization">Explore Menu Customization <span
+                                aria-hidden="true">↓</span></a>
+                    </div>
+                </div>
+                <a class="bm-scroll-cue" href="#about-bar-menus">
+                    <span>Scroll to Explore</span>
+                    <i class="bm-scroll-cue__line" aria-hidden="true"></i>
+                </a>
             </section>
 
             <section class="bm-section" id="about-bar-menus" aria-labelledby="bm-about-title">
                 <div class="bm-container bm-split">
-                    <figure class="bm-editorial-image"><img src="images/menus/wine-list-menu.jpg"
+                    <figure class="bm-editorial-image"><img src="images/bar-second-hero.webp"
                             alt="Bespoke cocktail menu book presented on a bar" width="350" height="412" loading="lazy">
                         <figcaption>Thoughtfully crafted. Distinctly yours.</figcaption>
                     </figure>
@@ -449,22 +445,24 @@
                 </div>
             </section>
 
-            <section class="bm-section bm-section--tinted" id="customization" aria-labelledby="bm-custom-title">
+            <section class="bm-section bm-section--tinted bm-section--customization" id="customization"
+                aria-labelledby="bm-custom-title">
                 <div class="bm-container bm-custom-layout">
                     <div class="bm-custom-intro">
-                        <div class="bm-section-heading">
+                        <div class="bm-section-heading bm-centered">
                             <p class="bm-eyebrow">Complete Menu Customization</p>
+                            <div class="bm-deco-divider" aria-hidden="true"><span></span><i
+                                    class="bm-deco-diamond bm-deco-diamond--pulse"></i><span></span></div>
                             <h2 id="bm-custom-title">Every Detail Designed to Reflect Your Bar's Identity</h2>
                         </div>
-                        <div class="bm-copy">
+                        <div class="bm-copy bm-intro">
                             <p>Your bar menu should feel like a natural extension of your brand. At Fine Fold Menus, we
                                 offer a range of customization possibilities to help create a distinctive presentation
                                 suited to your interiors, beverage collection, and service requirements.</p>
-                        </div><img class="bm-custom-image" src="images/customization.jpg"
-                            alt="Custom menu materials, branding and finishing details" loading="lazy">
+                        </div>
                     </div>
                     <ol class="bm-custom-list">
-                        <li><span class="bm-number">01</span>
+                        <li style="--step: 0"><span class="bm-number">01</span>
                             <div>
                                 <h3>Premium Cover Materials</h3>
                                 <p>Choose from selected materials such as PU leather, genuine leather, wood, MDF,
@@ -472,14 +470,14 @@
                                     complements your venue's style.</p>
                             </div>
                         </li>
-                        <li><span class="bm-number">02</span>
+                        <li style="--step: 1"><span class="bm-number">02</span>
                             <div>
                                 <h3>Custom Sizes &amp; Menu Layouts</h3>
                                 <p>Select portrait, landscape, compact, or multi-page menu formats according to your
                                     drinks collection, table space, and preferred presentation style.</p>
                             </div>
                         </li>
-                        <li><span class="bm-number">03</span>
+                        <li style="--step: 2"><span class="bm-number">03</span>
                             <div>
                                 <h3>Personalized Logo &amp; Branding</h3>
                                 <p>Incorporate your brand identity through suitable techniques such as logo embossing,
@@ -487,7 +485,7 @@
                                     material.</p>
                             </div>
                         </li>
-                        <li><span class="bm-number">04</span>
+                        <li style="--step: 3"><span class="bm-number">04</span>
                             <div>
                                 <h3>Binding &amp; Page Presentation</h3>
                                 <p>Explore suitable binding options, including screw binding, ring binding, Wire-O
@@ -495,7 +493,7 @@
                                     updating requirements.</p>
                             </div>
                         </li>
-                        <li><span class="bm-number">05</span>
+                        <li style="--step: 4"><span class="bm-number">05</span>
                             <div>
                                 <h3>Premium Printing &amp; Finishing</h3>
                                 <p>Enhance your menu with professional interior printing, carefully selected paper
@@ -517,24 +515,48 @@
                         <p>Our customized Bar &amp; Drink Menus are suitable for hospitality businesses that want their
                             beverage presentation to reflect the quality, atmosphere, and identity of their venue.</p>
                     </div>
-                    <ul class="bm-venue-list">
-                        <li>Cocktail Bars</li>
-                        <li>Premium Lounges</li>
-                        <li>Pubs</li>
-                        <li>Restobars</li>
-                        <li>Fine Dining Restaurants</li>
-                        <li>Luxury Hotels</li>
-                        <li>Resorts</li>
-                        <li>Rooftop Bars</li>
-                        <li>Wine Bars</li>
-                        <li>Breweries</li>
-                        <li>Nightclubs</li>
-                        <li>Café Lounges</li>
-                        <li>Poolside Bars</li>
-                        <li>Private Clubs</li>
-                        <li>Boutique Hotels</li>
-                        <li>Hospitality Chains</li>
-                    </ul>
+                    <div class="bm-venue-marquee" role="region" aria-label="Hospitality venues we serve">
+                        <div class="bm-marquee-row bm-marquee-row--left">
+                            <ul class="bm-marquee-track">
+                                <li>Cocktail Bars</li>
+                                <li>Premium Lounges</li>
+                                <li>Pubs</li>
+                                <li>Restobars</li>
+                                <li>Fine Dining Restaurants</li>
+                                <li>Luxury Hotels</li>
+                                <li>Resorts</li>
+                                <li>Rooftop Bars</li>
+                                <li aria-hidden="true">Cocktail Bars</li>
+                                <li aria-hidden="true">Premium Lounges</li>
+                                <li aria-hidden="true">Pubs</li>
+                                <li aria-hidden="true">Restobars</li>
+                                <li aria-hidden="true">Fine Dining Restaurants</li>
+                                <li aria-hidden="true">Luxury Hotels</li>
+                                <li aria-hidden="true">Resorts</li>
+                                <li aria-hidden="true">Rooftop Bars</li>
+                            </ul>
+                        </div>
+                        <div class="bm-marquee-row bm-marquee-row--right">
+                            <ul class="bm-marquee-track">
+                                <li>Wine Bars</li>
+                                <li>Breweries</li>
+                                <li>Nightclubs</li>
+                                <li>Café Lounges</li>
+                                <li>Poolside Bars</li>
+                                <li>Private Clubs</li>
+                                <li>Boutique Hotels</li>
+                                <li>Hospitality Chains</li>
+                                <li aria-hidden="true">Wine Bars</li>
+                                <li aria-hidden="true">Breweries</li>
+                                <li aria-hidden="true">Nightclubs</li>
+                                <li aria-hidden="true">Café Lounges</li>
+                                <li aria-hidden="true">Poolside Bars</li>
+                                <li aria-hidden="true">Private Clubs</li>
+                                <li aria-hidden="true">Boutique Hotels</li>
+                                <li aria-hidden="true">Hospitality Chains</li>
+                            </ul>
+                        </div>
+                    </div>
                     <p class="bm-brand-rule">FINE FOLD MENUS</p>
                 </div>
             </section>
@@ -594,7 +616,7 @@
                         <p>The result is a professional beverage menu that supports your service requirements while
                             maintaining the visual identity of your hospitality brand.</p>
                     </div>
-                    <figure class="bm-editorial-image"><img src="images/menus/beverage-menu.jpg"
+                    <figure class="bm-editorial-image"><img src="images/imperssive.webp"
                             alt="Custom beverage menu designed for everyday hospitality service" width="350"
                             height="412" loading="lazy">
                         <figcaption>Designed around your drinks. Built around your service.</figcaption>
@@ -698,23 +720,31 @@
             </section>
 
             <section class="bm-section bm-cta" id="custom-quote" aria-labelledby="bm-cta-title">
+                <div class="bm-cta-bg">
+                    <img src="images/footer-baner.webp"
+                        alt="Burgundy leather bar menu cover with gold embossing beside a craft cocktail"
+                        loading="lazy">
+                </div>
+                <div class="bm-cta-overlay" aria-hidden="true"></div>
                 <div class="bm-container bm-cta-inner">
-                    <p class="bm-eyebrow">FINE FOLD MENUS</p>
-                    <h2 id="bm-cta-title">Make Your Drinks Menu as Distinctive as Your Bar</h2>
-                    <div class="bm-copy">
-                        <p>Every great hospitality experience is built around thoughtful details, and your drinks menu
-                            is one of them. Give your cocktails, wines, spirits, and signature beverages a presentation
-                            that reflects the quality and personality of your venue.</p>
-                        <p>At Fine Fold Menus, we create customized Bar &amp; Drink Menus with premium materials,
-                            professional printing, personalized branding, and practical design solutions. Whether you're
-                            launching a new cocktail bar, refreshing your beverage collection, or developing coordinated
-                            menus for multiple hospitality locations, we help you create a presentation that feels
-                            distinctly yours.</p>
+                    <div class="bm-cta-content">
+                        <p class="bm-eyebrow">FINE FOLD MENUS</p>
+                        <h2 id="bm-cta-title">Make Your Drinks Menu as Distinctive as Your Bar</h2>
+                        <div class="bm-copy">
+                            <p>Every great hospitality experience is built around thoughtful details, and your drinks
+                                menu is one of them. Give your cocktails, wines, spirits, and signature beverages a
+                                presentation that reflects the quality and personality of your venue.</p>
+                            <p>At Fine Fold Menus, we create customized Bar &amp; Drink Menus with premium materials,
+                                professional printing, personalized branding, and practical design solutions. Whether
+                                you're launching a new cocktail bar, refreshing your beverage collection, or developing
+                                coordinated menus for multiple hospitality locations, we help you create a presentation
+                                that feels distinctly yours.</p>
+                        </div>
+                        <div class="bm-actions"><a class="bm-button bm-button--gold" href="Speak-With-Us.html">Request
+                                a Custom Quote <span aria-hidden="true">↗</span></a><a class="bm-button"
+                                href="Speak-With-Us.html">Customize Your Bar Menu</a><a class="bm-text-link"
+                                href="tel:+919818095822">Talk to Our Experts <span aria-hidden="true">↗</span></a></div>
                     </div>
-                    <div class="bm-actions"><a class="bm-button bm-button--gold" href="Speak-With-Us.html">Request a
-                            Custom Quote <span aria-hidden="true">↗</span></a><a class="bm-button"
-                            href="Speak-With-Us.html">Customize Your Bar Menu</a><a class="bm-text-link"
-                            href="tel:+919818095822">Talk to Our Experts <span aria-hidden="true">↗</span></a></div>
                 </div>
             </section>
         </main>
