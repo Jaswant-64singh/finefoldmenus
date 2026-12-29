@@ -309,7 +309,6 @@
   const submitHint = document.getElementById("submit-hint");
   const formBody = document.getElementById("form-body");
   const success = document.getElementById("success");
-  const enquiryReference = document.getElementById("enquiry-reference");
   const endpoint = "https://bsktpnyjughttpythlur.supabase.co/functions/v1/speak-with-us-inquiry";
   const publishableKey = "sb_publishable_o5cQLiK0zPBlLFthPsu-tw_ikH47lbY";
   let lastPayload = "";
@@ -403,8 +402,6 @@
       if (!request.ok || result?.ok !== true || !result.inquiry_id) {
         throw new Error(result?.error || "Your request could not be sent. Please try again.");
       }
-      enquiryReference.textContent = "Enquiry saved. Reference: FF-" + result.inquiry_id.slice(0, 8).toUpperCase();
-      enquiryReference.hidden = false;
       updateRail(true);
       formBody.hidden = true;
       success.hidden = false;

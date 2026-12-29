@@ -17,6 +17,399 @@
     <link href="css/responsive.css" rel="stylesheet">
     <link href="css/bar-drink-menu.css" rel="stylesheet">
     <link rel="icon" href="images/favicon.png" type="image/png">
+    <style>
+        .bm-showcase {
+            position: relative;
+            overflow: hidden;
+            border-block: 1px solid var(--bm-line);
+            background:
+                radial-gradient(ellipse 68% 48% at 50% 0%, rgba(216, 179, 106, 0.08), transparent 65%),
+                linear-gradient(180deg, #131110 0%, #0e0d0d 100%);
+        }
+
+        .bm-showcase__header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 24px 36px;
+            padding-bottom: 28px;
+            border-bottom: 1px solid rgba(216, 179, 106, 0.24);
+        }
+
+        .bm-showcase__heading .bm-eyebrow {
+            margin-bottom: 12px;
+        }
+
+        .bm-showcase__heading h2 {
+            max-width: 18ch;
+        }
+
+        .bm-showcase__heading p {
+            margin-top: 12px;
+            max-width: 48ch;
+            font-size: 14px;
+            color: var(--bm-muted);
+        }
+
+        .bm-showcase__tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .bm-showcase__tab {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 20px;
+            border: 1px solid rgba(216, 179, 106, 0.34);
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.02);
+            color: var(--bm-cream);
+            font-family: var(--font-family-DMsans);
+            font-size: 0.72rem;
+            font-weight: 500;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background 0.28s ease, border-color 0.28s ease, color 0.28s ease, transform 0.28s ease;
+        }
+
+        .bm-showcase__tab span {
+            color: var(--bm-gold);
+            font-size: 0.68rem;
+            letter-spacing: 0.12em;
+        }
+
+        .bm-showcase__tab:hover {
+            border-color: var(--bm-gold);
+            transform: translateY(-2px);
+        }
+
+        .bm-showcase__tab[aria-pressed="true"] {
+            border-color: var(--bm-gold);
+            background: linear-gradient(120deg, #c39c56, #f0dcae, #cfa964);
+            color: #14100a;
+        }
+
+        .bm-showcase__tab[aria-pressed="true"] span {
+            color: #14100a;
+        }
+
+        .bm-showcase__grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+            gap: clamp(22px, 2.8vw, 38px);
+            margin-top: 34px;
+            align-items: stretch;
+        }
+
+        .bm-showcase__card {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            padding: 14px;
+            border: 1px solid rgba(216, 179, 106, 0.28);
+            border-radius: 14px;
+            background: linear-gradient(160deg, rgba(25, 21, 19, 0.92), rgba(14, 13, 13, 0.98));
+        }
+
+        .bm-showcase__card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 4px 4px 12px;
+        }
+
+        .bm-showcase__badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--bm-gold);
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+        }
+
+        .bm-showcase__badge i {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--bm-gold);
+            display: inline-block;
+        }
+
+        .bm-showcase__counter {
+            color: var(--bm-muted);
+            font-size: 12px;
+            font-variant-numeric: tabular-nums;
+            letter-spacing: 0.08em;
+        }
+
+        .bm-showcase__stage {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            background: #1a1614;
+            border: 1px solid rgba(216, 179, 106, 0.16);
+        }
+
+        .bm-showcase__photo-btn {
+            display: block;
+            width: 100%;
+            padding: 0;
+            border: 0;
+            background: #1a1614;
+            aspect-ratio: 3 / 4;
+            cursor: zoom-in;
+            overflow: hidden;
+        }
+
+        .bm-showcase__photo-btn img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .bm-showcase__photo-btn:hover img {
+            transform: scale(1.02);
+        }
+
+        .bm-showcase__arrows {
+            position: absolute;
+            inset: 50% 14px auto;
+            transform: translateY(-50%);
+            display: flex;
+            justify-content: space-between;
+            pointer-events: none;
+        }
+
+        .bm-showcase__arrows button,
+        .bm-showcase__viewer-nav button,
+        .bm-showcase__viewer-close {
+            display: grid;
+            place-items: center;
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(216, 179, 106, 0.55);
+            border-radius: 50%;
+            background: rgba(16, 13, 12, 0.86);
+            color: var(--bm-cream);
+            font-size: 16px;
+            cursor: pointer;
+            pointer-events: auto;
+            transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+        }
+
+        .bm-showcase__arrows button:hover,
+        .bm-showcase__viewer-nav button:hover,
+        .bm-showcase__viewer-close:hover {
+            background: var(--bm-gold);
+            border-color: var(--bm-gold);
+            color: #14100a;
+        }
+
+        .bm-showcase__zoom-tag {
+            position: absolute;
+            right: 12px;
+            bottom: 12px;
+            padding: 6px 12px;
+            border: 1px solid rgba(216, 179, 106, 0.4);
+            border-radius: 999px;
+            background: rgba(14, 13, 13, 0.78);
+            color: var(--bm-gold);
+            font-size: 10px;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            pointer-events: none;
+        }
+
+        .bm-showcase__caption-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 14px 4px 10px;
+            font-size: 13px;
+            color: var(--bm-cream);
+        }
+
+        .bm-showcase__thumbs {
+            display: flex;
+            gap: 7px;
+            overflow-x: auto;
+            padding: 4px 2px 4px;
+            scrollbar-width: none;
+        }
+
+        .bm-showcase__thumbs::-webkit-scrollbar {
+            display: none;
+        }
+
+        .bm-showcase__thumb {
+            flex: 0 0 54px;
+            aspect-ratio: 3 / 4;
+            padding: 2px;
+            border: 1px solid rgba(216, 179, 106, 0.22);
+            border-radius: 6px;
+            background: #141110;
+            opacity: 0.68;
+            cursor: pointer;
+            transition: opacity 0.22s ease, border-color 0.22s ease, transform 0.22s ease;
+        }
+
+        .bm-showcase__thumb:hover {
+            opacity: 0.95;
+            border-color: rgba(216, 179, 106, 0.7);
+        }
+
+        .bm-showcase__thumb[aria-pressed="true"] {
+            opacity: 1;
+            border-color: var(--bm-gold);
+            box-shadow: 0 0 0 1px var(--bm-gold);
+            transform: translateY(-2px);
+        }
+
+        .bm-showcase__thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+
+        .bm-showcase__thumb--group-start {
+            margin-left: 10px;
+            position: relative;
+        }
+
+        .bm-showcase__video-wrap {
+            position: relative;
+            flex: 1 1 auto;
+            display: flex;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid rgba(216, 179, 106, 0.2);
+            background: #0d0b0a;
+        }
+
+        .bm-showcase__video-wrap video {
+            width: 100%;
+            height: 100%;
+            min-height: 460px;
+            aspect-ratio: 9 / 16;
+            object-fit: cover;
+            display: block;
+        }
+
+        .bm-showcase__video-foot {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 14px 4px 4px;
+            font-size: 12.5px;
+            color: var(--bm-muted);
+        }
+
+        .bm-showcase__video-foot strong {
+            color: var(--bm-gold);
+            font-weight: 500;
+        }
+
+        .bm-showcase__viewer {
+            position: fixed;
+            margin: auto;
+            width: min(760px, 94vw);
+            height: min(880px, 92vh);
+            max-width: none;
+            max-height: none;
+            padding: 34px 28px 20px;
+            border: 1px solid rgba(216, 179, 106, 0.42);
+            border-radius: 14px;
+            background: #141210;
+            color: var(--bm-cream);
+        }
+
+        .bm-showcase__viewer[open] {
+            display: grid;
+            grid-template-rows: minmax(0, 1fr) auto;
+            gap: 14px;
+        }
+
+        .bm-showcase__viewer::backdrop {
+            background: rgba(8, 7, 7, 0.9);
+        }
+
+        .bm-showcase__viewer > img {
+            width: 100%;
+            height: 100%;
+            min-height: 0;
+            object-fit: contain;
+        }
+
+        .bm-showcase__viewer-close {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 36px;
+            height: 36px;
+            font-size: 20px;
+        }
+
+        .bm-showcase__viewer-nav {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            font-size: 13px;
+            color: var(--bm-gold);
+            font-variant-numeric: tabular-nums;
+        }
+
+        @media (max-width: 991px) {
+            .bm-showcase__grid {
+                grid-template-columns: 1fr;
+            }
+
+            .bm-showcase__video-wrap video {
+                max-height: 640px;
+                min-height: 0;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .bm-showcase__header {
+                gap: 18px;
+                padding-bottom: 22px;
+            }
+
+            .bm-showcase__tab {
+                flex: 1 1 auto;
+                justify-content: center;
+                padding: 11px 14px;
+            }
+
+            .bm-showcase__card {
+                padding: 10px;
+            }
+
+            .bm-showcase__thumb {
+                flex-basis: 48px;
+            }
+
+            .bm-showcase__viewer {
+                width: 100%;
+                height: 100dvh;
+                padding: 46px 12px 16px;
+                border: 0;
+                border-radius: 0;
+            }
+        }
+    </style>
     <script type="application/ld+json">
 {
     "@context": "https://schema.org",
@@ -406,6 +799,80 @@
                             and clarity to your beverage presentation.</p>
                     </div>
                 </div>
+            </section>
+
+            <section class="bm-section bm-showcase" id="bar-menu-showcase" data-bar-showcase
+                aria-labelledby="bm-showcase-title">
+                <div class="bm-container">
+                    <div class="bm-showcase__header">
+                        <div class="bm-showcase__heading">
+                            <p class="bm-eyebrow">The Bar &amp; Drink Collection</p>
+                            <h2 id="bm-showcase-title">See Every Angle of the Menu</h2>
+                            <p>Browse cover finishes, metallic branding, and inside spreads — the showcase film
+                                switches automatically with the menu design you choose.</p>
+                        </div>
+                        <div class="bm-showcase__tabs" role="group" aria-label="Select bar menu edition">
+                            <button type="button" class="bm-showcase__tab" data-menu-switch="amritsar"
+                                aria-pressed="true"><span>01</span> Amritsar Bar Menu</button>
+                            <button type="button" class="bm-showcase__tab" data-menu-switch="curry"
+                                aria-pressed="false"><span>02</span> Curry Palace Bar Menu</button>
+                        </div>
+                    </div>
+
+                    <div class="bm-showcase__grid">
+                        <div class="bm-showcase__card">
+                            <div class="bm-showcase__card-top">
+                                <span class="bm-showcase__badge"><i aria-hidden="true"></i><span
+                                        data-active-collection>Amritsar Bar Menu</span></span>
+                                <span class="bm-showcase__counter" data-bar-count aria-live="polite">1 / 12</span>
+                            </div>
+                            <div class="bm-showcase__stage">
+                                <button type="button" class="bm-showcase__photo-btn" data-bar-open
+                                    aria-label="Enlarge Amritsar Bar Menu front cover photo">
+                                    <img src="images/Bar-Drink-Menua1.webp"
+                                        alt="Amritsar Bar Menu · Front cover on bar counter" loading="lazy">
+                                </button>
+                                <div class="bm-showcase__arrows">
+                                    <button type="button" data-bar-prev aria-label="Previous menu photo">←</button>
+                                    <button type="button" data-bar-next aria-label="Next menu photo">→</button>
+                                </div>
+                                <span class="bm-showcase__zoom-tag">Click to Expand</span>
+                            </div>
+                            <div class="bm-showcase__caption-bar">
+                                <span data-bar-caption>Amritsar Bar Menu · Front cover on bar counter</span>
+                            </div>
+                            <div class="bm-showcase__thumbs" data-bar-thumbs role="group"
+                                aria-label="Bar menu gallery thumbnails"></div>
+                        </div>
+
+                        <div class="bm-showcase__card">
+                            <div class="bm-showcase__card-top">
+                                <span class="bm-showcase__badge"><i aria-hidden="true"></i>Live Material Film</span>
+                                <span class="bm-showcase__counter" data-video-edition>Amritsar Edition</span>
+                            </div>
+                            <div class="bm-showcase__video-wrap">
+                                <video src="video/Amritsar Bar Menu Material Edit final-compressed.mp4"
+                                    poster="images/Bar-Drink-Menua1.webp" autoplay muted loop playsinline controls
+                                    preload="metadata" aria-label="Amritsar Bar Menu material showcase video"></video>
+                            </div>
+                            <div class="bm-showcase__video-foot">
+                                <span>Now Playing: <strong data-video-title>Amritsar Bar Menu</strong></span>
+                                <span>Syncs with gallery selection</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <dialog class="bm-showcase__viewer" aria-label="Enlarged bar menu photo viewer">
+                    <button type="button" class="bm-showcase__viewer-close" data-bar-viewer-close
+                        aria-label="Close photo viewer">×</button>
+                    <img alt="">
+                    <div class="bm-showcase__viewer-nav">
+                        <button type="button" data-bar-viewer-prev aria-label="Previous enlarged photo">←</button>
+                        <span data-bar-viewer-count aria-live="polite">1 / 12</span>
+                        <button type="button" data-bar-viewer-next aria-label="Next enlarged photo">→</button>
+                    </div>
+                </dialog>
             </section>
 
             <section class="bm-section bm-section--tinted" aria-labelledby="bm-why-title">
@@ -827,6 +1294,191 @@
     <script src="js/custom-script.js"></script>
     <script src="js/whatsapp-widget.js" defer></script>
     <script src="js/social-dock.js" defer></script>
+    <script>
+        (() => {
+            const showcase = document.querySelector('[data-bar-showcase]');
+            if (!showcase) return;
+
+            const amritsar = {
+                id: 'amritsar',
+                name: 'Amritsar Bar Menu',
+                editionLabel: 'Amritsar Edition',
+                startIndex: 0,
+                poster: 'images/Bar-Drink-Menua1.webp',
+                videoSrc: 'video/Amritsar Bar Menu Material Edit final-compressed.mp4'
+            };
+
+            const curry = {
+                id: 'curry',
+                name: 'Curry Palace Bar Menu',
+                editionLabel: 'Curry Palace Edition',
+                startIndex: 7,
+                poster: 'images/Bar-Drink-Menub1.webp',
+                videoSrc: 'video/Bar Menu Edit-compressed.mp4'
+            };
+
+            const menus = { amritsar, curry };
+
+            const photos = [
+                [amritsar, 'Bar-Drink-Menua1.webp', 'Front cover on bar counter'],
+                [amritsar, 'Bar-Drink-Menua2.webp', 'Angled cover in hand'],
+                [amritsar, 'Bar-Drink-Menua3.webp', 'Back cover with brass corners'],
+                [amritsar, 'Bar-Drink-Menua4.webp', 'Metallic gold emblem detail'],
+                [amritsar, 'Bar-Drink-Menua5.webp', 'Debossed logo finish'],
+                [amritsar, 'Bar-Drink-Menua6.webp', 'Open inside spread'],
+                [amritsar, 'Bar-Drink-Menua7.webp', 'Stitched leather seam detail'],
+                [curry, 'Bar-Drink-Menub1.webp', 'Front cover on bar counter'],
+                [curry, 'Bar-Drink-Menub2.webp', 'Back drinks list cover'],
+                [curry, 'Bar-Drink-Menub3.webp', 'Open cocktails & wine spread'],
+                [curry, 'Bar-Drink-Menub4.webp', 'Bi-fold drinks & spirits spread'],
+                [curry, 'Bar-Drink-Menub5.webp', 'Tilted front cover view']
+            ].map(([menu, file, caption]) => ({
+                menu,
+                src: 'images/' + file,
+                caption
+            }));
+
+            const video = showcase.querySelector('video');
+            const openBtn = showcase.querySelector('[data-bar-open]');
+            const mainImg = openBtn.querySelector('img');
+            const thumbsWrap = showcase.querySelector('[data-bar-thumbs]');
+            const captionEl = showcase.querySelector('[data-bar-caption]');
+            const countEl = showcase.querySelector('[data-bar-count]');
+            const activeCollectionEl = showcase.querySelector('[data-active-collection]');
+            const videoEditionEl = showcase.querySelector('[data-video-edition]');
+            const videoTitleEl = showcase.querySelector('[data-video-title]');
+            const switchBtns = showcase.querySelectorAll('[data-menu-switch]');
+            const viewer = showcase.querySelector('dialog');
+            const viewerImg = viewer.querySelector('img');
+            const viewerCountEl = showcase.querySelector('[data-bar-viewer-count]');
+
+            let currentIndex = 0;
+            let activeMenu = amritsar;
+
+            function playVideo() {
+                video.muted = true;
+                video.play().catch(() => {});
+            }
+
+            function selectPhoto(nextIndex) {
+                currentIndex = (nextIndex + photos.length) % photos.length;
+                const item = photos[currentIndex];
+                const fullText = item.menu.name + ' · ' + item.caption;
+                const countText = (currentIndex + 1) + ' / ' + photos.length;
+
+                mainImg.src = item.src;
+                mainImg.alt = fullText;
+                openBtn.setAttribute('aria-label', 'Enlarge ' + fullText);
+                captionEl.textContent = fullText;
+                countEl.textContent = countText;
+
+                Array.from(thumbsWrap.children).forEach((btn, idx) => {
+                    btn.setAttribute('aria-pressed', String(idx === currentIndex));
+                });
+
+                const activeThumb = thumbsWrap.children[currentIndex];
+                if (activeThumb) {
+                    const offset = activeThumb.getBoundingClientRect().left - thumbsWrap.getBoundingClientRect().left;
+                    if (offset < 0 || offset + activeThumb.offsetWidth > thumbsWrap.clientWidth) {
+                        thumbsWrap.scrollLeft += offset - (thumbsWrap.clientWidth - activeThumb.offsetWidth) / 2;
+                    }
+                }
+
+                if (viewer.open) {
+                    viewerImg.src = item.src;
+                    viewerImg.alt = fullText;
+                    viewerCountEl.textContent = countText;
+                }
+
+                if (item.menu !== activeMenu) {
+                    activeMenu = item.menu;
+                    activeCollectionEl.textContent = activeMenu.name;
+                    videoEditionEl.textContent = activeMenu.editionLabel;
+                    videoTitleEl.textContent = activeMenu.name;
+                    switchBtns.forEach(btn => {
+                        btn.setAttribute('aria-pressed', String(btn.getAttribute('data-menu-switch') === activeMenu.id));
+                    });
+                    video.poster = activeMenu.poster;
+                    video.setAttribute('aria-label', activeMenu.name + ' material showcase video');
+                    video.src = activeMenu.videoSrc;
+                    playVideo();
+                }
+            }
+
+            photos.forEach((item, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'bm-showcase__thumb' + (idx === curry.startIndex ? ' bm-showcase__thumb--group-start' : '');
+                btn.setAttribute('aria-label', 'View ' + item.menu.name + ' ' + item.caption);
+                const img = document.createElement('img');
+                img.src = item.src;
+                img.alt = '';
+                img.loading = 'lazy';
+                btn.appendChild(img);
+                btn.addEventListener('click', () => selectPhoto(idx));
+                thumbsWrap.appendChild(btn);
+            });
+
+            switchBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const target = menus[btn.getAttribute('data-menu-switch')];
+                    if (target) selectPhoto(target.startIndex);
+                });
+            });
+
+            showcase.querySelectorAll('[data-bar-prev], [data-bar-viewer-prev]').forEach(btn => {
+                btn.addEventListener('click', () => selectPhoto(currentIndex - 1));
+            });
+
+            showcase.querySelectorAll('[data-bar-next], [data-bar-viewer-next]').forEach(btn => {
+                btn.addEventListener('click', () => selectPhoto(currentIndex + 1));
+            });
+
+            let touchStart = null;
+            let lastSwipe = 0;
+            openBtn.addEventListener('touchstart', e => {
+                touchStart = e.touches.length === 1 ? e.touches[0] : null;
+            }, { passive: true });
+            openBtn.addEventListener('touchend', e => {
+                if (!touchStart) return;
+                const end = e.changedTouches[0];
+                const dx = end.clientX - touchStart.clientX;
+                const dy = end.clientY - touchStart.clientY;
+                touchStart = null;
+                if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy)) return;
+                lastSwipe = Date.now();
+                selectPhoto(currentIndex + (dx < 0 ? 1 : -1));
+            }, { passive: true });
+
+            openBtn.addEventListener('click', () => {
+                if (Date.now() - lastSwipe < 450) return;
+                viewerImg.src = mainImg.src;
+                viewerImg.alt = mainImg.alt;
+                viewerCountEl.textContent = countEl.textContent;
+                viewer.showModal();
+            });
+
+            showcase.querySelector('[data-bar-viewer-close]').addEventListener('click', () => viewer.close());
+            viewer.addEventListener('click', e => {
+                if (e.target === viewer) viewer.close();
+            });
+            viewer.addEventListener('keydown', e => {
+                if (e.key === 'ArrowLeft') selectPhoto(currentIndex - 1);
+                if (e.key === 'ArrowRight') selectPhoto(currentIndex + 1);
+            });
+
+            selectPhoto(0);
+
+            if ('IntersectionObserver' in window) {
+                new IntersectionObserver(([entry]) => {
+                    if (entry.isIntersecting) playVideo();
+                    else video.pause();
+                }, { threshold: 0.05 }).observe(video);
+            } else {
+                playVideo();
+            }
+        })();
+    </script>
 </body>
 
 </html>
