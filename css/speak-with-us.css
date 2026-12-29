@@ -726,6 +726,33 @@ form {
   color: var(--foreground);
 }
 
+/* Keep browser-saved details consistent with the contact form's dark fields. */
+#ff-form {
+  color-scheme: dark;
+}
+
+#ff-form :is(input, textarea, select):is(:autofill, :-webkit-autofill) {
+  -webkit-box-shadow: 0 0 0 1000px var(--surface-raised) inset;
+  box-shadow: 0 0 0 1000px var(--surface-raised) inset;
+  -webkit-text-fill-color: var(--foreground);
+  color: var(--foreground);
+  caret-color: var(--foreground);
+}
+
+#ff-form select:is(:autofill, :-webkit-autofill) {
+  -webkit-text-fill-color: var(--gold);
+  color: var(--gold);
+}
+
+/* Autofill can populate an unfocused field without an input event. */
+#ff-form .field:has(input:is(:autofill, :-webkit-autofill)) .field__label {
+  top: 0.5rem;
+  transform: none;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
 .field__control textarea {
   resize: none;
   line-height: 1.7;
