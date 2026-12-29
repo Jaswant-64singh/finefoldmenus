@@ -309,10 +309,22 @@
   const submitHint = document.getElementById("submit-hint");
   const formBody = document.getElementById("form-body");
   const success = document.getElementById("success");
+  const enquiryReference = document.getElementById("enquiry-reference");
   const endpoint = "https://bsktpnyjughttpythlur.supabase.co/functions/v1/speak-with-us-inquiry";
   const publishableKey = "sb_publishable_o5cQLiK0zPBlLFthPsu-tw_ikH47lbY";
   let lastPayload = "";
   let submissionId = "";
+
+  function createSubmissionId() {
+    if (typeof crypto.randomUUID === "function") return crypto.randomUUID();
+    // getRandomValues also works when the page is served over local network HTTP.
+    const bytes = crypto.getRandomValues(new Uint8Array(16));
+    bytes[6] = (bytes[6] & 15) | 64;
+    bytes[8] = (bytes[8] & 63) | 128;
+    const hex = Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
+    return hex.slice(0, 8) + "-" + hex.slice(8, 12) + "-" + hex.slice(12, 16) + "-" +
+      hex.slice(16, 20) + "-" + hex.slice(20);
+  }
 
   submit.addEventListener("click", (e) => {
     const rect = submit.getBoundingClientRect();
@@ -336,8 +348,8 @@
     submitHint.hidden = true;
     submitHint.textContent = "";
 
-    if (state.name.trim().length < 2) {
-      setHint("field-name", "Please share your full name.");
+    if (state.name.trim().length < 2 || state.name.trim().length > 100) {
+      setHint("field-name", "Please share your full name (2–100 characters).");
       ok = false;
     } else setHint("field-name", "");
 
@@ -369,29 +381,30 @@
       message: state.message.trim(),
     };
     const payloadSignature = JSON.stringify(details);
-    if (payloadSignature !== lastPayload) {
-      submissionId = crypto.randomUUID();
-      lastPayload = payloadSignature;
-    }
 
     submit.disabled = true;
     submitLabel.innerHTML =
       '<span class="spin" style="display:inline-flex">' + svg(ICONS.loader) + "</span> Saving Your Request...";
 
     try {
+      if (payloadSignature !== lastPayload) {
+        submissionId = createSubmissionId();
+        lastPayload = payloadSignature;
+      }
       const request = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json", apikey: publishableKey },
         body: JSON.stringify({
           ...details,
           submission_id: submissionId,
-          company_url: document.getElementById("ff-company-url").value,
         }),
       });
       const result = await request.json().catch(() => null);
-      if (!request.ok || result?.ok !== true) {
+      if (!request.ok || result?.ok !== true || !result.inquiry_id) {
         throw new Error(result?.error || "Your request could not be sent. Please try again.");
       }
+      enquiryReference.textContent = "Enquiry saved. Reference: FF-" + result.inquiry_id.slice(0, 8).toUpperCase();
+      enquiryReference.hidden = false;
       updateRail(true);
       formBody.hidden = true;
       success.hidden = false;

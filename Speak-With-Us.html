@@ -604,10 +604,6 @@
                     </div>
 
                     <form id="ff-form" novalidate>
-                      <div class="sr-only" aria-hidden="true">
-                        <label for="ff-company-url">Leave this field blank</label>
-                        <input id="ff-company-url" type="text" tabindex="-1" autocomplete="off" />
-                      </div>
                       <!-- name -->
                       <div class="field" id="field-name">
                         <div class="field__box">
@@ -619,7 +615,7 @@
                           </span>
                           <label class="field__label" for="ff-name">Name</label>
                           <div class="field__control">
-                            <input id="ff-name" name="name" autocomplete="name" />
+                            <input id="ff-name" name="name" autocomplete="name" maxlength="100" />
                           </div>
                           <span class="field__underline" aria-hidden="true"></span>
                         </div>
@@ -730,6 +726,7 @@
                     <h3>Thank you!</h3>
                     <span class="gold-rule"></span>
                     <p>Our design consultants will review your enquiry and contact you shortly.</p>
+                    <p id="enquiry-reference" hidden></p>
                   </div>
                 </div>
               </div>
@@ -886,7 +883,7 @@
     </main>
 
 
-    <script src="js/speak-with-us.js"></script>
+    <script src="js/speak-with-us.js?v=20261229-inquiry-fix"></script>
     <!-- End Speak With Us page content -->
 
     <!--Main Footer-->

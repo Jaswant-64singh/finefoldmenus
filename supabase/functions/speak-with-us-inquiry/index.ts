@@ -71,9 +71,6 @@ Deno.serve(async (request: Request) => {
   if (!input || typeof input !== "object" || Array.isArray(input)) {
     return response({ error: "Invalid request." }, 400);
   }
-  // This field is visually hidden from visitors and catches simple automated submissions.
-  if (input.company_url) return response({ ok: true });
-
   const submissionId = typeof input.submission_id === "string" ? input.submission_id : "";
   const name = typeof input.name === "string"
     ? input.name.replace(/[\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim()
@@ -93,20 +90,20 @@ Deno.serve(async (request: Request) => {
 
   try {
     const existing = await database(
-      `?client_submission_id=eq.${submissionId}&select=id,full_name,country_code,phone_number,service,quantity,message`,
+      `?client_submission_id=eq.${submissionId}&select=id,created_at,full_name,country_code,phone_number,service,quantity,message`,
     );
     const row = existing?.[0];
     if (row && (row.full_name !== name || row.country_code !== countryCode ||
       row.phone_number !== phone || row.service !== service || row.quantity !== quantity ||
       row.message !== message)) return response({ error: "Invalid request." }, 409);
-    if (row) return response({ ok: true });
+    if (row) return response({ ok: true, inquiry_id: row.id, created_at: row.created_at });
 
     const since = encodeURIComponent(new Date(Date.now() - 60 * 60 * 1000).toISOString());
     const recent = await database(
       `?country_code=eq.${encodeURIComponent(countryCode)}&phone_number=eq.${phone}&created_at=gte.${since}&select=id&limit=3`,
     );
     if (recent.length >= 3) return response({ error: "Please wait before submitting another enquiry." }, 429);
-    const created = await database("?select=id", "POST", {
+    const created = await database("?select=id,created_at", "POST", {
       client_submission_id: submissionId,
       full_name: name,
       country_code: countryCode,
@@ -116,7 +113,7 @@ Deno.serve(async (request: Request) => {
       message,
     });
     if (!created?.[0]?.id) throw new Error("Inquiry could not be saved.");
-    return response({ ok: true });
+    return response({ ok: true, inquiry_id: created[0].id, created_at: created[0].created_at });
   } catch (error) {
     console.error("Inquiry submission failed:", error);
     return response({ error: "We could not submit your enquiry right now. Please try again." }, 500);
