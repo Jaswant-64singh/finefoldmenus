@@ -604,6 +604,10 @@
                     </div>
 
                     <form id="ff-form" novalidate>
+                      <div class="sr-only" aria-hidden="true">
+                        <label for="ff-company-url">Leave this field blank</label>
+                        <input id="ff-company-url" type="text" tabindex="-1" autocomplete="off" />
+                      </div>
                       <!-- name -->
                       <div class="field" id="field-name">
                         <div class="field__box">
@@ -709,6 +713,7 @@
                       <button type="submit" class="submit" id="submit">
                         <span class="submit__inner" id="submit-label">Request My Custom Quote</span>
                       </button>
+                      <p class="field__hint" role="alert" id="submit-hint" hidden></p>
 
                       <p class="form-note">
                         Your details stay private. A consultant replies within one business day.

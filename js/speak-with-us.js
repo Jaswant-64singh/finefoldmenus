@@ -306,8 +306,13 @@
   const form = document.getElementById("ff-form");
   const submit = document.getElementById("submit");
   const submitLabel = document.getElementById("submit-label");
+  const submitHint = document.getElementById("submit-hint");
   const formBody = document.getElementById("form-body");
   const success = document.getElementById("success");
+  const endpoint = "https://bsktpnyjughttpythlur.supabase.co/functions/v1/speak-with-us-inquiry";
+  const publishableKey = "sb_publishable_o5cQLiK0zPBlLFthPsu-tw_ikH47lbY";
+  let lastPayload = "";
+  let submissionId = "";
 
   submit.addEventListener("click", (e) => {
     const rect = submit.getBoundingClientRect();
@@ -321,9 +326,15 @@
     setTimeout(() => ink.remove(), 650);
   });
 
-  form.addEventListener("submit", (e) => {
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
+    if (submit.disabled) return;
+    state.name = nameInput.value;
+    state.phone = phoneInput.value;
+    state.message = message.value;
     let ok = true;
+    submitHint.hidden = true;
+    submitHint.textContent = "";
 
     if (state.name.trim().length < 2) {
       setHint("field-name", "Please share your full name.");
@@ -349,13 +360,46 @@
 
     if (!ok) return;
 
+    const details = {
+      name: state.name.trim(),
+      country_code: document.getElementById("ff-code").value,
+      phone: state.phone.replace(/\s/g, ""),
+      service: state.service,
+      quantity: state.quantity,
+      message: state.message.trim(),
+    };
+    const payloadSignature = JSON.stringify(details);
+    if (payloadSignature !== lastPayload) {
+      submissionId = crypto.randomUUID();
+      lastPayload = payloadSignature;
+    }
+
     submit.disabled = true;
     submitLabel.innerHTML =
-      '<span class="spin" style="display:inline-flex">' + svg(ICONS.loader) + "</span> Preparing Your Request...";
+      '<span class="spin" style="display:inline-flex">' + svg(ICONS.loader) + "</span> Saving Your Request...";
 
-    setTimeout(() => {
+    try {
+      const request = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", apikey: publishableKey },
+        body: JSON.stringify({
+          ...details,
+          submission_id: submissionId,
+          company_url: document.getElementById("ff-company-url").value,
+        }),
+      });
+      const result = await request.json().catch(() => null);
+      if (!request.ok || result?.ok !== true) {
+        throw new Error(result?.error || "Your request could not be sent. Please try again.");
+      }
+      updateRail(true);
       formBody.hidden = true;
       success.hidden = false;
-    }, 1900);
+    } catch (error) {
+      submitHint.textContent = error.message || "Your request could not be sent. Please try again.";
+      submitHint.hidden = false;
+      submit.disabled = false;
+      submitLabel.textContent = "Request My Custom Quote";
+    }
   });
 })();
