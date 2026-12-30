@@ -275,12 +275,17 @@
 .restaurant-content .rt-design-caption h3 { margin-top: 9px; font-size: clamp(24px, 2.15vw, 32px); line-height: 1.25; }
 
 /* Final invitation */
-.restaurant-content .rt-enquire { overflow: hidden; border-top: 1px solid var(--rt-line); background: #25231d; }
-.restaurant-content .rt-enquire-layout { display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 70px; }
-.restaurant-content .rt-enquire-copy { padding-block: 75px; max-width: 630px; }
-.restaurant-content .rt-enquire-copy > p:not(.rt-eyebrow) { max-width: 525px; }
-.restaurant-content .rt-enquire-visual { align-self: stretch; min-height: 480px; }
-.restaurant-content .rt-enquire-visual img { max-height: 580px; object-position: 50% 43%; }
+.restaurant-content .rt-enquire { padding: 20px 0 88px; background: var(--rt-bg); }
+.restaurant-content .rt-enquire-layout { position: relative; isolation: isolate; display: flex; align-items: center; justify-content: flex-end; min-height: 570px; overflow: hidden; border: 1px solid rgba(216, 183, 125, .32); border-radius: 12px; background: #17140f; }
+.restaurant-content .rt-enquire-layout::after { content: ""; position: absolute; z-index: 2; inset: 13px; border: 1px solid rgba(216, 183, 125, .22); border-radius: 5px; pointer-events: none; }
+.restaurant-content .rt-enquire-copy { position: relative; z-index: 1; width: 53%; max-width: none; padding: 64px 46px 64px 24px; }
+.restaurant-content .rt-enquire-copy h2 { font-size: clamp(38px, 3.8vw, 55px); }
+.restaurant-content .rt-enquire-copy > p:not(.rt-eyebrow) { max-width: 480px; color: #d1c8b8; font-size: 14px; }
+.restaurant-content .rt-enquire .rt-eyebrow { display: flex; align-items: center; gap: 13px; }
+.restaurant-content .rt-enquire .rt-eyebrow::before { content: ""; width: 28px; height: 1px; background: currentColor; }
+.restaurant-content .rt-enquire-visual { position: absolute; inset: 0; }
+.restaurant-content .rt-enquire-visual img { max-height: none; object-position: center; }
+.restaurant-content .rt-enquire-visual::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(18, 16, 12, .02) 0%, rgba(18, 16, 12, .04) 30%, rgba(18, 16, 12, .83) 49%, rgba(18, 16, 12, .97) 100%); }
 .restaurant-content .rt-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 30px; margin-top: 30px; }
 .restaurant-content .rt-button { display: inline-flex; justify-content: center; align-items: center; gap: 28px; padding: 17px 22px; border: 1px solid #dec28f; border-radius: 3px; background: #dec28f; color: #1b1a15; font: 600 10px/1.5 var(--font-family-DMsans); text-decoration: none; letter-spacing: .12em; text-transform: uppercase; transition: background .2s, color .2s; }
 .restaurant-content .rt-button span { font-size: 21px; line-height: 1; font-weight: 400; }
@@ -297,7 +302,7 @@
     .restaurant-content .rt-custom-detail img { height: 175px; }
     .restaurant-content .rt-design-image { height: 330px; }
     .restaurant-content .rt-collection-grid { gap: 20px; }
-    .restaurant-content .rt-enquire-layout { gap: 40px; }
+    .restaurant-content .rt-enquire-copy { width: 55%; padding: 56px 32px 56px 20px; }
 }
 @media (max-width: 800px) {
     .restaurant-content .rt-container { width: calc(100% - 44px); }
@@ -329,8 +334,10 @@
     .restaurant-content .rt-material-photo img { height: 290px; }
     .restaurant-content .rt-design-image { height: 270px; }
     .restaurant-content .rt-design-caption h3 { font-size: 24px; }
-    .restaurant-content .rt-enquire-layout { gap: 30px; }
-    .restaurant-content .rt-enquire-copy { padding-block: 55px; }
+    .restaurant-content .rt-enquire-layout { min-height: 540px; }
+    .restaurant-content .rt-enquire-copy { width: 58%; padding: 46px 28px 46px 18px; }
+    .restaurant-content .rt-enquire-copy h2 { font-size: 39px; }
+    .restaurant-content .rt-enquire-copy > p:not(.rt-eyebrow) { font-size: 13px; }
 }
 @media (max-width: 620px) {
     .restaurant-content .rt-container { width: calc(100% - 36px); }
@@ -381,10 +388,18 @@
     .restaurant-content .rt-design-image { height: auto; aspect-ratio: 1.02; }
     .restaurant-content .rt-design-caption { padding-top: 16px; }
     .restaurant-content .rt-design-caption h3 { font-size: 29px; }
-    .restaurant-content .rt-enquire-layout { gap: 0; }
-    .restaurant-content .rt-enquire-copy { padding-block: 56px 36px; }
-    .restaurant-content .rt-enquire-visual { min-height: 0; height: 320px; margin-bottom: 24px; border-radius: 4px; overflow: hidden; }
-    .restaurant-content .rt-enquire-visual img { object-position: 50% 42%; }
+    .restaurant-content .rt-enquire { padding: 0 0 56px; }
+    .restaurant-content .rt-enquire-layout { display: flex; flex-direction: column; min-height: 0; gap: 0; }
+    .restaurant-content .rt-enquire-layout::after { inset: 8px; }
+    .restaurant-content .rt-enquire-visual { position: relative; inset: auto; width: 100%; height: 290px; flex: none; }
+    .restaurant-content .rt-enquire-visual img { object-position: 16% 50%; }
+    .restaurant-content .rt-enquire-visual::after { background: linear-gradient(180deg, transparent 55%, #17140f 100%); }
+    .restaurant-content .rt-enquire-copy { width: 100%; padding: 4px 26px 38px; }
+    .restaurant-content .rt-enquire-copy h2 { font-size: clamp(35px, 9vw, 47px); }
+    .restaurant-content .rt-enquire .rt-eyebrow { font-size: 8px; gap: 10px; }
+    .restaurant-content .rt-enquire .rt-actions { align-items: stretch; flex-direction: column; }
+    .restaurant-content .rt-enquire .rt-button { width: 100%; }
+    .restaurant-content .rt-enquire .rt-text-link { align-self: flex-start; }
     .restaurant-content .rt-actions { gap: 14px 24px; margin-top: 24px; }
 }
 @media (prefers-reduced-motion: reduce) {
