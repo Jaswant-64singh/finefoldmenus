@@ -893,3 +893,183 @@
         transition-duration: .01ms !important;
     }
 }
+
+/* Resort refresh: the header, footer, and other pages keep their existing styles. */
+.hotel-resort-menu.hr-resort-refresh {
+    --hr-bg: #141713;
+    --hr-surface: #1b211b;
+    --hr-surface-light: #20271f;
+    --hr-gold: #d6ba85;
+    --hr-gold-bright: #eed9ad;
+    --hr-cream: #f4f0e6;
+    --hr-muted: #b9bfb1;
+    --hr-line: rgba(214, 186, 133, .23);
+    font-size: 15px;
+}
+.hr-resort-refresh .hr-container { width: min(1240px, calc(100% - 80px)); }
+.hr-resort-refresh .hr-section { padding-block: clamp(72px, 7.3vw, 108px); }
+.hr-resort-refresh h2 { font-size: clamp(36px, 3.7vw, 55px); font-weight: 400; line-height: 1.1; letter-spacing: -.02em; }
+.hr-resort-refresh h3 { font-weight: 400; }
+.hr-resort-refresh .hr-eyebrow { font-size: 10px; letter-spacing: .18em; }
+.hr-resort-refresh a:focus-visible,
+.hr-resort-refresh summary:focus-visible { outline: 2px solid var(--hr-gold); outline-offset: 5px; }
+.hr-resort-refresh .hr-button { min-height: 50px; padding: 14px 23px; border-radius: 4px; font-size: 10px; letter-spacing: .13em; }
+.hr-resort-refresh .hr-button--primary { background: #dec48f; box-shadow: none; border-color: #dec48f; }
+.hr-resort-refresh .hr-button--primary:hover { background: #eed9af; }
+.hr-resort-refresh .hr-button--outline { color: #f4ead8; background: rgba(18, 24, 17, .48); border-color: rgba(222, 196, 143, .6); }
+.hr-resort-refresh .hr-button--outline:hover { color: #fff8e9; background: rgba(214, 186, 133, .13); }
+
+/* A destination-led hero, with the dining terrace visible around the copy. */
+.hr-resort-refresh .hr-hero { isolation: isolate; min-height: 760px; padding: 192px 0 0; background: #141b17; }
+.hr-resort-refresh .hr-hero::before { display: none; }
+.hr-resort-refresh .hr-hero::after { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, rgba(10, 20, 15, .89), rgba(10, 20, 15, .57) 58%, rgba(10, 20, 15, .08)), linear-gradient(0deg, #141713 0%, transparent 36%, rgba(10, 14, 10, .22)); }
+.hr-resort-refresh .hr-resort-backdrop { position: absolute; z-index: -2; inset: 0; }
+.hr-resort-refresh .hr-resort-backdrop img { width: 100%; height: 100%; object-fit: cover; object-position: center 58%; }
+.hr-resort-refresh .hr-hero-grid { display: block; padding-bottom: 28px; }
+.hr-resort-refresh .hr-hero-copy { max-width: 850px; }
+.hr-resort-refresh .hr-hero-copy h1 { max-width: 850px; margin-bottom: 25px; font-size: clamp(44px, 4.7vw, 67px); font-weight: 400; line-height: 1.06; letter-spacing: -.025em; }
+.hr-resort-refresh .hr-hero-copy h1 em { display: block; color: var(--hr-gold-bright); font-weight: 400; }
+.hr-resort-refresh .hr-hero-description { max-width: 625px; margin-bottom: 29px !important; color: #e0e3d7; font-size: 15px; line-height: 1.8; }
+.hr-resort-refresh .hr-scroll-link { margin-top: 27px; font-size: 9px; }
+.hr-resort-refresh .hr-resort-moments { position: relative; display: flex; gap: 45px; align-items: center; margin-top: 27px; padding-block: 24px; border-top: 1px solid rgba(234, 216, 179, .26); color: #e7d7b8; font-size: 9px; letter-spacing: .17em; text-transform: uppercase; }
+.hr-resort-refresh .hr-resort-moments span { display: flex; gap: 13px; align-items: center; }
+.hr-resort-refresh .hr-resort-moments span::before { content: ""; width: 4px; height: 4px; border-radius: 50%; background: var(--hr-gold); }
+
+/* Poolside perspective with a quieter editorial treatment. */
+.hr-resort-refresh .hr-about-layout { grid-template-columns: .95fr 1.05fr; gap: clamp(40px, 7vw, 100px); }
+.hr-resort-refresh .hr-about-media { margin: 0; padding: 0 15px 15px 0; }
+.hr-resort-refresh .hr-about-media::before { content: ""; position: absolute; inset: 20px 0 0 20px; border: 1px solid var(--hr-line); border-radius: 7px; }
+.hr-resort-refresh .hr-about-media img { position: relative; width: 100%; height: 630px; min-height: 0; border-radius: 120px 6px 6px 6px; object-position: center; }
+.hr-resort-refresh .hr-about-media figcaption { position: absolute; bottom: 34px; left: 18px; right: 33px; padding: 15px 17px; border-left: 2px solid var(--hr-gold); background: rgba(16, 29, 22, .9); color: #ede4d3; font-size: 10px; line-height: 1.6; letter-spacing: .04em; }
+.hr-resort-refresh .hr-about-copy h2 { margin-bottom: 25px; }
+.hr-resort-refresh .hr-about-copy p:not(.hr-eyebrow) { margin-bottom: 17px; font-size: 14px; line-height: 1.85; }
+
+/* Keep each benefit readable without heavy card frames. */
+.hr-resort-refresh .hr-section-heading { display: grid; grid-template-columns: 1.1fr .9fr; gap: 0 68px; max-width: none; margin-bottom: 46px; }
+.hr-resort-refresh .hr-section-heading .hr-eyebrow { grid-column: 1 / -1; }
+.hr-resort-refresh .hr-section-heading h2 { margin-bottom: 0; }
+.hr-resort-refresh .hr-section-heading > p:last-child { align-self: end; font-size: 14px; line-height: 1.8; }
+.hr-resort-refresh .hr-reasons-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 30px; }
+.hr-resort-refresh .hr-reason { padding: 27px 0 0; border: 0; border-top: 1px solid var(--hr-line); background: none; }
+.hr-resort-refresh .hr-reason:hover { transform: none; border-color: var(--hr-gold); }
+.hr-resort-refresh .hr-number { margin-bottom: 23px; font-size: 34px; color: var(--hr-gold); }
+.hr-resort-refresh .hr-reason h3 { font-size: 27px; line-height: 1.18; margin-bottom: 15px; }
+.hr-resort-refresh .hr-reason p { font-size: 13px; line-height: 1.8; }
+
+/* Materials and branding presented as a compact studio consultation. */
+.hr-resort-refresh #customization { background: #141713; border-bottom: 1px solid var(--hr-line); }
+.hr-resort-refresh .hr-custom-layout { grid-template-columns: .95fr 1.05fr; gap: clamp(40px, 7vw, 100px); }
+.hr-resort-refresh .hr-custom-intro { position: static; }
+.hr-resort-refresh .hr-custom-intro h2 { margin-bottom: 22px; }
+.hr-resort-refresh .hr-custom-intro > p:not(.hr-eyebrow) { font-size: 14px; line-height: 1.85; }
+.hr-resort-refresh .hr-custom-intro img { height: 340px; border-radius: 6px; object-position: center; border: 1px solid var(--hr-line); }
+.hr-resort-refresh .hr-custom-item { grid-template-columns: 34px 1fr; gap: 20px; padding: 27px 0; }
+.hr-resort-refresh .hr-custom-item:first-child { padding-top: 0; border-top: none; }
+.hr-resort-refresh .hr-custom-item > span { padding-top: 2px; font-size: 23px; color: var(--hr-gold); }
+.hr-resort-refresh .hr-custom-item h3 { margin-bottom: 10px; font-size: 28px; line-height: 1.16; }
+.hr-resort-refresh .hr-custom-item p { font-size: 13px; line-height: 1.8; }
+.hr-resort-refresh .hr-applications { background: #1b211b; }
+.hr-resort-refresh .hr-application-tags { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 28px; margin-top: 8px; }
+.hr-resort-refresh .hr-application-tags span { padding: 17px 0; border: none; border-bottom: 1px solid var(--hr-line); border-radius: 0; background: none; font-size: 12px; line-height: 1.5; }
+
+/* A real branded hotel menu ties the service story back to the product. */
+.hr-resort-refresh .hr-coordinated-layout { grid-template-columns: 1.05fr .95fr; gap: clamp(40px, 7vw, 100px); }
+.hr-resort-refresh .hr-coordinated-copy p:not(.hr-eyebrow) { font-size: 14px; line-height: 1.85; }
+.hr-resort-refresh .hr-coordinated-image { margin: 0; padding: 0; border: 0; }
+.hr-resort-refresh .hr-coordinated-image img { height: 650px; border-radius: 6px; object-fit: cover; object-position: center; }
+.hr-resort-refresh .hr-coordinated-image::after { inset: 13px; border-color: rgba(241, 219, 178, .4); border-radius: 3px; }
+.hr-resort-refresh .hr-coordinated-image figcaption { position: absolute; z-index: 1; bottom: 28px; left: 29px; right: 29px; padding: 16px 14px; background: rgba(16, 24, 18, .88); color: #f1e3c9; font: 400 23px/1.3 var(--font-family-Forum); text-align: center; }
+
+/* Clear, accessible frequently asked questions. */
+.hr-resort-refresh #faq { border-top: 1px solid var(--hr-line); background: #191d17; }
+.hr-resort-refresh .hr-faq-layout { grid-template-columns: .8fr 1.2fr; gap: 80px; }
+.hr-resort-refresh .hr-faq-intro { position: static; }
+.hr-resort-refresh .hr-faq-intro h2 { margin-bottom: 22px; }
+.hr-resort-refresh .hr-faq-intro p { font-size: 14px; }
+.hr-resort-refresh .hr-faq-item { border-color: var(--hr-line); }
+.hr-resort-refresh .hr-faq-item summary { align-items: center; gap: 20px; padding-block: 23px; font-size: 14px; line-height: 1.7; }
+.hr-resort-refresh .hr-faq-item summary span:last-child { color: var(--hr-gold); font-size: 22px; }
+.hr-resort-refresh .hr-faq-item > p { padding-bottom: 23px; font-size: 13px; line-height: 1.85; }
+.hr-resort-refresh .hr-text-link { color: var(--hr-gold); font-size: 10px; letter-spacing: .12em; }
+
+/* The final invitation stays connected to a resort dining setting. */
+.hr-resort-refresh .hr-final { isolation: isolate; padding: 85px 0; background: #141b16; }
+.hr-resort-refresh .hr-final::before { z-index: -1; background: linear-gradient(90deg, rgba(10, 22, 16, .98), rgba(10, 22, 16, .95) 43%, rgba(10, 22, 16, .45) 70%, rgba(10, 22, 16, .1)); opacity: 1; }
+.hr-resort-refresh .hr-resort-final-photo { position: absolute; z-index: -2; inset: 0; }
+.hr-resort-refresh .hr-resort-final-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.hr-resort-refresh .hr-final-inner { max-width: none; text-align: left; }
+.hr-resort-refresh .hr-final-inner h2 { max-width: 655px; margin-bottom: 25px; }
+.hr-resort-refresh .hr-final-inner > p { max-width: 600px; font-size: 14px; line-height: 1.85; }
+.hr-resort-refresh .hr-final .hr-actions { max-width: 650px; justify-content: flex-start; gap: 15px 18px; margin-top: 28px; }
+.hr-resort-refresh .hr-final .hr-button--text { color: var(--hr-gold-bright); }
+
+@media (max-width: 1050px) {
+    .hr-resort-refresh .hr-container { width: calc(100% - 56px); }
+    .hr-resort-refresh .hr-hero { padding-top: 175px; }
+    .hr-resort-refresh .hr-hero-copy { max-width: 760px; }
+    .hr-resort-refresh .hr-reasons-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 38px; }
+    .hr-resort-refresh .hr-about-layout,
+    .hr-resort-refresh .hr-custom-layout,
+    .hr-resort-refresh .hr-coordinated-layout { gap: 38px; grid-template-columns: 1fr 1fr; }
+    .hr-resort-refresh .hr-section-heading { gap: 0 38px; }
+    .hr-resort-refresh .hr-about-media img { height: 620px; }
+    .hr-resort-refresh .hr-coordinated-image img { height: 660px; }
+    .hr-resort-refresh .hr-faq-layout { gap: 40px; }
+    .hr-resort-refresh .hr-final-inner h2 { max-width: 550px; }
+    .hr-resort-refresh .hr-final-inner > p { max-width: 530px; }
+}
+@media (max-width: 767px) {
+    .hr-resort-refresh .hr-container { width: calc(100% - 36px); }
+    .hr-resort-refresh .hr-section { padding-block: 60px; }
+    .hr-resort-refresh h2 { font-size: clamp(35px, 7vw, 44px); }
+    .hr-resort-refresh .hr-hero { min-height: 0; padding-top: 155px; }
+    .hr-resort-refresh .hr-hero-copy h1 { font-size: clamp(39px, 8.3vw, 57px); line-height: 1.08; }
+    .hr-resort-refresh .hr-hero-description { max-width: 560px; font-size: 14px; line-height: 1.8; }
+    .hr-resort-refresh .hr-resort-backdrop img { object-position: 60% center; }
+    .hr-resort-refresh .hr-hero::after { background: linear-gradient(90deg, rgba(10, 20, 15, .86), rgba(10, 20, 15, .48)), linear-gradient(0deg, #141713, transparent 42%); }
+    .hr-resort-refresh .hr-hero-grid { padding-bottom: 12px; }
+    .hr-resort-refresh .hr-resort-moments { margin-top: 22px; gap: 15px 30px; flex-wrap: wrap; font-size: 8px; padding-block: 22px; letter-spacing: .09em; }
+    .hr-resort-refresh .hr-about-layout,
+    .hr-resort-refresh .hr-custom-layout,
+    .hr-resort-refresh .hr-coordinated-layout,
+    .hr-resort-refresh .hr-faq-layout,
+    .hr-resort-refresh .hr-section-heading { grid-template-columns: 1fr; gap: 28px; }
+    .hr-resort-refresh .hr-section-heading { margin-bottom: 30px; gap: 0; }
+    .hr-resort-refresh .hr-section-heading h2 { margin-bottom: 20px; }
+    .hr-resort-refresh .hr-about-media { max-width: 550px; width: 100%; margin-inline: auto; }
+    .hr-resort-refresh .hr-about-media img { height: 480px; border-top-left-radius: 100px; }
+    .hr-resort-refresh .hr-about-media figcaption { font-size: 9px; }
+    .hr-resort-refresh .hr-reasons-grid { gap: 28px; }
+    .hr-resort-refresh .hr-number { margin-bottom: 16px; font-size: 30px; }
+    .hr-resort-refresh .hr-reason h3 { font-size: 27px; }
+    .hr-resort-refresh .hr-custom-intro img { height: auto; aspect-ratio: 1.5; }
+    .hr-resort-refresh .hr-custom-item:first-child { border-top: 1px solid var(--hr-line); padding-top: 25px; }
+    .hr-resort-refresh .hr-application-tags { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; }
+    .hr-resort-refresh .hr-coordinated-image { width: min(100%, 500px); margin-inline: auto; }
+    .hr-resort-refresh .hr-coordinated-image img { height: 560px; }
+    .hr-resort-refresh .hr-final { padding: 240px 0 55px; }
+    .hr-resort-refresh .hr-resort-final-photo { height: 300px; }
+    .hr-resort-refresh .hr-resort-final-photo img { object-position: 83% center; }
+    .hr-resort-refresh .hr-final::before { background: linear-gradient(180deg, transparent 0, rgba(20, 27, 22, .08) 125px, #141b16 285px); }
+    .hr-resort-refresh .hr-final-inner > p,
+    .hr-resort-refresh .hr-final-inner h2 { max-width: none; }
+    .hr-resort-refresh .hr-final .hr-actions { max-width: none; }
+}
+@media (max-width: 480px) {
+    .hr-resort-refresh .hr-eyebrow { font-size: 9px; }
+    .hr-resort-refresh .hr-hero .hr-actions { gap: 12px; }
+    .hr-resort-refresh .hr-hero .hr-button { width: 100%; }
+    .hr-resort-refresh .hr-reasons-grid { grid-template-columns: 1fr; gap: 25px; }
+    .hr-resort-refresh .hr-reason { padding-top: 21px; }
+    .hr-resort-refresh .hr-number { font-size: 27px; }
+    .hr-resort-refresh .hr-about-media img { height: 430px; }
+    .hr-resort-refresh .hr-coordinated-image img { height: 440px; }
+    .hr-resort-refresh .hr-custom-item { grid-template-columns: 25px 1fr; gap: 14px; }
+    .hr-resort-refresh .hr-custom-item h3 { font-size: 26px; }
+    .hr-resort-refresh .hr-application-tags span { font-size: 11px; }
+    .hr-resort-refresh .hr-faq-item summary { font-size: 13px; }
+    .hr-resort-refresh .hr-final .hr-button { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .hr-resort-refresh *, .hr-resort-refresh *::before, .hr-resort-refresh *::after { transition: none !important; scroll-behavior: auto !important; }
+}
